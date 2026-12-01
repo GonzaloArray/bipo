@@ -36,11 +36,11 @@ export function BipoCenterStage() {
         </h1>
 
         <p
-          className="hero-fade-2 m-0 mb-2 max-w-[52ch] text-base leading-relaxed sm:text-xl"
+          className="hero-fade-2 m-0 mb-2 max-w-[54ch] text-base leading-relaxed sm:text-xl"
           style={{ color: 'var(--fg-muted)' }}
         >
-          Robótica e inteligencia artificial al alcance de cualquiera. Sin saber programar ni
-          electrónica: aprendé armando tu propio robot en casa, paso a paso y sin barreras.
+          El kit de herramientas para crear tu primer robot con inteligencia artificial. Sin saber
+          programar ni electrónica: abrís la caja, armás tus piezas paso a paso y aprendés creando.
         </p>
 
         {/* Grounded 3D Bipo resting on a table: 1 click = explode, next click = assemble */}

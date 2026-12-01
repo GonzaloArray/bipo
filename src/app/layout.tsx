@@ -29,11 +29,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'bipo — Juguete de robótica e IA para el futuro · Argentina',
+    default: 'bipo — Kit de herramientas para crear tu primer robot con IA · Argentina',
     template: '%s | bipo Argentina',
   },
   description:
-    'Conocé a Bipo: robótica e inteligencia artificial convertidos en un juguete para el futuro. Armalo pieza por pieza, enchufalo por su oreja USB-C y jugá hablándole con un solo botón.',
+    'Conocé Bipo: el kit de herramientas para crear tu primer robot con inteligencia artificial en casa. Piezas reales sin soldadura, herramientas incluidas, puerto USB-C interno y un solo botón.',
   alternates: {
     canonical: '/',
     languages: { 'es-AR': '/' },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_AR',
     siteName: 'Bipo Argentina',
-    images: ['/images/bipo-hero.jpg', '/images/bipo-packaging.jpg'],
+    images: ['/images/packaging-kit-box.jpg', '/images/card-bipo.png'],
   },
   twitter: {
     card: 'summary_large_image',

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Moon, ShoppingBag, Sun } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { BipoLogo } from './BipoLogo';
 import { useApp } from './Providers';
 
 const NAV_LINKS = [
@@ -17,20 +17,6 @@ const NAV_LINKS = [
 export function Header() {
   const pathname = usePathname();
   const { theme, toggleTheme, openCart, totals } = useApp();
-  const eyesRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const el = eyesRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const dx = Math.max(-3, Math.min(3, (e.clientX - (r.left + r.width / 2)) / 85));
-      const dy = Math.max(-2, Math.min(2, (e.clientY - (r.top + r.height / 2)) / 85));
-      el.style.transform = `translate(${dx}px, ${dy}px)`;
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
-  }, []);
 
   return (
     <header
@@ -40,16 +26,10 @@ export function Header() {
       <div className="bipo-container flex h-13 items-stretch justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 no-underline"
-          aria-label="Bipo — Robótica e IA para chicos"
+          className="inline-flex items-center no-underline transition-opacity hover:opacity-90"
+          aria-label="Bipo — Kit de herramientas para crear tu primer robot"
         >
-          <span className="brand-mark" aria-hidden="true">
-            <span ref={eyesRef} className="inline-flex gap-1 transition-transform duration-75">
-              <i className="block h-1.5 w-1 rounded-full" style={{ background: 'var(--emblem-eye)' }} />
-              <i className="block h-1.5 w-1 rounded-full" style={{ background: 'var(--emblem-eye)' }} />
-            </span>
-          </span>
-          <span className="font-display text-lg font-extrabold tracking-tight">bipo</span>
+          <BipoLogo size="sm" interactive />
         </Link>
 
         <nav className="hidden items-stretch gap-6 text-[13px] md:flex" aria-label="Navegación principal">

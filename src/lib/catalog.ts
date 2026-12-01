@@ -70,7 +70,7 @@ export const BUTTON_COLORS: ButtonColor[] = [
 export const EXPRESSIONS: ExpressionItem[] = [
   { id: 'reposo', label: 'Reposo', desc: 'Ojos suaves, microparpadeo natural y seguimiento del cursor.' },
   { id: 'escucha', label: 'Escucha', desc: 'Pulso de voz activo al presionar el botón único lateral.' },
-  { id: 'pensando', label: 'Pensando', desc: 'Consultando a tu modelo de IA o agente de Sumanos.' },
+  { id: 'pensando', label: 'Pensando', desc: 'Procesando tu pregunta con inteligencia artificial.' },
   { id: 'feliz', label: 'Feliz', desc: 'Gesto cálido al completar un hábito o saludarte.' },
   { id: 'risa', label: 'Risa', desc: 'Ojos cerrados > < celebrando con vos.' },
   { id: 'cool', label: 'Cool', desc: 'Modo tranquilo sobre el escritorio.' },
@@ -87,25 +87,25 @@ export const SCREEN_MODES = [
 
 export const EDITIONS: EditionItem[] = [
   {
-    id: 'bipo-armado',
-    name: 'Bipo Armado — Recomendado para regalar',
-    short: 'Listo en 2 minutos',
-    price: 149900,
-    note: 'Llega armado, probado y listo para enchufar y empezar a hablarle. Incluye cable USB-C trenzado y soporte en Argentina.',
-  },
-  {
     id: 'bipo-kit-pro',
-    name: 'Kit Bipo Completo — Plan para armar en familia',
-    short: 'Para armar juntos',
+    name: 'Kit de Herramientas Bipo — Creá tu primer robot',
+    short: 'Recomendado · Para armar en casa',
     price: 99900,
-    note: 'Trae las 6 piezas ya pre-soldadas, carcasa 3D del color que elijas y guía visual paso a paso. Ideal para construir en una tarde.',
+    note: 'Caja kraft completa con las 6 piezas reales pre-soldadas, carcasa 3D del color que elijas, destornillador, cable USB-C trenzado y guía visual paso a paso.',
   },
   {
     id: 'bipo-kit-mini',
-    name: 'Kit Bipo Mini — Primer robot sin soldadura',
-    short: 'Cero soldadura',
+    name: 'Kit Bipo Inicial — Primer robot sin soldadura',
+    short: 'Accesible · Cero soldadura',
     price: 64900,
-    note: 'Versión compacta con todo integrado en una sola placa y carcasa 3D. Perfecto para que den su primer paso en robótica.',
+    note: 'Versión compacta en caja de herramientas con placa integrada, carcasa 3D, cable USB-C y guía ilustrada. Ideal para empezar sin gastar de más.',
+  },
+  {
+    id: 'bipo-armado',
+    name: 'Bipo Armado — Listo para regalar y prender',
+    short: 'Listo en 2 minutos',
+    price: 149900,
+    note: 'Llega armado y probado dentro de su caja kraft de regalo, con cable USB-C trenzado, guía para padres y soporte directo en Argentina.',
   },
 ];
 
@@ -304,7 +304,7 @@ export const BUILD_STEPS = [
   { id: 's3', title: 'Cableá la pantalla ST7789 a 3.3V', desc: 'SDA→8, SCL→9, DC→12, RES→13 y BLK→10.' },
   { id: 's4', title: 'Cableá el micrófono INMP441 a 3.3V', desc: 'SCK→42, WS→40, SD→41 y L/R directo a GND.' },
   { id: 's5', title: 'Cableá el amplificador MAX98357A a 5V', desc: 'BCLK→47, LRC→48, DIN→21 y salida al parlante 4Ω 3W.' },
-  { id: 's6', title: 'Flasheá en Bipo Center y encastrá la cajita', desc: 'Conectá la oreja USB-C en Chrome, vinculá tu agente Sumanos o Xiaozhi y cerrá la carcasa.' },
+  { id: 's6', title: 'Configurá en Bipo Center y cerrá la carcasa', desc: 'Conectá el cable USB-C en el costado interno desde Chrome, elegí su voz y cerrá los 4 tornillos.' },
 ];
 
 export const FAQS = [

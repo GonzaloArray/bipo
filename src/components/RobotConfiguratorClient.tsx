@@ -19,7 +19,7 @@ export function RobotConfiguratorClient() {
   const [mood, setMood] = useState('reposo');
   const [screenMode, setScreenMode] = useState<string>('ojos');
   const [exploded, setExploded] = useState(false);
-  const [editionId, setEditionId] = useState('bipo-armado');
+  const [editionId, setEditionId] = useState('bipo-kit-pro');
 
   const activeShell = SHELL_COLORS.find((s) => s.id === shell) ?? SHELL_COLORS[0]!;
   const activeBtn = BUTTON_COLORS.find((b) => b.id === buttonColor) ?? BUTTON_COLORS[0]!;

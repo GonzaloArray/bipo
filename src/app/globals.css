@@ -28,6 +28,11 @@
   --stage-bg: #ebe7de;
   --emblem-bg: #111214;
   --emblem-eye: #f5f3ee;
+  --logo-shell-top: #ffffff;
+  --logo-shell-bottom: #e8e3d8;
+  --logo-shell-stroke: rgba(17, 18, 20, 0.24);
+  --logo-port: #1f2229;
+  --logo-speaker: rgba(17, 18, 20, 0.45);
   --ease-troko: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
@@ -53,6 +58,11 @@
   --stage-bg: #121317;
   --emblem-bg: #f5f3ee;
   --emblem-eye: #0b0c0e;
+  --logo-shell-top: #f7f4ec;
+  --logo-shell-bottom: #ded8ca;
+  --logo-shell-stroke: rgba(255, 255, 255, 0.32);
+  --logo-port: #222630;
+  --logo-speaker: rgba(17, 18, 20, 0.55);
   --ease-troko: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
@@ -282,39 +292,22 @@ body {
   background: var(--surface);
 }
 
-/* Navbar micro mark */
-.brand-mark {
-  width: 32px;
-  height: 27px;
-  border-radius: 8px;
-  background: var(--emblem-bg);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+/* Subtle living eye blink on Bipo SVG logo */
+@keyframes bipoEyeBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.14);
+  }
 }
 
-.brand-mark::before {
-  content: "";
-  position: absolute;
-  left: 1.5px;
-  top: 8.5px;
-  width: 2.5px;
-  height: 9px;
-  border-radius: 2px;
-  background: var(--bg);
-  opacity: 0.72;
-}
-
-.brand-mark::after {
-  content: "";
-  position: absolute;
-  right: -2.5px;
-  top: 9px;
-  width: 3px;
-  height: 8px;
-  border-radius: 0 3px 3px 0;
-  background: var(--accent);
+.bipo-logo-eyes rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bipoEyeBlink 5.6s ease-in-out infinite;
 }
 
 /* FAQ minimal hairline */
@@ -350,7 +343,8 @@ body {
   .hero-fade-4,
   .hero-fade-5,
   .marquee-track,
-  .reveal-block {
+  .reveal-block,
+  .bipo-logo-eyes rect {
     animation: none;
     opacity: 1;
     transform: none;

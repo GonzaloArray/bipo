@@ -1,19 +1,20 @@
 import Link from 'next/link';
+import { BipoLogo } from './BipoLogo';
 
 export function Footer() {
   return (
     <footer className="border-t py-14" style={{ background: 'var(--bg-2)', borderColor: 'var(--border)' }}>
       <div className="bipo-container grid gap-10 border-b pb-10 md:grid-cols-[1.3fr_0.7fr]" style={{ borderColor: 'var(--border)' }}>
         <div>
-          <div className="mb-3 flex items-center gap-3">
-            <span className="font-display text-2xl font-extrabold tracking-tight">bipo</span>
-            <span className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: 'var(--fg-muted)' }}>
-              Robótica + IA para familias
-            </span>
+          <div className="mb-4">
+            <Link href="/" className="inline-flex no-underline" aria-label="Bipo Inicio">
+              <BipoLogo size="lg" tagline="Kit para crear tu primer robot" />
+            </Link>
           </div>
           <p className="m-0 max-w-md text-sm" style={{ color: 'var(--fg-muted)' }}>
-            Un robot real con inteligencia artificial pensado para despertar curiosidad lejos de las
-            redes sociales. Sin cámara, con un solo botón físico y respaldo directo en Argentina.
+            Un kit de herramientas real con inteligencia artificial pensado para despertar curiosidad
+            en casa, lejos de las redes sociales. Sin cámara, con un solo botón físico y respaldo
+            directo en Argentina.
           </p>
         </div>
 

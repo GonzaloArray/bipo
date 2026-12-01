@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BipoCenterStage } from '@/components/BipoCenterStage';
 import { JsonLd } from '@/components/JsonLd';
+import { PackagingKitShowcase } from '@/components/PackagingKitShowcase';
 import { Reveal } from '@/components/Reveal';
 import { FAQS, SITE_URL } from '@/lib/catalog';
 
@@ -8,9 +9,9 @@ const SQUARE_CARDS = [
   {
     num: '01',
     href: '/robot',
-    title: 'Elegí cómo empezar',
+    title: 'Elegí tu kit o armado',
     subtitle: 'Para todos los bolsillos',
-    desc: 'Arrancá con el kit económico para armar en casa desde $64.900, o recibilo armado listo para regalar y prender en 2 minutos.',
+    desc: 'Arrancá con el kit de herramientas desde $64.900 para crear tu primer robot en casa, o recibilo armado listo para regalar.',
     cta: 'Ver opciones y precios',
     img: '/images/card-bipo.png',
     alt: 'Bipo armado en blanco hueso con botón celeste y puerto USB-C interno lateral',
@@ -95,10 +96,14 @@ export default function HomePage() {
       },
       {
         '@type': 'Product',
-        name: 'Bipo — Robot educativo con IA para chicos y familias (Argentina)',
+        name: 'Bipo — Kit de herramientas para crear tu primer robot con IA (Argentina)',
         description:
-          'El primer robot real con inteligencia artificial pensado para que chicos y padres armen juntos y jueguen todos los días sin redes sociales ni cámara.',
-        image: [`${SITE_URL}/images/card-bipo.png`, `${SITE_URL}/images/card-piezas.png`],
+          'El primer kit de herramientas para crear un robot real con inteligencia artificial en casa, pensado para que chicos y padres armen juntos sin saber electrónica.',
+        image: [
+          `${SITE_URL}/images/packaging-kit-box.jpg`,
+          `${SITE_URL}/images/card-bipo.png`,
+          `${SITE_URL}/images/card-piezas.png`,
+        ],
         brand: { '@type': 'Brand', name: 'Bipo' },
         countryOfOrigin: 'AR',
         offers: {
@@ -128,7 +133,10 @@ export default function HomePage() {
       {/* 1. GROUNDED 3D BIPO HERO — SPEAKS DIRECTLY TO PARENTS */}
       <BipoCenterStage />
 
-      {/* 2. FULL-BLEED W-100 FLUSH-JOINED SQUARE CARDS */}
+      {/* 2. PACKAGING SHOWCASE — KIT DE HERRAMIENTAS PARA CREAR TU PRIMER ROBOT */}
+      <PackagingKitShowcase />
+
+      {/* 3. FULL-BLEED W-100 FLUSH-JOINED SQUARE CARDS */}
       <section className="w-full" aria-label="Conocé cómo funciona Bipo">
         <div className="square-wall">
           {SQUARE_CARDS.map((card) => (
