@@ -5,9 +5,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { BUILD_STEPS, SITE_URL } from '@/lib/catalog';
 
 export const metadata: Metadata = {
-  title: 'Guía DIY — Cómo armar tu robot Bipo ESP32-S3 N16R8 pin por pin',
+  title: 'Cómo armar tu Bipo — 6 pasos súper fáciles para chicos y familias',
   description:
-    'Tabla de pines GPIO verificada y checklist paso a paso para armar el robot de escritorio Bipo con ESP32-S3 N16R8, pantalla ST7789 240×240, INMP441 y MAX98357A.',
+    'Guía paso a paso sin palabras difíciles para construir tu primer robot amigo en casa. Abrí la caja de herramientas, seguí los 6 pasos y dale vida a Bipo.',
   alternates: { canonical: '/armar' },
 };
 
@@ -22,12 +22,12 @@ export default function ArmarPage() {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE_URL },
-                { '@type': 'ListItem', position: 2, name: 'Guía DIY', item: `${SITE_URL}/armar` },
+                { '@type': 'ListItem', position: 2, name: 'Cómo se arma', item: `${SITE_URL}/armar` },
               ],
             },
             {
               '@type': 'HowTo',
-              name: 'Cómo armar tu robot de escritorio Bipo sobre ESP32-S3 N16R8',
+              name: 'Cómo armar tu primer robot Bipo en 6 pasos simples',
               totalTime: 'PT45M',
               step: BUILD_STEPS.map((s) => ({ '@type': 'HowToStep', name: s.title, text: s.desc })),
             },
@@ -40,14 +40,14 @@ export default function ArmarPage() {
           <nav className="font-mono-tech mb-4 flex gap-2 text-xs" style={{ color: 'var(--fg-muted)' }}>
             <Link href="/" className="no-underline hover:underline">Inicio</Link>
             <span>/</span>
-            <span>Guía DIY</span>
+            <span>Cómo se arma</span>
           </nav>
-          <h1 className="font-display m-0 mb-3 text-4xl font-black tracking-tight sm:text-5xl">
-            Guía de armado pin por pin.
+          <h1 className="font-display m-0 mb-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            Armá tu primer robot en 6 pasos.
           </h1>
           <p className="m-0 max-w-2xl text-base" style={{ color: 'var(--fg-muted)' }}>
-            Pantalla y micrófono a <code>3V3</code>, amplificador a <code>5V</code> y tierra común{' '}
-            <code>GND</code>. Un solo botón en <code>GPIO 0</code> y datos/carga en la oreja USB-C.
+            Sin palabras difíciles ni cuentas raras. Seguí cada misión a tu ritmo, marcá lo que ya
+            hiciste y en menos de una tarde tu Bipo va a estar charlando con vos.
           </p>
         </div>
       </section>

@@ -48,8 +48,8 @@ export function RobotConfiguratorClient() {
             className="font-mono-tech mb-1 flex items-center justify-between text-[11px] uppercase tracking-wider"
             style={{ color: 'var(--fg-muted)' }}
           >
-            <span>{exploded ? 'Vista interna 3D' : `${activeShell.name} · Botón ${activeBtn.name.toLowerCase()}`}</span>
-            <span>{exploded ? 'Clic para armar' : 'Clic para desarmar'}</span>
+            <span>{exploded ? '¡Mirá adentro!' : `${activeShell.name} · Botón ${activeBtn.name.toLowerCase()}`}</span>
+            <span>{exploded ? 'Tocá para armarlo' : 'Tocá para abrirlo'}</span>
           </div>
 
           <Bipo3DStage
@@ -63,7 +63,7 @@ export function RobotConfiguratorClient() {
 
           <p className="m-0 mt-1 min-h-[1.6rem] text-center text-xs" style={{ color: 'var(--fg-muted)' }}>
             {exploded
-              ? 'Todas las piezas reales que vienen adentro de tu Bipo · Arrastrá para girar 360°'
+              ? '¡Todas las piecitas que vienen en tu caja! · Movelo para girarlo'
               : `${activeMood.label} — ${activeMood.desc}`}
           </p>
 
@@ -95,7 +95,7 @@ export function RobotConfiguratorClient() {
         <div className="border-b pb-7" style={{ borderColor: 'var(--border)' }}>
           <div className="mb-3 flex items-baseline justify-between text-sm">
             <strong className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: 'var(--fg-muted)' }}>
-              1 · Color de carcasa
+              1 · Color de su casita
             </strong>
             <span className="font-medium">{activeShell.name}</span>
           </div>
@@ -124,7 +124,7 @@ export function RobotConfiguratorClient() {
         <div className="border-b pb-7" style={{ borderColor: 'var(--border)' }}>
           <div className="mb-3 flex items-baseline justify-between text-sm">
             <strong className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: 'var(--fg-muted)' }}>
-              2 · Color del botón único lateral
+              2 · Color del botón mágico
             </strong>
             <span className="font-medium">{activeBtn.name}</span>
           </div>
@@ -153,7 +153,7 @@ export function RobotConfiguratorClient() {
         <div className="border-b pb-7" style={{ borderColor: 'var(--border)' }}>
           <div className="mb-3 flex items-baseline justify-between text-sm">
             <strong className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: 'var(--fg-muted)' }}>
-              3 · Probá sus expresiones en vivo
+              3 · Probá sus caritas y gestos
             </strong>
             <span className="text-xs" style={{ color: 'var(--fg-muted)' }}>
               En la pantalla 3D

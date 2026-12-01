@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { CadViewer3D } from '@/components/CadViewer3D';
 
 export const metadata: Metadata = {
-  title: 'Maqueta 3D para imprimir (STL) + Lista de componentes',
+  title: 'Ver a Bipo en 3D y crear su casita en impresora 3D',
   description:
-    'Inspeccioná la maqueta 3D real 1:1 de Bipo (84 × 66 × 38 mm) con todos sus componentes electrónicos adentro, descargá los STL listos para impresora 3D y armá tu compra en MercadoLibre.',
+    'Abrí a Bipo en pedacitos, miralo por dentro, descargá su casita lista para impresora 3D y mirá la lista simple de piecitas para armarlo en casa.',
   alternates: { canonical: '/maqueta' },
 };
 
@@ -19,15 +19,14 @@ export default function MaquetaPage() {
             <span>/</span>
             <Link href="/armar" className="no-underline hover:underline">Cómo se arma</Link>
             <span>/</span>
-            <span>Maqueta 3D e impresión</span>
+            <span>Ver en 3D</span>
           </nav>
           <h1 className="font-display m-0 mb-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Maqueta 3D lista para impresora 3D.
+            Mirá a Bipo por dentro y hacé su casita en 3D.
           </h1>
           <p className="m-0 max-w-2xl text-base" style={{ color: 'var(--fg-muted)' }}>
-            Revisá cada pieza en escala 1:1 con los componentes reales adentro (Rayos X y despiece),
-            descargá los archivos <strong>.STL</strong> validados sin soportes y revisá la lista exacta
-            para comprar en MercadoLibre Argentina.
+            Abrilo en pedacitos, miralo transparente para ver dónde va cada parte, descargá las
+            piezas listas para impresora 3D y mirá qué necesitás para armarlo en casa.
           </p>
         </div>
       </section>

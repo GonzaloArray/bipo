@@ -11,9 +11,9 @@ const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
   { href: '/robot', label: 'Elegir Bipo' },
   { href: '/armar', label: 'Cómo se arma' },
-  { href: '/maqueta', label: 'Maqueta 3D' },
-  { href: '/piezas', label: 'Repuestos' },
-  { href: '/center', label: 'Configurar' },
+  { href: '/maqueta', label: 'Ver en 3D' },
+  { href: '/piezas', label: 'Piecitas' },
+  { href: '/center', label: 'Su voz' },
 ];
 
 export function Header() {

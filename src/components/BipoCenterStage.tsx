@@ -7,12 +7,12 @@ import { SHELL_COLORS } from '@/lib/catalog';
 import { Bipo3DStage, type BipoPartId } from './Bipo3DStage';
 
 const PART_CAPTIONS: Record<BipoPartId, string> = {
-  ojos: 'Sus ojitos · Pantallita segura sin redes ni videos adictivos · Clic para armar',
-  cerebro: 'El cerebro · Escucha preguntas, piensa y responde en voz alta · Clic para armar',
-  oreja: 'Puerto USB-C interno · Protegido adentro del costado, se enchufa como un cargador · Clic para armar',
-  audio: 'Voz y oído · Habla claro y escucha solo cuando apretás el botón · Clic para armar',
-  boton: 'Un solo botón · Un toque y ya pueden jugar hablando · Clic para armar',
-  carcasa: 'Carcasa 3D abierta · Impresa en Argentina y con planos gratis para imprimir · Clic para armar',
+  ojos: 'Sus ojitos · Una pantallita llena de gestos simpáticos, sin redes ni videos · Tocá para armarlo',
+  cerebro: 'Su cerebro · Escucha tus preguntas, piensa rápido y te responde en voz alta · Tocá para armarlo',
+  oreja: 'Su enchufe escondido · Adentro del costado, se conecta igual que un cargador · Tocá para armarlo',
+  audio: 'Su oído y su voz · Te escucha solo cuando apretás el botón y te habla clarito · Tocá para armarlo',
+  boton: 'Su botón mágico · Un solo toque para charlar, preguntar o jugar · Tocá para armarlo',
+  carcasa: 'Su casita de colores · Suave, resistente y la podés imprimir en 3D gratis · Tocá para armarlo',
 };
 
 export function BipoCenterStage() {
@@ -23,8 +23,8 @@ export function BipoCenterStage() {
   const caption = exploded
     ? focusPart
       ? PART_CAPTIONS[focusPart]
-      : 'Así es Bipo por dentro · Hacé otro clic para volver a armarlo'
-    : 'Hacé clic en Bipo para ver cómo es por dentro · Arrastrá para girarlo';
+      : '¡Mirá cómo es Bipo por dentro! · Tocá otra vez para volver a armarlo'
+    : 'Tocá a Bipo para abrirlo y ver sus piecitas · Movelo para girarlo';
 
   return (
     <section className="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24">
@@ -39,8 +39,8 @@ export function BipoCenterStage() {
           className="hero-fade-2 m-0 mb-2 max-w-[54ch] text-base leading-relaxed sm:text-xl"
           style={{ color: 'var(--fg-muted)' }}
         >
-          El kit de herramientas para crear tu primer robot con inteligencia artificial. Sin saber
-          programar ni electrónica: abrís la caja, armás tus piezas paso a paso y aprendés creando.
+          Tu primera caja de herramientas para crear un robot amigo de verdad. No hace falta saber
+          nada de compus: abrís la caja, armás tus piecitas paso a paso y ¡a jugar hablando!
         </p>
 
         {/* Grounded 3D Bipo resting on a table: 1 click = explode, next click = assemble */}
@@ -109,7 +109,7 @@ export function BipoCenterStage() {
               }}
             >
               <Layers size={15} />
-              {exploded ? 'Volver a armar' : 'Desarmar en 3D'}
+              {exploded ? 'Volver a armar' : 'Abrir por dentro'}
             </button>
 
             <Link
@@ -117,12 +117,12 @@ export function BipoCenterStage() {
               className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold no-underline transition-transform hover:-translate-y-0.5"
               style={{ background: 'var(--fg)', color: 'var(--bg)' }}
             >
-              Elegir mi Kit Bipo <ArrowRight size={15} />
+              Armar mi Bipo <ArrowRight size={15} />
             </Link>
           </div>
 
           <span className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-            Sin conocimientos previos · Guías y planos 3D gratis · Kits desde $64.900 en Argentina
+            Pensado para chicos y familias · Guía con dibujos gratis · Kits desde $64.900 en Argentina
           </span>
         </div>
       </div>

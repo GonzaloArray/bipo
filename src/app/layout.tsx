@@ -29,11 +29,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'bipo — Kit de herramientas para crear tu primer robot con IA · Argentina',
+    default: 'bipo — Tu primera caja de herramientas para crear un robot amigo · Argentina',
     template: '%s | bipo Argentina',
   },
   description:
-    'Conocé Bipo: el kit de herramientas para crear tu primer robot con inteligencia artificial en casa. Piezas reales sin soldadura, herramientas incluidas, puerto USB-C interno y un solo botón.',
+    'Conocé Bipo: la caja de herramientas para que chicos y familias armen su primer robot amigo que habla, escucha y pone caras graciosas. Sin cosas difíciles, sin redes ni cámara.',
   alternates: {
     canonical: '/',
     languages: { 'es-AR': '/' },

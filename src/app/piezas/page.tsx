@@ -5,9 +5,9 @@ import { PartsStoreClient } from '@/components/PartsStoreClient';
 import { COMPONENTS_CATALOG, SITE_URL } from '@/lib/catalog';
 
 export const metadata: Metadata = {
-  title: 'Tienda de Piezas — ESP32-S3 N16R8, ST7789, INMP441, MAX98357A y Carcasa 3D',
+  title: 'Las piecitas de Bipo — Conocé cada parte y conseguí repuestos en Argentina',
   description:
-    'Componentes electrónicos verificados con stock en Argentina para armar tu robot Bipo: ESP32-S3 N16R8, IPS ST7789, módulos I2S con pines soldados y carcasa PLA+ con oreja USB-C.',
+    'Descubrí qué lleva Bipo adentro: su cerebro, sus ojitos, su oído, su boquita parlante y su casita de colores. Llevá una piecita suelta o el combo completo.',
   alternates: { canonical: '/piezas' },
 };
 
@@ -56,12 +56,12 @@ export default function PiezasPage() {
             <span>/</span>
             <span>Piezas</span>
           </nav>
-          <h1 className="font-display m-0 mb-3 text-4xl font-black tracking-tight sm:text-5xl">
-            Componentes verificados, stock en Argentina.
+          <h1 className="font-display m-0 mb-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            Conocé cada piecita de Bipo.
           </h1>
           <p className="m-0 max-w-2xl text-base" style={{ color: 'var(--fg-muted)' }}>
-            Cada placa, pantalla y módulo I2S está probado con nuestro firmware antes de despacharse.
-            Llevá una pieza puntual o el kit completo con 10% OFF automático.
+            Cada parte tiene un superpoder distinto: una piensa, otra mira, otra escucha y otra
+            habla. Podés llevar una piecita de repuesto o las 6 juntas con 10% de descuento.
           </p>
         </div>
       </section>

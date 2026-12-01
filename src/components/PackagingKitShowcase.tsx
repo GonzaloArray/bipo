@@ -11,39 +11,39 @@ const PACKAGING_VIEWS = [
     label: 'La caja del kit',
     icon: Box,
     src: '/images/packaging-kit-box.jpg',
-    alt: 'Packaging kraft de Bipo presentado como kit de herramientas para crear tu primer robot junto al Bipo armado',
-    caption: 'Caja kraft rígida Industria Argentina · Pensada para regalar, guardar tus herramientas y abrir en familia.',
+    alt: 'Caja de herramientas Bipo para crear tu primer robot junto al Bipo armado',
+    caption: 'Una caja fuerte y linda hecha en Argentina para regalar, guardar tus herramientas y abrir juntos.',
   },
   {
     id: 'open',
-    label: 'Adentro del maletín',
+    label: '¿Qué trae adentro?',
     icon: Wrench,
     src: '/images/packaging-kit-open.jpg',
-    alt: 'Interior abierto del kit de herramientas Bipo con piezas reales pre-soldadas, carcasa 3D, botón único, destornillador, cable USB-C y guía paso a paso',
-    caption: 'Compartimentos ordenados con cada pieza identificada, destornillador incluido y guía visual paso a paso.',
+    alt: 'Caja abierta de Bipo con todas las piecitas ordenadas, su casita, botón celeste, destornillador para chicos, cable y guía con dibujos',
+    caption: 'Cada piecita en su lugar, con destornillador apto para chicos y guía ilustrada paso a paso.',
   },
 ] as const;
 
 const KIT_ITEMS = [
   {
     num: '01',
-    title: 'Carcasa 3D + botón único',
-    desc: 'Frente y dorso impresos en Argentina con puerto USB-C interno y 1 solo botón táctil lateral.',
+    title: 'Su casita de color + botón mágico',
+    desc: 'Dos tapitas suaves con bordes redondeados, un agujerito escondido para el cable y 1 solo botón para hablarle.',
   },
   {
     num: '02',
-    title: 'Electrónica real sin soldar',
-    desc: 'Cerebro ESP32-S3, visor OLED de ojos expresivos, micrófono y parlante ya preparados para encastrar.',
+    title: 'Su cerebro, ojitos, oído y voz',
+    desc: 'Todas las piecitas reales ya preparadas para encastrar sin herramientas difíciles ni cosas peligrosas.',
   },
   {
     num: '03',
-    title: 'Herramientas incluidas',
-    desc: 'Destornillador de precisión apto para chicos, 4 tornillos M2 y cable USB-C trenzado listo para usar.',
+    title: 'Tus propias herramientas',
+    desc: 'Un destornillador cómodo para manos chicas, 4 tornillitos y su cable trenzado listo para enchufar.',
   },
   {
     num: '04',
-    title: 'Guía visual en español',
-    desc: 'Manual ilustrado paso a paso para construir tu primer robot en menos de 45 minutos, sin saber nada previo.',
+    title: 'Guía con dibujos paso a paso',
+    desc: 'Explicada bien fácil para que puedas construir tu primer robot en una tarde, aunque sea tu primera vez.',
   },
 ];
 
@@ -69,10 +69,10 @@ export function PackagingKitShowcase({ compact = false }: PackagingKitShowcasePr
               className="font-mono-tech mb-2.5 block text-xs uppercase tracking-widest"
               style={{ color: 'var(--accent)' }}
             >
-              El packaging · Kit de herramientas
+              Tu caja de herramientas
             </span>
             <h2 className="font-display m-0 text-3xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl">
-              Tu primer kit de herramientas para crear un robot real.
+              Una caja mágica para construir tu primer robot.
             </h2>
           </div>
 
@@ -156,10 +156,10 @@ export function PackagingKitShowcase({ compact = false }: PackagingKitShowcasePr
           <Reveal delay={90} className="flex flex-col justify-between gap-6">
             <div>
               <p className="m-0 mb-6 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--fg-muted)' }}>
-                No viene sellado como un juguete descartable: llega como una{' '}
-                <strong style={{ color: 'var(--fg)' }}>caja de herramientas pensada para aprender</strong>.
-                Abrís la tapa, encontrás cada componente real en su lugar y en una tarde construyen
-                su primer robot con inteligencia artificial.
+                No es un juguete cerrado que no te deja ver nada: llega como una{' '}
+                <strong style={{ color: 'var(--fg)' }}>caja de herramientas de inventor</strong>.
+                Abrís la tapa, agarrás tu destornillador y en una tarde armás un amigo que te
+                escucha, te contesta y pone caras graciosas.
               </p>
 
               <div className="border-t" style={{ borderColor: 'var(--border)' }}>

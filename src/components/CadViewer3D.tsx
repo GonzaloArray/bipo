@@ -27,89 +27,89 @@ const ML_BOM_ITEMS: BomItem[] = [
   {
     id: 'ml-esp32',
     num: '01',
-    name: 'ESP32-S3 DevKitC-1 N16R8',
-    spec: '16 MB Flash · 8 MB Octal PSRAM · Doble USB-C',
-    dims: '62.8 × 25.4 mm (cuna hasta 69.6 × 28.6 mm)',
+    name: 'El cerebro de Bipo',
+    spec: 'Piensa tus respuestas y se conecta al Wi-Fi de casa',
+    dims: 'Para buscar: ESP32-S3 N16R8',
     qty: '1 u.',
     estArs: '~$18.000 – $26.000',
-    checkTip: 'Confirmá en el título o ficha que diga N16R8 (8 MB PSRAM). Sin PSRAM no corre el audio IA.',
+    checkTip: 'Pedile a un grande que verifique que el título diga N16R8 para que Bipo tenga memoria de sobra para hablar.',
     mlQuery: 'esp32 s3 n16r8',
   },
   {
     id: 'ml-st7789',
     num: '02',
-    name: 'Pantalla IPS 1.3" 240×240 ST7789',
-    spec: 'SPI 7 pines (GND, VCC, SCL, SDA, RES, DC, BLK) · 3.3V',
-    dims: 'PCB 27.8 × 39.2 mm · Visible 23.4 × 23.4 mm',
+    name: 'La pantallita de sus ojitos',
+    spec: 'Muestra sus ojos brillantes, sonrisas, guiños y sorpresas',
+    dims: 'Para buscar: Pantalla 1.3" ST7789 (7 pines)',
     qty: '1 u.',
     estArs: '~$12.000 – $19.000',
-    checkTip: 'Elegí el módulo cuadrado de 1.3" 240×240 sin táctil (GMT130-V1.0, 7 pines).',
+    checkTip: 'Es la pantallita cuadrada chiquita de 1.3 pulgadas que encaja justo en la ventana de su carita.',
     mlQuery: 'display ips 1.3 240x240 st7789',
   },
   {
     id: 'ml-inmp441',
     num: '03',
-    name: 'Micrófono Digital I2S INMP441',
-    spec: 'MEMS 24-bit omnidireccional · 3.3V · Placa circular',
-    dims: 'Ø 14.0 × 2.2 mm (agujero frontal Ø 2.4 mm)',
+    name: 'El oído de Bipo',
+    spec: 'Escucha todo lo que le preguntás y le contás',
+    dims: 'Para buscar: Micrófono INMP441',
     qty: '1 u.',
     estArs: '~$6.500 – $10.000',
-    checkTip: 'Ideal si viene con pines ya soldados (o soldarlos hacia atrás para que apoye plano).',
+    checkTip: 'Es una piecita redonda chiquitita que va pegada detrás del agujerito de adelante.',
     mlQuery: 'microfono inmp441 i2s',
   },
   {
     id: 'ml-max98357',
     num: '04',
-    name: 'Amplificador I2S MAX98357A 3W',
-    spec: 'Clase D mono · 5V · Entrada digital I2S',
-    dims: '19.4 × 17.8 mm (cuna hasta 21.6 × 21.6 mm)',
+    name: 'El potenciador de voz',
+    spec: 'Hace que la voz de Bipo se escuche fuerte y clara',
+    dims: 'Para buscar: Amplificador MAX98357A',
     qty: '1 u.',
     estArs: '~$7.500 – $11.000',
-    checkTip: 'Cualquier módulo MAX98357A de 3W con bornera azul/verde entra en la cuna trasera.',
+    checkTip: 'Conecta el cerebro con el parlantito para que te cuente historias sin ruido.',
     mlQuery: 'amplificador max98357a i2s',
   },
   {
     id: 'ml-speaker',
     num: '05',
-    name: 'Mini Parlante 4Ω 3W compacto',
-    spec: '4 Ohms · 3W · Con caja acústica o cable Dupont/JST',
-    dims: '35 × 25 × 8 mm (máx. 35.6 × 25.6 × 10 mm)',
+    name: 'La boquita parlante',
+    spec: 'Por donde sale su voz, sus risas y los sonidos de juegos',
+    dims: 'Para buscar: Mini parlante 4 ohm 3W chico',
     qty: '1 u.',
     estArs: '~$5.500 – $9.500',
-    checkTip: 'Buscá formato rectangular chico (~30×20 o 35×25 mm) o redondo fino Ø28 mm.',
+    checkTip: 'Tiene que ser bien chiquito (cerca de 3,5 × 2,5 cm) para entrar cómodo detrás de los puntitos.',
     mlQuery: 'mini parlante 4 ohm 3w arduino',
   },
   {
     id: 'ml-switch',
     num: '06',
-    name: 'Pulsador táctil 6×6×5 mm (Tact Switch)',
-    spec: 'Normalmente abierto · 2 o 4 pines · GPIO 0 → GND',
-    dims: '6.0 × 6.0 × 5.0 mm (soporte interno integrado)',
+    name: 'El botoncito de adentro',
+    spec: 'Hace el clic suave cuando apretás el botón mágico del costado',
+    dims: 'Para buscar: Pulsador 6×6×5 mm',
     qty: '1 u. (vienen x10)',
     estArs: '~$1.500 – $3.500',
-    checkTip: 'Altura 5 mm exacta para que calce detrás de la tecla celeste impresa.',
+    checkTip: 'Va escondido justo detrás de la tecla celeste para que Bipo sepa cuándo le querés hablar.',
     mlQuery: 'pulsador tact switch 6x6x5',
   },
   {
     id: 'ml-dupont',
     num: '07',
-    name: 'Cables Dupont Hembra-Hembra 10 cm',
-    spec: 'Tira x20 o x40 · 10 cm ideales para que no sobre cable',
-    dims: 'Conectores 2.54 mm (sin soldadura si tienen pines)',
-    qty: '1 tira (usás ~16)',
+    name: 'Cables de colores para unir todo',
+    spec: 'Se enchufan fácil con la mano, como ladrillitos',
+    dims: 'Para buscar: Cables Dupont hembra-hembra 10 cm',
+    qty: '1 tira',
     estArs: '~$3.000 – $5.000',
-    checkTip: 'Mejor 10 cm que 20 cm para cerrar prolijo dentro de la carcasa de 38 mm.',
+    checkTip: 'Los cortitos de 10 cm son ideales porque quedan súper prolijos adentro de la casita.',
     mlQuery: 'cables dupont hembra hembra 10cm',
   },
   {
     id: 'ml-screws',
     num: '08',
-    name: 'Tornillos M2.5 × 8 mm + Cable USB-C de datos',
-    spec: '4 tornillos cabeza fresada/cilíndrica M2.5×8 + USB-C datos',
-    dims: 'Postes piloto Ø 2.1 mm · Avellanado Ø 5.4 mm',
+    name: '4 tornillitos + su cable del costado',
+    spec: 'Cierran la casita y conectan a Bipo a la compu o cargador',
+    dims: 'Para buscar: Tornillos M2.5 × 8 mm + cable USB-C',
     qty: '4 tornillos + 1 cable',
     estArs: '~$4.500 – $9.000',
-    checkTip: 'El cable USB-C tiene que ser DE DATOS (no solo carga) para flashear en Bipo Center.',
+    checkTip: 'Usá un cable USB-C común de celular que también pase datos (no solo carga).',
     mlQuery: 'tornillos m2.5 x 8mm',
   },
 ];
@@ -118,42 +118,42 @@ const PRINT_FILES = [
   {
     href: '/downloads/bipo_front_shell.stl',
     name: 'bipo_front_shell.stl',
-    title: 'Carcasa frontal (tapa)',
-    dims: '84 × 66 × 15 mm · 3.550 tris',
-    orient: 'Cara frontal hacia abajo (Z=0) · 0 soportes',
-    badge: 'STL',
+    title: 'La carita de Bipo',
+    dims: '8,4 × 6,6 cm · Ventana de ojitos y puntitos de voz',
+    orient: 'Lista para imprimir sin soportes',
+    badge: 'PARTE 1',
   },
   {
     href: '/downloads/bipo_rear_shell.stl',
     name: 'bipo_rear_shell.stl',
-    title: 'Chasis trasero + USB-C interno',
-    dims: '84 × 66 × 25 mm · 5.930 tris',
-    orient: 'Espalda plana hacia abajo (Z=0) · 0 soportes',
-    badge: 'STL',
+    title: 'La espalda + agujerito del cable',
+    dims: '8,4 × 6,6 cm · Donde descansan todas las piecitas',
+    orient: 'Lista para imprimir sin soportes',
+    badge: 'PARTE 2',
   },
   {
     href: '/downloads/bipo_single_button.stl',
     name: 'bipo_single_button.stl',
-    title: 'Botón único lateral (GPIO 0)',
-    dims: '11.2 × 19.2 × 6.8 mm · 496 tris',
-    orient: 'Base ancha hacia abajo (Z=0) · 0 soportes',
-    badge: 'STL',
+    title: 'El botón mágico del costado',
+    dims: 'Tecla suave segura para manos chicas',
+    orient: 'Lista para imprimir sin soportes',
+    badge: 'PARTE 3',
   },
   {
     href: '/downloads/bipo_full_assembly.stl',
     name: 'bipo_full_assembly.stl',
-    title: 'Ensamble completo cerrado',
-    dims: '84 × 66 × 38 mm · Referencia 1:1',
-    orient: 'Para inspección global en laminador',
-    badge: 'STL',
+    title: 'Casita entera armada',
+    dims: '8,4 × 6,6 × 3,8 cm · Para ver cómo queda cerrada',
+    orient: 'Archivo de referencia completa',
+    badge: 'ENTERO',
   },
   {
     href: '/downloads/bipo_cad_assembly.glb',
     name: 'bipo_cad_assembly.glb',
-    title: 'Maqueta 3D completa + PCBs',
-    dims: 'Modelo 3D en color (Blender / visor)',
-    orient: 'Carcasas + todos los componentes reales adentro',
-    badge: 'GLB',
+    title: 'Bipo completo en 3D con colores',
+    dims: 'Incluye su casita y todas las piecitas de adentro',
+    orient: 'Para abrirlo en cualquier visor 3D',
+    badge: '3D COLOR',
   },
 ];
 
@@ -173,11 +173,11 @@ const EXPLODE_OFFSETS: Record<string, THREE.Vector3> = {
 };
 
 const CAM_PRESETS: Record<CamPreset, { pos: [number, number, number]; label: string }> = {
-  iso: { pos: [1.35, 0.62, 1.72], label: 'Isométrica' },
-  front: { pos: [0, 0.04, 1.85], label: 'Frente' },
-  usb: { pos: [-1.75, 0.16, 0.25], label: 'USB-C (izq.)' },
+  iso: { pos: [1.35, 0.62, 1.72], label: 'Vista 3D' },
+  front: { pos: [0, 0.04, 1.85], label: 'Carita' },
+  usb: { pos: [-1.75, 0.16, 0.25], label: 'Cable (izq.)' },
   button: { pos: [1.75, 0.16, 0.25], label: 'Botón (der.)' },
-  back: { pos: [-0.35, 0.22, -1.85], label: 'Atrás' },
+  back: { pos: [-0.35, 0.22, -1.85], label: 'Espalda' },
 };
 
 const ML_CHECK_KEY = 'bipo_ml_bom_checked_v2';
@@ -398,12 +398,12 @@ export function CadViewer3D() {
             className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
             style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}
           >
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Modo de visualización CAD">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Cómo ver a Bipo en 3D">
               {(
                 [
-                  { id: 'assembled', label: 'Armado 1:1', icon: Box },
-                  { id: 'exploded', label: 'Despiece CAD', icon: Layers },
-                  { id: 'xray', label: 'Rayos X', icon: Eye },
+                  { id: 'assembled', label: 'Todo armado', icon: Box },
+                  { id: 'exploded', label: 'Abrir en pedacitos', icon: Layers },
+                  { id: 'xray', label: 'Ver transparente', icon: Eye },
                 ] as const
               ).map((m) => {
                 const Icon = m.icon;
@@ -459,7 +459,7 @@ export function CadViewer3D() {
             <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
             {loading ? (
               <div className="font-mono-tech pointer-events-none absolute inset-0 flex items-center justify-center text-xs">
-                Cargando maqueta CAD 1:1 (Blender STL/GLB)...
+                Cargando a Bipo en 3D...
               </div>
             ) : null}
             {loadErr ? (
@@ -472,13 +472,13 @@ export function CadViewer3D() {
                 className="font-mono-tech px-2.5 py-1 text-[10px] uppercase tracking-widest backdrop-blur-md"
                 style={{ background: 'rgba(11,12,14,0.74)', color: '#f5f3ee' }}
               >
-                84.0 × 66.0 × 38.0 mm · Pared 2.6 mm · Manifold 0 errores
+                Tamaño real: 8,4 × 6,6 cm · Listo para impresora 3D
               </span>
               <span
                 className="font-mono-tech px-2.5 py-1 text-[10px] uppercase tracking-widest backdrop-blur-md"
                 style={{ background: 'rgba(11,12,14,0.74)', color: '#6cc8ff' }}
               >
-                Arrastrá para rotar · Rueda para zoom
+                Movelo para girarlo · Acercá con la rueda
               </span>
             </div>
           </div>
@@ -490,10 +490,10 @@ export function CadViewer3D() {
           >
             <div className="flex flex-wrap items-center gap-4">
               {[
-                { label: 'Carcasa frontal', checked: showFront, set: setShowFront },
-                { label: 'Chasis trasero', checked: showRear, set: setShowRear },
-                { label: 'Botón único', checked: showButton, set: setShowButton },
-                { label: 'Electrónica real', checked: showElectronics, set: setShowElectronics },
+                { label: 'La carita', checked: showFront, set: setShowFront },
+                { label: 'La espalda', checked: showRear, set: setShowRear },
+                { label: 'Botón mágico', checked: showButton, set: setShowButton },
+                { label: 'Piecitas de adentro', checked: showElectronics, set: setShowElectronics },
               ].map((l) => (
                 <label key={l.label} className="inline-flex cursor-pointer items-center gap-1.5 font-medium">
                   <input
@@ -527,9 +527,9 @@ export function CadViewer3D() {
         <div className="flex flex-col gap-5">
           <div className="border p-5" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
             <span className="font-mono-tech mb-1 block text-[11px] uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-              Listos para impresora 3D
+              Para hacer en impresora 3D
             </span>
-            <h2 className="font-display m-0 mb-4 text-xl font-extrabold">Descargar STL / GLB (v2.0)</h2>
+            <h2 className="font-display m-0 mb-4 text-xl font-extrabold">Descargá la casita de Bipo</h2>
 
             <div className="flex flex-col gap-2.5">
               {PRINT_FILES.map((f) => (
@@ -565,16 +565,19 @@ export function CadViewer3D() {
             </div>
           </div>
 
-          <div className="border p-5 text-xs" style={{ borderColor: 'var(--border)', background: 'var(--bg-2)' }}>
-            <span
-              className="font-mono-tech mb-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest"
+          <details className="border p-5 text-xs" style={{ borderColor: 'var(--border)', background: 'var(--bg-2)' }}>
+            <summary
+              className="font-mono-tech flex cursor-pointer list-none items-center justify-between gap-1.5 text-[11px] font-bold uppercase tracking-widest"
               style={{ color: 'var(--accent)' }}
             >
-              <Wrench size={12} /> Parámetros de impresión (Bambu / Prusa / Cura)
-            </span>
-            <ul className="m-0 grid gap-1.5 pl-4 leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
+              <span className="inline-flex items-center gap-1.5">
+                <Wrench size={12} /> Datos para la impresora 3D (para grandes)
+              </span>
+              <span>+</span>
+            </summary>
+            <ul className="m-0 mt-3 grid gap-1.5 pl-4 leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
               <li>
-                <strong style={{ color: 'var(--fg)' }}>Material:</strong> PLA+ mate (blanco hueso + botón celeste)
+                <strong style={{ color: 'var(--fg)' }}>Material:</strong> PLA+ mate (blanco nube + botón celeste)
               </li>
               <li>
                 <strong style={{ color: 'var(--fg)' }}>Boquilla / Capa:</strong> 0.4 mm · altura 0.20 mm · 3 paredes
@@ -584,10 +587,10 @@ export function CadViewer3D() {
                 <strong style={{ color: 'var(--fg)' }}>Soportes: NO</strong>
               </li>
               <li>
-                <strong style={{ color: 'var(--fg)' }}>Tolerancias:</strong> 0.25 mm en encastre y 0.30 mm en botón
+                <strong style={{ color: 'var(--fg)' }}>Tamaño real:</strong> 84 × 66 × 38 mm (apoyan planas sin girar)
               </li>
             </ul>
-          </div>
+          </details>
         </div>
       </div>
 
@@ -600,15 +603,14 @@ export function CadViewer3D() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b pb-5" style={{ borderColor: 'var(--border)' }}>
           <div className="max-w-2xl">
             <span className="font-mono-tech mb-1.5 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-              Lista de compras exacta · MercadoLibre Argentina ({checkedBom.length}/{ML_BOM_ITEMS.length})
+              Lista de compras en familia · MercadoLibre ({checkedBom.length}/{ML_BOM_ITEMS.length})
             </span>
             <h2 className="font-display m-0 mb-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Todo lo que necesitás comprar para este archivo 3D
+              Las 8 piecitas para armar a Bipo en casa
             </h2>
             <p className="m-0 text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-              Cada medida de la carcasa de <strong>84 × 66 × 38 mm</strong> está diseñada 1:1 para
-              estos 8 componentes. Tip para ahorrar envío: abrí los links y agregalos de un mismo
-              vendedor de electrónica (ej. <em>HobbyTronica</em>, <em>Todomicro</em> o <em>Electrocomponentes</em>).
+              Cada huequito de la casita está hecho a medida para estas piecitas. Consejo para mamá o
+              papá: si compran varias en el mismo negocio de MercadoLibre, suelen tener envío gratis.
             </p>
           </div>
         </div>

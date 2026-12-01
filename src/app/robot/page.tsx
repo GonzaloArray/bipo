@@ -33,11 +33,11 @@ export default function RobotPage() {
             <span>Kit Bipo</span>
           </nav>
           <h1 className="font-display m-0 mb-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Armá tu kit de herramientas Bipo.
+            Diseñá tu propio Bipo.
           </h1>
           <p className="m-0 max-w-2xl text-base" style={{ color: 'var(--fg-muted)' }}>
-            Personalizá el color de la carcasa y el botón único en 3D, probá sus gestos y elegí si
-            querés recibirlo como kit completo para crear tu primer robot en casa o ya armado.
+            Elegí el color de su casita y de su botón mágico, probá todas sus caritas divertidas y
+            decidí si querés armarlo vos en casa o recibirlo listo para jugar.
           </p>
         </div>
       </section>

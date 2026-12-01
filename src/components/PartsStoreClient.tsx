@@ -5,12 +5,12 @@ import { useApp } from '@/components/Providers';
 import { COMPONENTS_CATALOG, formatARS, type ComponentSku } from '@/lib/catalog';
 
 const CATS: { id: 'todos' | ComponentSku['category']; label: string }[] = [
-  { id: 'todos', label: 'Todos' },
-  { id: 'core', label: 'Core ESP32-S3' },
-  { id: 'carcasa', label: 'Carcasa 3D' },
-  { id: 'prototipado', label: 'Prototipado' },
-  { id: 'alternativa', label: 'Mini sin soldar' },
-  { id: 'herramientas', label: 'Taller' },
+  { id: 'todos', label: 'Todas' },
+  { id: 'core', label: 'Corazón y voz' },
+  { id: 'carcasa', label: 'Casita de color' },
+  { id: 'prototipado', label: 'Cables para probar' },
+  { id: 'alternativa', label: 'Súper fácil' },
+  { id: 'herramientas', label: 'Herramientas' },
 ];
 
 export function PartsStoreClient() {
@@ -34,13 +34,13 @@ export function PartsStoreClient() {
         >
           <div>
             <span className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-              Combo automático · -10% OFF + Envío bonificado
+              Combo completo · 10% OFF + Envío gratis
             </span>
-            <h2 className="font-display m-0 mt-1 text-xl font-black">
-              Las 6 piezas exactas del kit por $74.700 ARS
+            <h2 className="font-display m-0 mt-1 text-xl font-extrabold">
+              Llevá las 6 piecitas juntas por $74.700 ARS
             </h2>
             <p className="m-0 mt-1 text-sm" style={{ color: 'var(--fg-muted)' }}>
-              ESP32-S3 N16R8 + IPS 1.3&quot; ST7789 + INMP441 + MAX98357A + Parlante 3W + Carcasa 3D con oreja USB-C.
+              Cerebro + pantallita de ojitos + oído + potenciador de voz + boquita parlante + casita de colores con su botón mágico.
             </p>
           </div>
           <button

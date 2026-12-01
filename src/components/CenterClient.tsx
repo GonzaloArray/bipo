@@ -68,7 +68,7 @@ const PROFILE_STORAGE_KEY = 'bipo_center_profile_v1';
 export function CenterClient() {
   const { notify } = useApp();
   const [connected, setConnected] = useState(false);
-  const [usbMsg, setUsbMsg] = useState('Enchufá el puerto USB-C interno de tu Bipo en Chrome o Edge para empezar.');
+  const [usbMsg, setUsbMsg] = useState('Enchufá el cable de Bipo en el agujerito del costado para despertarlo.');
   const [bipoName, setBipoName] = useState('Bipo');
   const [personality, setPersonality] = useState<PersonalityKey>('Curioso y divertido');
   const [ageBand, setAgeBand] = useState<AgeBand>('9-12');
@@ -142,19 +142,18 @@ export function CenterClient() {
   const connectUsb = async () => {
     const nav = navigator as SerialNav;
     if (!nav.serial) {
-      setUsbMsg('Tu navegador no soporta conexión USB directa. Abrí Bipo Center desde Chrome o Edge en computadora.');
+      setUsbMsg('Para conectar el cable abrí esta página desde Chrome o Edge en una computadora.');
       return;
     }
     try {
-      setUsbMsg('Elegí el puerto USB de tu Bipo en la ventana del navegador...');
-      const port = await nav.serial.requestPort();
-      const info = port.getInfo();
+      setUsbMsg('Elegí tu Bipo en la ventanita que apareció arriba...');
+      await nav.serial.requestPort();
       setConnected(true);
       setSimMood('exito');
-      setUsbMsg(`Bipo conectado por el puerto USB-C interno (ID ${info.usbVendorId ?? 'Espressif'}).`);
-      notify('Bipo conectado por USB-C');
+      setUsbMsg('¡Genial! Tu Bipo ya está conectado por su cable del costado.');
+      notify('¡Bipo conectado!');
     } catch {
-      setUsbMsg('Conexión cancelada. Asegurate de usar un cable USB-C de datos y probá de nuevo.');
+      setUsbMsg('No se conectó todavía. Revisá que el cable esté bien enchufado y probá de nuevo.');
     }
   };
 
@@ -258,12 +257,12 @@ export function CenterClient() {
               className="font-mono-tech mb-2 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest"
               style={{ color: 'var(--accent)' }}
             >
-              <Usb size={13} /> Paso 01 · Conectá el puerto USB-C interno
+              <Usb size={13} /> Paso 01 · Enchufá el cable de Bipo
             </span>
-            <h2 className="font-display m-0 mb-2 text-xl font-extrabold">Cargá y actualizá sin instalar nada</h2>
+            <h2 className="font-display m-0 mb-2 text-xl font-extrabold">Conectalo a la compu en segundos</h2>
             <p className="m-0 mb-5 text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-              Enchufá tu Bipo a la compu con el cable USB-C trenzado del kit desde Chrome o Edge. Todo se
-              sincroniza directo desde el navegador en segundos.
+              Enchufá el cable que vino en tu caja en el agujerito del costado de Bipo. Se actualiza
+              solito desde acá, sin bajar programas raros.
             </p>
             <div className="flex flex-wrap gap-2.5">
               <button
@@ -279,14 +278,14 @@ export function CenterClient() {
                 onClick={() =>
                   setUsbMsg(
                     connected
-                      ? 'Listo para instalar la última versión del software de Bipo (v1.0.2).'
-                      : 'Primero conectá tu Bipo con el botón «Conectar mi Bipo».',
+                      ? '¡Listo! Tu Bipo tiene todas las ideas y voces nuevas al día.'
+                      : 'Primero enchufá el cable y tocá «Conectar mi Bipo».',
                   )
                 }
                 className="cursor-pointer rounded-full border px-5 py-2.5 text-xs font-semibold sm:text-sm"
                 style={{ borderColor: 'var(--border-strong)', background: 'transparent' }}
               >
-                Actualizar software
+                Cargar mejoras nuevas
               </button>
             </div>
             <div
