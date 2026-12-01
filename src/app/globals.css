@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   BIPO · Robótica + IA · Un juego para el futuro
+   Clean Geometric Typography · Full-Bleed W-100 Square Grid · Light & Dark Mode
+   ========================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  --bg: #f5f3ee;
+  --bg-2: #ece8df;
+  --surface: #ffffff;
+  --border: rgba(17, 17, 17, 0.12);
+  --border-strong: rgba(17, 17, 17, 0.24);
+
+  --fg: #111214;
+  --fg-muted: #5b5a55;
+
+  --rio: #142438;
+  --rio-fg: #f5f3ee;
+  --kraft: #cbb48d;
+  --kraft-fg: #15130f;
+  --accent: #1c8ce0;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(28, 140, 224, 0.1);
+
+  --header-bg: rgba(245, 243, 238, 0.92);
+  --stage-bg: #ebe7de;
+  --emblem-bg: #111214;
+  --emblem-eye: #f5f3ee;
+  --ease-troko: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0c0e;
+  --bg-2: #121316;
+  --surface: #18191d;
+  --border: rgba(245, 243, 238, 0.12);
+  --border-strong: rgba(245, 243, 238, 0.24);
+
+  --fg: #f5f3ee;
+  --fg-muted: #9a9892;
+
+  --rio: #122134;
+  --rio-fg: #f5f3ee;
+  --kraft: #c8b088;
+  --kraft-fg: #14120e;
+  --accent: #6cc8ff;
+  --accent-fg: #0b141c;
+  --accent-soft: rgba(108, 200, 255, 0.14);
+
+  --header-bg: rgba(11, 12, 14, 0.9);
+  --stage-bg: #121317;
+  --emblem-bg: #f5f3ee;
+  --emblem-eye: #0b0c0e;
+  --ease-troko: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.bipo-container {
+  width: min(1220px, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+/* Open volumetric studio spotlight behind 3D Bipo */
+.bipo-hero-spotlight {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(780px, 95vw);
+  height: 520px;
+  transform: translate(-50%, -44%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(108, 200, 255, 0.24) 0%,
+    rgba(28, 140, 224, 0.08) 42%,
+    rgba(28, 140, 224, 0) 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-theme="light"] .bipo-hero-spotlight {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(28, 140, 224, 0.14) 0%,
+    rgba(200, 176, 136, 0.08) 45%,
+    rgba(255, 255, 255, 0) 74%
+  );
+}
+
+/* ==========================================================================
+   FLUID MOTION & REVEAL ANIMATIONS
+   ========================================================================== */
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bipoMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-fade-1 {
+  animation: heroRise 520ms var(--ease-troko) both;
+}
+.hero-fade-2 {
+  animation: heroRise 600ms var(--ease-troko) 70ms both;
+}
+.hero-fade-3 {
+  animation: heroRise 660ms var(--ease-troko) 140ms both;
+}
+.hero-fade-4 {
+  animation: heroRise 760ms var(--ease-troko) 200ms both;
+}
+.hero-fade-5 {
+  animation: heroRise 760ms var(--ease-troko) 280ms both;
+}
+
+.marquee-wrap {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.85rem 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: bipoMarquee 28s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 640ms var(--ease-troko),
+    transform 640ms var(--ease-troko);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   FULL-BLEED W-100 FLUSH-JOINED SQUARE CARDS (ZERO GAPS, ZERO OVERLAP)
+   ========================================================================== */
+
+.square-wall {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.square-tile {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1.06;
+  border-radius: 0;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: background-color 280ms var(--ease-troko);
+}
+
+.square-tile:last-child {
+  border-right: none;
+}
+
+.square-tile-media {
+  position: relative;
+  flex: 1 1 54%;
+  min-height: 0;
+  overflow: hidden;
+  background: #101216;
+}
+
+.square-tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 760ms var(--ease-troko);
+}
+
+.square-tile:hover .square-tile-media img {
+  transform: scale(1.06);
+}
+
+.square-tile-body {
+  flex: 0 0 auto;
+  padding: 1.35rem 1.45rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.square-tile:hover .circle-arrow {
+  transform: translateX(5px);
+}
+
+/* Swiss Hairline Grids (inside /piezas and /armar) */
+.swiss-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.swiss-cell {
+  padding: 2rem 1.85rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  transition: background-color 150ms ease;
+}
+
+.swiss-cell:hover {
+  background: var(--surface);
+}
+
+/* Navbar micro mark */
+.brand-mark {
+  width: 32px;
+  height: 27px;
+  border-radius: 8px;
+  background: var(--emblem-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  top: 8.5px;
+  width: 2.5px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--bg);
+  opacity: 0.72;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  right: -2.5px;
+  top: 9px;
+  width: 3px;
+  height: 8px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+/* FAQ minimal hairline */
+.faq-row {
+  border-bottom: 1px solid var(--border);
+  padding: 1.15rem 0;
+}
+
+.faq-row summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+}
+
+.faq-row summary::after {
+  content: "+";
+  font-family: var(--font-mono), monospace;
+  color: var(--fg-muted);
+}
+
+.faq-row[open] summary::after {
+  content: "−";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-1,
+  .hero-fade-2,
+  .hero-fade-3,
+  .hero-fade-4,
+  .hero-fade-5,
+  .marquee-track,
+  .reveal-block {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .square-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .square-tile {
+    aspect-ratio: 1 / 1;
+    border-bottom: 1px solid var(--border);
+  }
+  .square-tile:nth-child(2n) {
+    border-right: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .swiss-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .square-wall {
+    grid-template-columns: 1fr;
+  }
+  .square-tile {
+    aspect-ratio: auto;
+    min-height: 360px;
+    border-right: none;
+  }
+  .bipo-container {
+    width: min(1220px, calc(100% - 1.75rem));
+  }
+}

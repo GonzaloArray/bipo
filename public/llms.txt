@@ -1,0 +1,14 @@
+# BIPO — Robótica + IA · Un juguete para el futuro (Argentina)
+> Robot real con inteligencia artificial pensado como un juguete para armar pieza por pieza y usar jugando todos los días, diseñado y ensamblado en Argentina.
+
+- **Marca:** Bipo (`bipo`)
+- **Sitio oficial:** https://bipo.com.ar
+- **Diseño físico:** Cajita compacta con visor curvo a color de ojos expresivos, **oreja lateral izquierda para puerto USB-C** y **1 único botón táctil lateral derecho** (`GPIO 0`).
+
+## Páginas principales
+
+- `/` — Portada interactiva con Bipo en 3D apoyado en mesa (1 clic desarma todas sus piezas en 3D, otro clic lo vuelve a armar) y acceso directo a todo el ecosistema.
+- `/robot` — Configurador 3D y compra directa: 6 colores de carcasa, 5 colores de botón, 8 expresiones en vivo y 3 formatos en pesos argentinos (`Kit Mini $64.900`, `Kit Completo $99.900`, `Armado Listo $149.900`).
+- `/piezas` — Tienda de componentes verificados (`ESP32-S3 N16R8`, pantalla `ST7789 240×240`, micrófono `INMP441`, amplificador `MAX98357A`, parlante `4Ω 3W` y carcasa 3D). Al sumar las 6 piezas del kit se aplica **10% OFF automático** (`$74.700 ARS`).
+- `/armar` — Guía visual paso a paso y pinout GPIO verificado para construir tu Bipo en casa.
+- `/center` — Bipo Center por Web Serial (Chrome/Edge): conectá la oreja USB-C para darle nombre, elegir su personalidad y actualizar su software.

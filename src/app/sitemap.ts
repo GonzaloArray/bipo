@@ -1,0 +1,13 @@
+import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/catalog';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const routes = ['', '/robot', '/piezas', '/armar', '/center'];
+  const now = new Date();
+  return routes.map((route) => ({
+    url: `${SITE_URL}${route || '/'}`,
+    lastModified: now,
+    changeFrequency: route === '' ? 'weekly' : 'monthly',
+    priority: route === '' ? 1 : 0.85,
+  }));
+}

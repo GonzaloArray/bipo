@@ -1,0 +1,222 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useApp } from '@/components/Providers';
+import { BUILD_STEPS, COMPONENTS_CATALOG, PINOUT_GROUPS, formatARS } from '@/lib/catalog';
+
+const CHECK_KEY = 'bipo_next_build_checks';
+
+export function BuildGuideClient() {
+  const { addItem } = useApp();
+  const [done, setDone] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(CHECK_KEY);
+      if (raw) setDone(JSON.parse(raw) as string[]);
+    } catch {}
+  }, []);
+
+  const toggle = (id: string) => {
+    setDone((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try { localStorage.setItem(CHECK_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    });
+  };
+
+  return (
+    <>
+      {/* Open 3D-Printable Enclosure Download Section */}
+      <section className="border-b py-14" style={{ borderColor: 'var(--border)', background: 'var(--bg-2)' }}>
+        <div className="bipo-container">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <span className="font-mono-tech mb-2 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
+                Maqueta 3D abierta · Gratis para imprimir
+              </span>
+              <h2 className="font-display m-0 mb-2 text-3xl font-extrabold tracking-tight">
+                Imprimí la carcasa de Bipo en casa
+              </h2>
+              <p className="m-0 text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
+                Estructura completa de <code>68 × 58 × 30 mm</code> sin soportes (PLA+ 0.20 mm), con
+                hueco interno lateral para el puerto USB-C y ranura para el botón único. Descargá los
+                archivos STL listos para laminar o editá el plano paramétrico.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                file: '/downloads/bipo_front_shell.stl',
+                title: 'Carcasa frontal',
+                meta: '68 × 58 × 19 mm · Hueco USB-C interno',
+                badge: 'STL',
+              },
+              {
+                file: '/downloads/bipo_rear_shell.stl',
+                title: 'Tapa trasera',
+                meta: '68 × 58 × 12 mm · Encastre + postes PCB',
+                badge: 'STL',
+              },
+              {
+                file: '/downloads/bipo_single_button.stl',
+                title: 'Botón único lateral',
+                meta: 'Tope interno anti-caída · GPIO 0',
+                badge: 'STL',
+              },
+              {
+                file: '/downloads/bipo_enclosure.scad',
+                title: 'Plano paramétrico',
+                meta: 'Código fuente editable en OpenSCAD',
+                badge: 'SCAD',
+              },
+            ].map((item) => (
+              <a
+                key={item.file}
+                href={item.file}
+                download
+                className="flex flex-col justify-between border p-5 no-underline transition-colors hover:opacity-85"
+                style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
+              >
+                <div>
+                  <span
+                    className="font-mono-tech mb-3 inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
+                    style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
+                  >
+                    {item.badge}
+                  </span>
+                  <h3 className="font-display m-0 mb-1 text-lg font-extrabold">{item.title}</h3>
+                  <p className="m-0 mb-4 text-xs" style={{ color: 'var(--fg-muted)' }}>
+                    {item.meta}
+                  </p>
+                </div>
+                <span className="font-mono-tech text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                  Descargar archivo ↓
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b py-14" style={{ borderColor: 'var(--border)' }}>
+        <div className="bipo-container">
+          <span className="font-mono-tech mb-3 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
+            Pinout verificado · ESP32-S3 N16R8
+          </span>
+          <h2 className="font-display m-0 mb-10 text-3xl font-black tracking-tight">
+            Conexiones GPIO exactas
+          </h2>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {PINOUT_GROUPS.map((g) => {
+              const sku = COMPONENTS_CATALOG.find((c) => c.id === g.partId);
+              return (
+                <article
+                  key={g.title}
+                  className="rounded-2xl border p-6"
+                  style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <h3 className="font-mono-tech m-0 text-sm font-bold">{g.title}</h3>
+                    <span className="font-mono-tech text-xs" style={{ color: 'var(--accent)' }}>
+                      {g.supply}
+                    </span>
+                  </div>
+                  <table className="w-full border-collapse text-sm">
+                    <tbody>
+                      {g.rows.map(([k, v]) => (
+                        <tr key={k} className="border-b last:border-0" style={{ borderColor: 'var(--border)' }}>
+                          <td className="py-2">{k}</td>
+                          <td className="py-2 text-right">
+                            <code
+                              className="font-mono-tech rounded px-2 py-0.5 text-xs"
+                              style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
+                            >
+                              {v}
+                            </code>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {sku ? (
+                    <div
+                      className="mt-4 flex items-center justify-between border-t pt-4 text-xs"
+                      style={{ borderColor: 'var(--border)' }}
+                    >
+                      <span style={{ color: 'var(--fg-muted)' }}>
+                        {sku.name} · {formatARS(sku.price)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => addItem({ id: sku.id, name: sku.name, price: sku.price })}
+                        className="cursor-pointer rounded-full border px-3 py-1 font-semibold"
+                        style={{ borderColor: 'var(--border-strong)', background: 'transparent' }}
+                      >
+                        + Me falta
+                      </button>
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14" style={{ background: 'var(--bg-2)' }}>
+        <div className="bipo-container grid items-start gap-12 md:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <span className="font-mono-tech mb-2 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
+              {done.length} / {BUILD_STEPS.length} completados
+            </span>
+            <h2 className="font-display m-0 mb-3 text-3xl font-black tracking-tight">Checklist de armado</h2>
+            <p className="m-0 mb-6 text-sm" style={{ color: 'var(--fg-muted)' }}>
+              Al terminar el paso 6, enchufá el puerto USB-C lateral en Bipo Center para configurarle
+              su nombre, su voz y empezar a jugar.
+            </p>
+            <Link
+              href="/center"
+              className="inline-flex rounded-full px-6 py-3 text-sm font-semibold no-underline"
+              style={{ background: 'var(--fg)', color: 'var(--bg)' }}
+            >
+              Abrir Bipo Center →
+            </Link>
+          </div>
+
+          <div>
+            {BUILD_STEPS.map((s, idx) => {
+              const checked = done.includes(s.id);
+              return (
+                <label
+                  key={s.id}
+                  className="flex cursor-pointer items-start gap-3.5 border-b py-4"
+                  style={{ borderColor: 'var(--border)', opacity: checked ? 0.55 : 1 }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => toggle(s.id)}
+                    className="mt-1 h-4 w-4 accent-[#1c8ce0]"
+                  />
+                  <div>
+                    <strong className="block text-sm">
+                      {idx + 1}. {s.title}
+                    </strong>
+                    <span className="text-xs" style={{ color: 'var(--fg-muted)' }}>
+                      {s.desc}
+                    </span>
+                  </div>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
