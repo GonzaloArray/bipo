@@ -37,18 +37,22 @@ export function Header() {
       className="sticky top-0 z-40 border-b backdrop-blur-md"
       style={{ background: 'var(--header-bg)', borderColor: 'var(--border)' }}
     >
-      <div className="bipo-container flex min-h-[68px] items-center justify-between gap-4">
-        <Link href="/" className="inline-flex items-center gap-2.5 no-underline" aria-label="Bipo — Robótica e IA para chicos">
+      <div className="bipo-container flex h-13 items-stretch justify-between gap-4">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 no-underline"
+          aria-label="Bipo — Robótica e IA para chicos"
+        >
           <span className="brand-mark" aria-hidden="true">
             <span ref={eyesRef} className="inline-flex gap-1 transition-transform duration-75">
               <i className="block h-1.5 w-1 rounded-full" style={{ background: 'var(--emblem-eye)' }} />
               <i className="block h-1.5 w-1 rounded-full" style={{ background: 'var(--emblem-eye)' }} />
             </span>
           </span>
-          <span className="font-display text-xl font-extrabold tracking-tight">bipo</span>
+          <span className="font-display text-lg font-extrabold tracking-tight">bipo</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm md:flex" aria-label="Navegación principal">
+        <nav className="hidden items-stretch gap-6 text-[13px] md:flex" aria-label="Navegación principal">
           {NAV_LINKS.map((item) => {
             const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
             return (
@@ -56,42 +60,48 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className="py-1 no-underline transition-colors"
+                className="relative inline-flex items-center px-0.5 no-underline transition-colors hover:opacity-100"
                 style={{
                   color: active ? 'var(--fg)' : 'var(--fg-muted)',
-                  boxShadow: active ? 'inset 0 -2px 0 var(--accent)' : 'none',
                   fontWeight: active ? 600 : 500,
                 }}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0 -bottom-px left-0 h-[2px]"
+                    style={{ background: 'var(--accent)' }}
+                  />
+                ) : null}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}
             title={theme === 'light' ? 'Modo oscuro' : 'Modo claro'}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors"
             style={{ borderColor: 'var(--border-strong)', background: 'transparent', color: 'var(--fg)' }}
           >
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
           </button>
 
           <button
             type="button"
             onClick={openCart}
             aria-label="Abrir carrito"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors"
             style={{ borderColor: 'var(--border-strong)', background: 'transparent', color: 'var(--fg)' }}
           >
-            <ShoppingBag size={15} />
+            <ShoppingBag size={13} />
             <span className="hidden sm:inline">Carrito</span>
             <span
-              className="font-mono-tech inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold"
+              className="font-mono-tech inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full px-1 text-[11px] font-bold"
               style={{ background: 'var(--accent)', color: 'var(--accent-fg)' }}
             >
               {totals.count}
