@@ -40,11 +40,18 @@ export function BuildGuideClient() {
                 Imprimí la carcasa de Bipo en casa
               </h2>
               <p className="m-0 text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-                Estructura completa de <code>68 × 58 × 30 mm</code> sin soportes (PLA+ 0.20 mm), con
-                hueco interno lateral para el puerto USB-C y ranura para el botón único. Descargá los
-                archivos STL listos para laminar o editá el plano paramétrico.
+                Estructura v2.0 completa de <code>84 × 66 × 38 mm</code> generada en Blender (manifold
+                0 errores, sin soportes en PLA+ 0.20 mm), con hueco interno izquierdo para el puerto
+                USB-C, cuna real para ESP32-S3 N16R8, ST7789 1.3&quot;, INMP441, MAX98357A y botón único.
               </p>
             </div>
+            <Link
+              href="/maqueta"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold no-underline sm:text-sm"
+              style={{ background: 'var(--fg)', color: 'var(--bg)' }}
+            >
+              Abrir visor 3D CAD + Lista ML →
+            </Link>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -52,26 +59,26 @@ export function BuildGuideClient() {
               {
                 file: '/downloads/bipo_front_shell.stl',
                 title: 'Carcasa frontal',
-                meta: '68 × 58 × 19 mm · Hueco USB-C interno',
+                meta: '84 × 66 × 15 mm · Ventana ST7789 + mic',
                 badge: 'STL',
               },
               {
                 file: '/downloads/bipo_rear_shell.stl',
-                title: 'Tapa trasera',
-                meta: '68 × 58 × 12 mm · Encastre + postes PCB',
+                title: 'Chasis trasero',
+                meta: '84 × 66 × 25 mm · Hueco USB-C interno + cunas',
                 badge: 'STL',
               },
               {
                 file: '/downloads/bipo_single_button.stl',
                 title: 'Botón único lateral',
-                meta: 'Tope interno anti-caída · GPIO 0',
+                meta: '11.2 × 19.2 × 6.8 mm · Tope anti-caída',
                 badge: 'STL',
               },
               {
-                file: '/downloads/bipo_enclosure.scad',
-                title: 'Plano paramétrico',
-                meta: 'Código fuente editable en OpenSCAD',
-                badge: 'SCAD',
+                file: '/downloads/bipo_cad_assembly.glb',
+                title: 'Maqueta 3D completa',
+                meta: 'Carcasas + PCBs reales 1:1 (GLB)',
+                badge: 'GLB',
               },
             ].map((item) => (
               <a
