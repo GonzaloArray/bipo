@@ -41,15 +41,6 @@ export interface ComponentSku {
   tag: string;
 }
 
-export interface SumanosPreset {
-  id: string;
-  name: string;
-  role: string;
-  prompt: string;
-  screenLine: string;
-  reply: string;
-}
-
 export const SHELL_COLORS: ShellColor[] = [
   { id: 'hueso', name: 'Blanco hueso', hex: '#EDE9E0', rim: '#FAF8F3', dark: '#C6C0B3' },
   { id: 'grafito', name: 'Grafito mate', hex: '#1E2024', rim: '#32353C', dark: '#101114' },
@@ -217,33 +208,6 @@ export const COMPONENTS_CATALOG: ComponentSku[] = [
     desc: 'Kit de herramientas completo si arrancás desde cero.',
     price: 42900,
     tag: 'Taller',
-  },
-];
-
-export const SUMANOS_PRESETS: SumanosPreset[] = [
-  {
-    id: 'ventas',
-    name: 'Agente Ventas',
-    role: 'Consultas y cierre',
-    prompt: '«¿Cuántas ventas cerramos hoy?»',
-    screenLine: 'Hoy: 14 leads y 4 ventas cerradas ($420k).',
-    reply: 'Hoy entraron 14 consultas en tu agente de Sumanos y se cerraron 4 pedidos. ¿Querés que te resuma los pendientes?',
-  },
-  {
-    id: 'ops',
-    name: 'Agente Operaciones',
-    role: 'Despachos y agenda',
-    prompt: '«Repasame las entregas de mañana»',
-    screenLine: 'Mañana: 6 despachos Andreani · Call 11:00 hs.',
-    reply: 'Tenés 6 cajas listas para Andreani y una reunión de producto mañana a las 11:00.',
-  },
-  {
-    id: 'personal',
-    name: 'Agente Personal',
-    role: 'Foco y recordatorios',
-    prompt: '«Recordame revisar stock a las 18»',
-    screenLine: 'Agendado 18:00 hs · Revisar stock ESP32-S3.',
-    reply: 'Listo, guardado en tu agente personal de Sumanos. Te aviso a las 18:00 con alerta en pantalla.',
   },
 ];
 

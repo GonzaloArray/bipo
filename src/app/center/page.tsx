@@ -5,9 +5,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { SITE_URL } from '@/lib/catalog';
 
 export const metadata: Metadata = {
-  title: 'Bipo Center — Conectá tu Bipo por USB-C y personalizá su voz',
+  title: 'Bipo Center — Probá su voz en 3D y configurá tu Bipo por USB-C',
   description:
-    'Enchufá la oreja USB-C de tu Bipo en Chrome o Edge para sumarlo al Wi-Fi, elegir su personalidad y actualizar su software sin instalar nada.',
+    'Probá cómo responde Bipo en 3D, ajustá controles para padres y conectá el puerto USB-C interno desde Chrome o Edge para personalizarlo sin instalar nada.',
   alternates: { canonical: '/center' },
 };
 
@@ -35,8 +35,8 @@ export default function CenterPage() {
             Bipo Center.
           </h1>
           <p className="m-0 max-w-2xl text-base" style={{ color: 'var(--fg-muted)' }}>
-            Enchufá la oreja USB-C de tu Bipo a la compu para darle nombre, elegir cómo te habla y
-            mantenerlo actualizado directo desde el navegador.
+            Probá cómo responde Bipo según la edad y personalidad que elijas, activá controles para
+            padres y sincronizalo por el puerto USB-C interno directo desde el navegador.
           </p>
         </div>
       </section>

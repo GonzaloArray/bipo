@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Layers } from 'lucide-react';
 import { useState } from 'react';
 import { SHELL_COLORS } from '@/lib/catalog';
 import { Bipo3DStage, type BipoPartId } from './Bipo3DStage';
@@ -92,12 +92,32 @@ export function BipoCenterStage() {
               ))}
             </div>
 
+            <button
+              type="button"
+              onClick={() => {
+                setExploded((prev) => {
+                  const next = !prev;
+                  if (!next) setFocusPart(null);
+                  return next;
+                });
+              }}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition-colors"
+              style={{
+                borderColor: exploded ? 'var(--accent)' : 'var(--border-strong)',
+                background: exploded ? 'var(--accent-soft)' : 'transparent',
+                color: exploded ? 'var(--accent)' : 'var(--fg)',
+              }}
+            >
+              <Layers size={15} />
+              {exploded ? 'Volver a armar' : 'Desarmar en 3D'}
+            </button>
+
             <Link
               href="/robot"
               className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold no-underline transition-transform hover:-translate-y-0.5"
               style={{ background: 'var(--fg)', color: 'var(--bg)' }}
             >
-              Elegir nuestro Bipo <ArrowRight size={15} />
+              Elegir mi Kit Bipo <ArrowRight size={15} />
             </Link>
           </div>
 

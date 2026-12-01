@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Moon, ShoppingBag, Sun } from 'lucide-react';
+import { Menu, Moon, ShoppingBag, Sun, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { BipoLogo } from './BipoLogo';
 import { useApp } from './Providers';
 
@@ -17,6 +18,20 @@ const NAV_LINKS = [
 export function Header() {
   const pathname = usePathname();
   const { theme, toggleTheme, openCart, totals } = useApp();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   return (
     <header
@@ -87,8 +102,57 @@ export function Header() {
               {totals.count}
             </span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
+            aria-expanded={menuOpen}
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden"
+            style={{ borderColor: 'var(--border-strong)', background: 'transparent', color: 'var(--fg)' }}
+          >
+            {menuOpen ? <X size={15} /> : <Menu size={15} />}
+          </button>
         </div>
       </div>
+
+      {menuOpen ? (
+        <nav
+          aria-label="Navegación móvil"
+          className="border-t md:hidden"
+          style={{ background: 'var(--bg)', borderColor: 'var(--border)' }}
+        >
+          <div className="bipo-container flex flex-col py-2">
+            {NAV_LINKS.map((item) => {
+              const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className="relative flex items-center justify-between border-b py-3 pl-3 text-sm no-underline last:border-b-0"
+                  style={{
+                    borderColor: 'var(--border)',
+                    color: active ? 'var(--fg)' : 'var(--fg-muted)',
+                    fontWeight: active ? 700 : 500,
+                  }}
+                >
+                  {active ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-2 bottom-2 left-0 w-[2.5px] rounded-full"
+                      style={{ background: 'var(--accent)' }}
+                    />
+                  ) : null}
+                  <span>{item.label}</span>
+                  <span className="text-xs opacity-50">→</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      ) : null}
     </header>
   );
 }

@@ -1,11 +1,22 @@
 'use client';
 
+import Link from 'next/link';
 import { X } from 'lucide-react';
+import { useEffect } from 'react';
 import { formatARS } from '@/lib/catalog';
 import { useApp } from './Providers';
 
 export function CartDrawer() {
   const { cart, cartOpen, closeCart, updateQty, removeItem, totals, whatsappMessage, notify } = useApp();
+
+  useEffect(() => {
+    if (!cartOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeCart();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [cartOpen, closeCart]);
 
   if (!cartOpen) return null;
 
@@ -43,9 +54,21 @@ export function CartDrawer() {
 
         <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-5">
           {cart.length === 0 ? (
-            <div className="py-16 text-center" style={{ color: 'var(--fg-muted)' }}>
-              <p className="mb-1 font-medium">Tu carrito está vacío.</p>
-              <small>Elegí tu Bipo armado, un kit o componentes sueltos.</small>
+            <div className="flex flex-col items-center py-16 text-center" style={{ color: 'var(--fg-muted)' }}>
+              <p className="mb-1 font-semibold" style={{ color: 'var(--fg)' }}>
+                Tu carrito está vacío.
+              </p>
+              <small className="mb-5 max-w-[26ch]">
+                Elegí tu kit de herramientas para armar tu primer robot o repuestos sueltos.
+              </small>
+              <Link
+                href="/robot"
+                onClick={closeCart}
+                className="inline-flex items-center rounded-full px-5 py-2.5 text-xs font-semibold no-underline"
+                style={{ background: 'var(--fg)', color: 'var(--bg)' }}
+              >
+                Elegir mi Kit Bipo →
+              </Link>
             </div>
           ) : (
             cart.map((item) => (

@@ -172,20 +172,61 @@ export function BuildGuideClient() {
         <div className="bipo-container grid items-start gap-12 md:grid-cols-[0.85fr_1.15fr]">
           <div>
             <span className="font-mono-tech mb-2 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-              {done.length} / {BUILD_STEPS.length} completados
+              {done.length} / {BUILD_STEPS.length} completados ({Math.round((done.length / BUILD_STEPS.length) * 100)}%)
             </span>
             <h2 className="font-display m-0 mb-3 text-3xl font-black tracking-tight">Checklist de armado</h2>
-            <p className="m-0 mb-6 text-sm" style={{ color: 'var(--fg-muted)' }}>
-              Al terminar el paso 6, enchufá el puerto USB-C lateral en Bipo Center para configurarle
-              su nombre, su voz y empezar a jugar.
-            </p>
-            <Link
-              href="/center"
-              className="inline-flex rounded-full px-6 py-3 text-sm font-semibold no-underline"
-              style={{ background: 'var(--fg)', color: 'var(--bg)' }}
+
+            {/* Visual progress bar */}
+            <div
+              className="mb-4 h-2 w-full overflow-hidden rounded-full"
+              style={{ background: 'var(--border)' }}
+              role="progressbar"
+              aria-valuenow={done.length}
+              aria-valuemin={0}
+              aria-valuemax={BUILD_STEPS.length}
             >
-              Abrir Bipo Center →
-            </Link>
+              <div
+                className="h-full rounded-full transition-all duration-300"
+                style={{
+                  width: `${(done.length / BUILD_STEPS.length) * 100}%`,
+                  background: 'var(--accent)',
+                }}
+              />
+            </div>
+
+            {done.length === BUILD_STEPS.length ? (
+              <p className="m-0 mb-6 text-sm font-semibold" style={{ color: 'var(--accent)' }}>
+                ¡Listo! Ya armaron su primer robot. Ahora enchufalo en Bipo Center para darle voz.
+              </p>
+            ) : (
+              <p className="m-0 mb-6 text-sm" style={{ color: 'var(--fg-muted)' }}>
+                Al terminar el paso 6, enchufá el puerto USB-C lateral en Bipo Center para configurarle
+                su nombre, su voz y empezar a jugar.
+              </p>
+            )}
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/center"
+                className="inline-flex rounded-full px-6 py-3 text-sm font-semibold no-underline"
+                style={{ background: 'var(--fg)', color: 'var(--bg)' }}
+              >
+                Abrir Bipo Center →
+              </Link>
+              {done.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDone([]);
+                    try { localStorage.removeItem(CHECK_KEY); } catch {}
+                  }}
+                  className="cursor-pointer rounded-full border px-4 py-2.5 text-xs font-medium"
+                  style={{ borderColor: 'var(--border-strong)', background: 'transparent', color: 'var(--fg-muted)' }}
+                >
+                  Reiniciar pasos
+                </button>
+              ) : null}
+            </div>
           </div>
 
           <div>
