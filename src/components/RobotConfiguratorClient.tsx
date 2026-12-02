@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Bipo3DStage } from '@/components/Bipo3DStage';
 import { useApp } from '@/components/Providers';
 import {
   BUTTON_COLORS,
   EDITIONS,
   EXPRESSIONS,
+  FREE_SHIPPING_THRESHOLD,
   SCREEN_MODES,
   SHELL_COLORS,
   formatARS,
@@ -20,6 +21,30 @@ export function RobotConfiguratorClient() {
   const [screenMode, setScreenMode] = useState<string>('ojos');
   const [exploded, setExploded] = useState(false);
   const [editionId, setEditionId] = useState('bipo-kit-pro');
+
+  // Preserve color/edition selection when coming from Home hero (?shell=...&edition=...)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qShell = params.get('shell');
+      const qBtn = params.get('button');
+      const qEdition = params.get('edition');
+      if (qShell && SHELL_COLORS.some((s) => s.id === qShell)) {
+        setShell(qShell);
+        if (!qBtn && qShell === 'celeste') {
+          setButtonColor('hueso');
+        }
+      }
+      if (qBtn && BUTTON_COLORS.some((b) => b.id === qBtn)) {
+        setButtonColor(qBtn);
+      }
+      if (qEdition && EDITIONS.some((e) => e.id === qEdition)) {
+        setEditionId(qEdition);
+      }
+    } catch {
+      // ignore invalid URL params
+    }
+  }, []);
 
   const activeShell = SHELL_COLORS.find((s) => s.id === shell) ?? SHELL_COLORS[0]!;
   const activeBtn = BUTTON_COLORS.find((b) => b.id === buttonColor) ?? BUTTON_COLORS[0]!;
@@ -48,7 +73,7 @@ export function RobotConfiguratorClient() {
             className="font-mono-tech mb-1 flex items-center justify-between text-[11px] uppercase tracking-wider"
             style={{ color: 'var(--fg-muted)' }}
           >
-            <span>{exploded ? '¡Mirá adentro!' : `${activeShell.name} · Botón ${activeBtn.name.toLowerCase()}`}</span>
+            <span>{exploded ? 'Vista interna de módulos' : `${activeShell.name} · Botón ${activeBtn.name.toLowerCase()}`}</span>
             <span>{exploded ? 'Tocá para armarlo' : 'Tocá para abrirlo'}</span>
           </div>
 
@@ -63,7 +88,7 @@ export function RobotConfiguratorClient() {
 
           <p className="m-0 mt-1 min-h-[1.6rem] text-center text-xs" style={{ color: 'var(--fg-muted)' }}>
             {exploded
-              ? '¡Todas las piecitas que vienen en tu caja! · Movelo para girarlo'
+              ? 'Todos los módulos reales incluidos en el kit · Arrastrá para girar'
               : `${activeMood.label} — ${activeMood.desc}`}
           </p>
 
@@ -95,7 +120,7 @@ export function RobotConfiguratorClient() {
         <div className="border-b pb-7" style={{ borderColor: 'var(--border)' }}>
           <div className="mb-3 flex items-baseline justify-between text-sm">
             <strong className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: 'var(--fg-muted)' }}>
-              1 · Color de su casita
+              1 · Color de la carcasa
             </strong>
             <span className="font-medium">{activeShell.name}</span>
           </div>
@@ -124,7 +149,7 @@ export function RobotConfiguratorClient() {
         <div className="border-b pb-7" style={{ borderColor: 'var(--border)' }}>
           <div className="mb-3 flex items-baseline justify-between text-sm">
             <strong className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: 'var(--fg-muted)' }}>
-              2 · Color del botón mágico
+              2 · Color del botón lateral
             </strong>
             <span className="font-medium">{activeBtn.name}</span>
           </div>
@@ -153,10 +178,10 @@ export function RobotConfiguratorClient() {
         <div className="border-b pb-7" style={{ borderColor: 'var(--border)' }}>
           <div className="mb-3 flex items-baseline justify-between text-sm">
             <strong className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: 'var(--fg-muted)' }}>
-              3 · Probá sus caritas y gestos
+              3 · Probá las expresiones en 3D
             </strong>
             <span className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-              En la pantalla 3D
+              Vista previa en vivo
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -188,10 +213,10 @@ export function RobotConfiguratorClient() {
         <div className="border-b pb-7" style={{ borderColor: 'var(--border)' }}>
           <div className="mb-3 flex items-baseline justify-between text-sm">
             <strong className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: 'var(--fg-muted)' }}>
-              4 · Elegí cómo lo querés recibir
+              4 · Elegí tu kit o versión armada
             </strong>
             <span className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-              Pesos argentinos
+              Pesos argentinos (ARS)
             </span>
           </div>
           <div className="grid gap-3">
@@ -210,7 +235,7 @@ export function RobotConfiguratorClient() {
                 >
                   <div className="mb-1 flex items-baseline justify-between gap-3">
                     <strong className="text-sm">{ed.name}</strong>
-                    <span className="font-mono-tech text-sm font-bold">{formatARS(ed.price)}</span>
+                    <span className="font-mono-tech shrink-0 text-sm font-bold">{formatARS(ed.price)}</span>
                   </div>
                   <p className="m-0 text-xs leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
                     {ed.note}
@@ -225,7 +250,8 @@ export function RobotConfiguratorClient() {
           <div>
             <div className="font-mono-tech text-3xl font-bold">{formatARS(activeEdition.price)} ARS</div>
             <p className="m-0 text-xs" style={{ color: 'var(--fg-muted)' }}>
-              {activeEdition.short} · {activeShell.name} + botón {activeBtn.name.toLowerCase()}
+              Carcasa {activeShell.name} · Botón {activeBtn.name.toLowerCase()}
+              {activeEdition.price >= FREE_SHIPPING_THRESHOLD ? ' · Envío gratis a todo el país' : ''}
             </p>
           </div>
           <button

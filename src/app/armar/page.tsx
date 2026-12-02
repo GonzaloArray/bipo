@@ -5,9 +5,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { BUILD_STEPS, SITE_URL } from '@/lib/catalog';
 
 export const metadata: Metadata = {
-  title: 'Cómo armar tu Bipo — 6 pasos súper fáciles para chicos y familias',
+  title: 'Cómo armar tu primer robot con IA — Guía didáctica en 6 pasos',
   description:
-    'Guía paso a paso sin palabras difíciles para construir tu primer robot amigo en casa. Abrí la caja de herramientas, seguí los 6 pasos y dale vida a Bipo.',
+    'Guía visual paso a paso pensada como juego didáctico para que chicos y familias armen su primer robot con inteligencia artificial en casa, sin soldaduras.',
   alternates: { canonical: '/armar' },
 };
 
@@ -43,11 +43,12 @@ export default function ArmarPage() {
             <span>Cómo se arma</span>
           </nav>
           <h1 className="font-display m-0 mb-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Armá tu primer robot en 6 pasos.
+            Armá tu primer robot con IA en 6 pasos.
           </h1>
           <p className="m-0 max-w-2xl text-base" style={{ color: 'var(--fg-muted)' }}>
-            Sin palabras difíciles ni cuentas raras. Seguí cada misión a tu ritmo, marcá lo que ya
-            hiciste y en menos de una tarde tu Bipo va a estar charlando con vos.
+            Una experiencia didáctica clara y divertida para hacer en familia o por tu cuenta.
+            Seguí el mapa paso a paso, marcá cada etapa y en menos de una hora tu Bipo estará listo
+            para conversar.
           </p>
         </div>
       </section>

@@ -29,11 +29,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'bipo — Tu primera caja de herramientas para crear un robot amigo · Argentina',
+    default: 'bipo — Juego didáctico para armar tu primer robot con IA · Argentina',
     template: '%s | bipo Argentina',
   },
   description:
-    'Conocé Bipo: la caja de herramientas para que chicos y familias armen su primer robot amigo que habla, escucha y pone caras graciosas. Sin cosas difíciles, sin redes ni cámara.',
+    'El juego didáctico para que chicos y familias armen su primer robot real con inteligencia artificial en casa. Sin soldaduras, sin experiencia previa, sin redes ni cámara.',
   alternates: {
     canonical: '/',
     languages: { 'es-AR': '/' },

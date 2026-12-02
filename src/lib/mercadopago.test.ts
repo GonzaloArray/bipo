@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { describe, test } from 'node:test';
-import { COMPONENTS_CATALOG, SITE_URL } from '@/lib/catalog';
+import {
+  BUTTON_COLORS,
+  COMPONENTS_CATALOG,
+  CORE_KIT_FINAL_PRICE,
+  EDITIONS,
+  MAX_ITEM_QTY,
+  SHELL_COLORS,
+  SITE_URL,
+  sanitizeCartItems,
+} from '@/lib/catalog';
 import {
   buildMercadoPagoPreferencePayload,
   isSafeDataId,
@@ -147,5 +156,44 @@ describe('Mercado Pago server-authoritative security & pricing', () => {
       }),
       false,
     );
+  });
+
+  test('every catalog component and every edition+shell+button combination resolves cleanly', () => {
+    for (const comp of COMPONENTS_CATALOG) {
+      const order = resolveServerOrder([{ id: comp.id, qty: 1 }]);
+      assert.equal(order.total, comp.price);
+      assert.equal(order.items[0]?.title, comp.name);
+    }
+
+    for (const ed of EDITIONS) {
+      for (const sh of SHELL_COLORS) {
+        for (const btn of BUTTON_COLORS) {
+          const id = `${ed.id}-${sh.id}-${btn.id}`;
+          const order = resolveServerOrder([{ id, qty: 1 }]);
+          assert.equal(order.total, ed.price);
+          assert.equal(order.items[0]?.description, `Carcasa ${sh.name} · Botón ${btn.name}`);
+        }
+      }
+    }
+  });
+
+  test('sanitizeCartItems drops unknown SKUs, refreshes stale prices/names, merges duplicates, and clamps qty', () => {
+    const cleaned = sanitizeCartItems([
+      { id: 'legacy-broken-sku', name: 'Old', price: 1, qty: 2 },
+      { id: 'bipo-kit-pro-hueso-celeste', name: 'Nombre Viejo', price: 100, qty: 15 },
+      { id: 'bipo-kit-pro-hueso-celeste', name: 'Nombre Viejo', price: 100, qty: 10 },
+      { id: 'comp-esp32s3', name: 'Viejo', price: 1, qty: 0 },
+      { id: 'comp-st7789', name: 'Viejo', price: 1, qty: 2 },
+    ]);
+
+    assert.equal(cleaned.length, 2);
+    assert.equal(cleaned[0]?.id, 'bipo-kit-pro-hueso-celeste');
+    assert.equal(cleaned[0]?.price, 99900);
+    assert.equal(cleaned[0]?.meta, 'Carcasa Blanco nube · Botón Celeste');
+    assert.equal(cleaned[0]?.qty, MAX_ITEM_QTY);
+    assert.equal(cleaned[1]?.id, 'comp-st7789');
+    assert.equal(cleaned[1]?.price, 13900);
+    assert.equal(cleaned[1]?.qty, 2);
+    assert.equal(CORE_KIT_FINAL_PRICE, 74700);
   });
 });

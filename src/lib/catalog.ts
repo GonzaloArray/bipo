@@ -1,5 +1,9 @@
 export const SITE_URL = 'https://bipo.com.ar';
 
+export const MAX_ITEM_QTY = 20;
+export const MAX_CART_LINES = 25;
+export const FREE_SHIPPING_THRESHOLD = 60000;
+
 export interface ShellColor {
   id: string;
   name: string;
@@ -43,60 +47,60 @@ export interface ComponentSku {
 
 export const SHELL_COLORS: ShellColor[] = [
   { id: 'hueso', name: 'Blanco nube', hex: '#EDE9E0', rim: '#FAF8F3', dark: '#C6C0B3' },
-  { id: 'grafito', name: 'Negro espacio', hex: '#1E2024', rim: '#32353C', dark: '#101114' },
+  { id: 'grafito', name: 'Negro grafito', hex: '#1E2024', rim: '#32353C', dark: '#101114' },
   { id: 'celeste', name: 'Celeste cielo', hex: '#63B8F2', rim: '#8FD0FA', dark: '#3988C2' },
-  { id: 'arena', name: 'Arena suave', hex: '#C8B088', rim: '#DCC7A2', dark: '#9B835C' },
-  { id: 'rio', name: 'Azul mar', hex: '#1E344F', rim: '#314D70', dark: '#111F30' },
-  { id: 'terracota', name: 'Naranja ladrillo', hex: '#C85B3C', rim: '#DF7859', dark: '#923B22' },
+  { id: 'arena', name: 'Arena mate', hex: '#C8B088', rim: '#DCC7A2', dark: '#9B835C' },
+  { id: 'rio', name: 'Azul río', hex: '#1E344F', rim: '#314D70', dark: '#111F30' },
+  { id: 'terracota', name: 'Terracota', hex: '#C85B3C', rim: '#DF7859', dark: '#923B22' },
 ];
 
 export const BUTTON_COLORS: ButtonColor[] = [
   { id: 'celeste', name: 'Celeste', hex: '#5EBDF7' },
   { id: 'sol', name: 'Amarillo sol', hex: '#F2A922' },
-  { id: 'grafito', name: 'Negro', hex: '#1B1D21' },
+  { id: 'grafito', name: 'Grafito', hex: '#1B1D21' },
   { id: 'hueso', name: 'Blanco', hex: '#EFECE4' },
   { id: 'coral', name: 'Coral', hex: '#E86144' },
 ];
 
 export const EXPRESSIONS: ExpressionItem[] = [
-  { id: 'reposo', label: 'Tranquilo', desc: 'Parpadea suave y te sigue con la mirada mientras jugás.' },
-  { id: 'escucha', label: 'Escuchando', desc: 'Presta mucha atención cuando apretás su botón del costado.' },
-  { id: 'pensando', label: 'Pensando', desc: 'Está buscando la mejor respuesta o inventando una historia.' },
-  { id: 'feliz', label: 'Feliz', desc: 'Pone cara contenta cuando lo saludás o terminás un reto.' },
-  { id: 'risa', label: 'Risa', desc: 'Se tienta de risa cerrando sus ojitos con vos.' },
-  { id: 'cool', label: 'Canchero', desc: 'Modo relajado sobre tu escritorio.' },
-  { id: 'carino', label: 'Cariño', desc: 'Te regala corazones cuando le decís algo lindo.' },
-  { id: 'exito', label: '¡Lo logramos!', desc: 'Festeja con brillo cada vez que completás una misión.' },
+  { id: 'reposo', label: 'En reposo', desc: 'Parpadea con naturalidad y acompaña en el escritorio.' },
+  { id: 'escucha', label: 'Escuchando', desc: 'Presta atención únicamente cuando se presiona el botón lateral.' },
+  { id: 'pensando', label: 'Pensando', desc: 'Procesa la pregunta o prepara una explicación paso a paso.' },
+  { id: 'feliz', label: 'Feliz', desc: 'Reacciona con entusiasmo ante saludos y logros.' },
+  { id: 'risa', label: 'Risa', desc: 'Responde con humor y expresiones animadas mientras juegan.' },
+  { id: 'cool', label: 'Relajado', desc: 'Modo tranquilo sobre la mesa de estudio.' },
+  { id: 'carino', label: 'Afecto', desc: 'Expresión cálida para cuentos, juegos y charlas en familia.' },
+  { id: 'exito', label: '¡Logrado!', desc: 'Celebra cada desafío completado o respuesta correcta.' },
 ];
 
 export const SCREEN_MODES = [
-  { id: 'ojos', label: 'Ojitos' },
-  { id: 'habitos', label: 'Misiones' },
-  { id: 'timer', label: 'Reloj de juego' },
-  { id: 'clima', label: 'El clima' },
+  { id: 'ojos', label: 'Expresiones' },
+  { id: 'habitos', label: 'Hábitos y retos' },
+  { id: 'timer', label: 'Temporizador' },
+  { id: 'clima', label: 'Clima' },
 ] as const;
 
 export const EDITIONS: EditionItem[] = [
   {
     id: 'bipo-kit-pro',
-    name: 'Caja de herramientas Bipo — Creá tu primer robot',
-    short: 'El favorito · Para armar en casa',
+    name: 'Kit Completo Bipo — Armá tu primer robot con IA',
+    short: 'El más elegido · Juego didáctico completo',
     price: 99900,
-    note: 'Trae todas las piecitas listas para encastrar, su casita del color que elijas, destornillador para chicos, cable y guía con dibujos paso a paso.',
+    note: 'Incluye todos los módulos electrónicos listos para encastrar sin soldar, carcasa del color elegido, botón lateral, destornillador, cable USB-C y guía ilustrada paso a paso.',
   },
   {
     id: 'bipo-kit-mini',
-    name: 'Kit Bipo Inicial — Tu primer paso en robótica',
-    short: 'Súper fácil · Sin cables difíciles',
+    name: 'Kit Bipo Inicial — Primer paso en robótica e IA',
+    short: 'Armado rápido · Todo integrado',
     price: 64900,
-    note: 'Versión chiquita y económica con todo unido en una sola pieza, su casita de color, cable y guía con dibujos. Ideal para empezar hoy.',
+    note: 'Versión compacta y accesible con placa todo-en-uno sin cableado complejo, carcasa a elección, cable USB-C y guía ilustrada. Ideal para empezar hoy.',
   },
   {
     id: 'bipo-armado',
-    name: 'Bipo Listo — Sacalo de la caja y jugá',
-    short: 'Listo en 2 minutos',
+    name: 'Bipo Armado — Listo para usar y regalar',
+    short: 'Listo en 2 minutos · Regalo ideal',
     price: 149900,
-    note: 'Llega ya armado y probado adentro de su caja de regalo, con cable incluido para enchufarlo y empezar a charlar al instante.',
+    note: 'Llega ensamblado, probado y en caja de presentación, con cable USB-C incluido para conectarlo al Wi-Fi y empezar a interactuar al instante.',
   },
 ];
 
@@ -106,70 +110,70 @@ export const COMPONENTS_CATALOG: ComponentSku[] = [
     num: '01',
     category: 'core',
     coreKit: true,
-    code: 'PIEZA-01',
-    name: 'El cerebro de Bipo',
-    specs: 'Piensa rápido · Se conecta al Wi-Fi de casa · Enchufe lateral',
-    desc: 'Es la piecita inteligente que guarda los recuerdos de Bipo, entiende tus preguntas y hace que cobre vida.',
+    code: 'MOD-01',
+    name: 'Módulo Cerebro IA (ESP32-S3)',
+    specs: 'Wi-Fi integrado · Memoria ampliada · Puerto USB-C lateral',
+    desc: 'El procesador principal de Bipo: gestiona la voz, se conecta al Wi-Fi de casa y da vida a las respuestas con inteligencia artificial.',
     price: 24900,
-    tag: 'Principal',
+    tag: 'Esencial',
   },
   {
     id: 'comp-st7789',
     num: '02',
     category: 'core',
     coreKit: true,
-    code: 'PIEZA-02',
-    name: 'La pantallita de sus ojitos',
-    specs: 'Colores brillantes · Calza justo en la carita',
-    desc: 'La ventanita donde Bipo parpadea, sonríe, se sorprende y te muestra cómo está el día.',
+    code: 'MOD-02',
+    name: 'Pantalla de expresiones (IPS 1.3")',
+    specs: 'Color nítido 240×240 · Calce exacto en el frente',
+    desc: 'Muestra la mirada animada de Bipo, sus gestos, temporizador y modos didácticos sin pantallas adictivas ni redes.',
     price: 13900,
-    tag: 'Principal',
+    tag: 'Esencial',
   },
   {
     id: 'comp-inmp441',
     num: '03',
     category: 'core',
     coreKit: true,
-    code: 'PIEZA-03',
-    name: 'El oído de Bipo',
-    specs: 'Escucha clarito · Ya viene listo para conectar',
-    desc: 'Una piecita redonda chiquita para que Bipo escuche tus preguntas y cuentos desde tu escritorio.',
+    code: 'MOD-03',
+    name: 'Módulo Micrófono digital',
+    specs: 'Captura de voz clara · Listo para conectar',
+    desc: 'Permite que Bipo escuche preguntas, tareas e historias con nitidez, activándose solo al presionar el botón físico.',
     price: 8500,
-    tag: 'Listo para usar',
+    tag: 'Plug & play',
   },
   {
     id: 'comp-max98357',
     num: '04',
     category: 'core',
     coreKit: true,
-    code: 'PIEZA-04',
-    name: 'El potenciador de voz',
-    specs: 'Sonido limpio · Ya viene listo para conectar',
-    desc: 'Le da fuerza a la voz de Bipo para que se escuche clarito cuando te contesta o cuenta una historia.',
+    code: 'MOD-04',
+    name: 'Módulo Amplificador de voz',
+    specs: 'Audio limpio 3W · Listo para conectar',
+    desc: 'Potencia el sonido digital para que la voz de Bipo se escuche clara y natural en cualquier habitación.',
     price: 8900,
-    tag: 'Listo para usar',
+    tag: 'Plug & play',
   },
   {
     id: 'comp-speaker',
     num: '05',
     category: 'core',
     coreKit: true,
-    code: 'PIEZA-05',
-    name: 'La boquita parlante',
-    specs: 'Compacto · Calza detrás de los puntitos del frente',
-    desc: 'El mini parlante por donde sale la voz de Bipo, sus risas y los sonidos de cada juego.',
+    code: 'MOD-05',
+    name: 'Parlante compacto (4Ω 3W)',
+    specs: 'Formato mini · Calce interno detrás de la rejilla',
+    desc: 'Emite las respuestas, cuentos, explicaciones educativas y sonidos interactivos de cada actividad.',
     price: 7900,
-    tag: 'Principal',
+    tag: 'Esencial',
   },
   {
     id: 'comp-shell',
     num: '06',
     category: 'carcasa',
     coreKit: true,
-    code: 'PIEZA-06',
-    name: 'El cuerpito de Bipo + botón mágico',
-    specs: 'Bordes suaves · Agujerito lateral para el cable · Hecho en Argentina',
-    desc: 'Su casita de colores resistentes con 1 solo botón al costado para hablarle fácil.',
+    code: 'CAR-06',
+    name: 'Carcasa Bipo + botón lateral',
+    specs: 'Bordes redondeados · Acceso USB-C lateral · Hecha en Argentina',
+    desc: 'Estructura resistente impresa en 3D con terminación suave y un único botón físico lateral para interactuar con facilidad.',
     price: 18900,
     tag: 'Hecho en AR',
   },
@@ -178,42 +182,152 @@ export const COMPONENTS_CATALOG: ComponentSku[] = [
     num: '07',
     category: 'prototipado',
     coreKit: false,
-    code: 'EXTRA-07',
-    name: 'Tablero de pruebas + cables de colores',
-    specs: 'Cables listos para enchufar y desenchufar jugando',
-    desc: 'Para experimentar sobre la mesa y probar cómo se conectan las piezas antes de cerrar tu Bipo.',
+    code: 'EXT-07',
+    name: 'Base de pruebas + cables de colores',
+    specs: 'Conexión sin soldadura · Ideal para experimentar',
+    desc: 'Permite armar y probar el circuito sobre la mesa antes de cerrar el robot, entendiendo cómo trabaja cada pieza.',
     price: 9500,
-    tag: 'Para jugar',
+    tag: 'Didáctico',
   },
   {
     id: 'comp-mini-aio',
     num: '08',
     category: 'alternativa',
     coreKit: false,
-    code: 'FACIL-08',
-    name: 'Corazón Todo-en-Uno (sin cables)',
-    specs: 'Cerebro, ojitos, oído y voz juntos en una sola pieza',
-    desc: 'La forma más rápida y económica de armar tu primer robot: ponés esta pieza adentro de la casita y listo.',
+    code: 'AIO-08',
+    name: 'Módulo Todo-en-Uno (sin cables)',
+    specs: 'Cerebro, pantalla, micrófono y audio en una sola placa',
+    desc: 'La alternativa más rápida y económica para armar tu primer robot con IA: se encastra en la carcasa y queda listo.',
     price: 34900,
-    tag: 'Súper fácil',
+    tag: 'Armado rápido',
   },
   {
     id: 'comp-tools',
     num: '09',
     category: 'herramientas',
     coreKit: false,
-    code: 'TALLER-09',
-    name: 'Set de herramientas de inventor',
-    specs: 'Para armar proyectos nuevos en casa con un grande',
-    desc: 'Herramientas extras para familias curiosas que quieren seguir inventando robots después de Bipo.',
+    code: 'TAL-09',
+    name: 'Set de herramientas de taller',
+    specs: 'Para acompañar nuevos proyectos en casa o en el aula',
+    desc: 'Herramientas adicionales pensadas para familias, docentes y entusiastas que quieran seguir creando proyectos de robótica.',
     price: 42900,
-    tag: 'Para grandes',
+    tag: 'Taller',
   },
 ];
 
+export const CORE_KIT_COMPONENTS = COMPONENTS_CATALOG.filter((c) => c.coreKit);
+export const CORE_KIT_SUBTOTAL = CORE_KIT_COMPONENTS.reduce((sum, c) => sum + c.price, 0);
+export const CORE_KIT_DISCOUNT = Math.round(CORE_KIT_SUBTOTAL * 0.1);
+export const CORE_KIT_FINAL_PRICE = CORE_KIT_SUBTOTAL - CORE_KIT_DISCOUNT;
+
+export interface ResolvedCatalogSku {
+  id: string;
+  name: string;
+  meta: string;
+  price: number;
+  isCore: boolean;
+}
+
+const EDITION_PREFIXES = EDITIONS.map((e) => e.id).sort((a, b) => b.length - a.length);
+
+/**
+ * Single source of truth for resolving any cart SKU (component, base edition, or configured edition+colors)
+ * shared by both the browser cart and the server-side Mercado Pago checkout route.
+ */
+export function resolveCatalogSku(rawId: string): ResolvedCatalogSku | null {
+  if (typeof rawId !== 'string' || !rawId.trim()) return null;
+
+  const comp = COMPONENTS_CATALOG.find((c) => c.id === rawId);
+  if (comp) {
+    return {
+      id: comp.id,
+      name: comp.name,
+      meta: comp.specs,
+      price: comp.price,
+      isCore: comp.coreKit,
+    };
+  }
+
+  for (const prefix of EDITION_PREFIXES) {
+    if (rawId === prefix) {
+      const ed = EDITIONS.find((e) => e.id === prefix)!;
+      return {
+        id: ed.id,
+        name: ed.name,
+        meta: ed.short,
+        price: ed.price,
+        isCore: false,
+      };
+    }
+    if (rawId.startsWith(`${prefix}-`)) {
+      const rest = rawId.slice(prefix.length + 1);
+      const parts = rest.split('-');
+      if (parts.length !== 2) return null;
+      const [shellId, btnId] = parts;
+      const shell = SHELL_COLORS.find((s) => s.id === shellId);
+      const btn = BUTTON_COLORS.find((b) => b.id === btnId);
+      if (!shell || !btn) return null;
+      const ed = EDITIONS.find((e) => e.id === prefix)!;
+      return {
+        id: rawId,
+        name: ed.name,
+        meta: `Carcasa ${shell.name} · Botón ${btn.name}`,
+        price: ed.price,
+        isCore: false,
+      };
+    }
+  }
+
+  return null;
+}
+
+export interface NormalizedCartItem {
+  id: string;
+  name: string;
+  meta: string;
+  price: number;
+  qty: number;
+}
+
+/**
+ * Sanitizes and re-hydrates cart items from localStorage or user actions against the live catalog.
+ * Drops unknown/corrupted SKUs, refreshes stale titles/prices, merges duplicates, and clamps qty to 1..MAX_ITEM_QTY.
+ */
+export function sanitizeCartItems(raw: unknown): NormalizedCartItem[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, NormalizedCartItem>();
+
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const candidate = entry as { id?: unknown; qty?: unknown };
+    if (typeof candidate.id !== 'string') continue;
+    const resolved = resolveCatalogSku(candidate.id);
+    if (!resolved) continue;
+
+    const rawQty = Number(candidate.qty);
+    const qty = Number.isFinite(rawQty) ? Math.floor(rawQty) : 1;
+    if (qty <= 0) continue;
+
+    const existing = byId.get(resolved.id);
+    if (existing) {
+      existing.qty = Math.min(MAX_ITEM_QTY, existing.qty + qty);
+    } else if (byId.size < MAX_CART_LINES) {
+      byId.set(resolved.id, {
+        id: resolved.id,
+        name: resolved.name,
+        meta: resolved.meta,
+        price: resolved.price,
+        qty: Math.min(MAX_ITEM_QTY, qty),
+      });
+    }
+  }
+
+  return Array.from(byId.values());
+}
+
 export const PINOUT_GROUPS = [
   {
-    title: 'Ojitos (Pantalla ST7789)',
+    title: 'Pantalla de expresiones (ST7789)',
     supply: '3.3V',
     partId: 'comp-st7789',
     rows: [
@@ -222,12 +336,12 @@ export const PINOUT_GROUPS = [
       ['CS (opcional)', 'GPIO 11'],
       ['DC', 'GPIO 12'],
       ['RES / RST', 'GPIO 13'],
-      ['BLK (luz)', 'GPIO 10'],
+      ['BLK (iluminación)', 'GPIO 10'],
       ['VCC / GND', '3V3 / GND'],
     ],
   },
   {
-    title: 'Oído (Micrófono INMP441)',
+    title: 'Micrófono digital (INMP441)',
     supply: '3.3V',
     partId: 'comp-inmp441',
     rows: [
@@ -239,7 +353,7 @@ export const PINOUT_GROUPS = [
     ],
   },
   {
-    title: 'Voz (Amplificador MAX98357A)',
+    title: 'Amplificador de audio (MAX98357A)',
     supply: '5V',
     partId: 'comp-max98357',
     rows: [
@@ -251,13 +365,13 @@ export const PINOUT_GROUPS = [
     ],
   },
   {
-    title: 'Botón mágico + Cable del costado',
+    title: 'Botón lateral + Puerto USB-C',
     supply: 'GND / 5V',
     partId: 'comp-shell',
     rows: [
-      ['Botón único (Hablar / Tocar)', 'GPIO 0 a GND'],
-      ['Enchufe escondido izquierdo', 'Cable USB-C de datos'],
-      ['Luz de estado', 'GPIO 48'],
+      ['Botón único (Hablar / Interactuar)', 'GPIO 0 a GND'],
+      ['Puerto lateral izquierdo embutido', 'Cable USB-C de datos'],
+      ['LED de estado', 'GPIO 48'],
     ],
   },
 ];
@@ -265,56 +379,56 @@ export const PINOUT_GROUPS = [
 export const BUILD_STEPS = [
   {
     id: 's1',
-    title: 'Abrí tu caja de herramientas sobre la mesa',
-    desc: 'Sacá cada piecita de su lugar y mirá qué hace cada una: el cerebro, los ojitos, el oído, la voz y el botón mágico.',
+    title: 'Abrí el kit y reconocé cada módulo',
+    desc: 'Ordená las piezas sobre la mesa y conocé el rol de cada una: cerebro IA, pantalla, micrófono, audio y botón lateral.',
   },
   {
     id: 's2',
-    title: 'Despertá los ojitos de Bipo',
-    desc: 'Conectá los cables de colores entre el cerebro y la pantallita siguiendo los dibujos de tu guía.',
+    title: 'Conectá la pantalla de expresiones',
+    desc: 'Uní los cables de colores entre el módulo cerebro y la pantalla siguiendo el mapa ilustrado paso a paso.',
   },
   {
     id: 's3',
-    title: 'Sumá su oído y su voz',
-    desc: 'Conectá el micrófono chiquito y el parlante para que Bipo te escuche clarito y pueda contestarte.',
+    title: 'Sumá el micrófono y el parlante',
+    desc: 'Conectá el módulo de voz y el parlante para que el robot escuche preguntas con claridad y responda en voz alta.',
   },
   {
     id: 's4',
-    title: 'Colocá el botón mágico del costado',
-    desc: 'Acomodá el botón celeste en la pared derecha: con un solo toque Bipo te presta atención y juega con vos.',
+    title: 'Colocá el botón lateral único',
+    desc: 'Encastrá el botón en el lateral derecho: funciona como pulsador físico para hablar solo cuando se presiona.',
   },
   {
     id: 's5',
-    title: 'Cerrá su casita de colores',
-    desc: 'Guardá cada pieza en su huequito adentro del cuerpito y ajustá los 4 tornillitos con el destornillador del kit.',
+    title: 'Cerrá la carcasa con el destornillador',
+    desc: 'Ubicá cada módulo en su soporte interno dentro de la carcasa y fijá los 4 tornillos incluidos en el kit.',
   },
   {
     id: 's6',
-    title: '¡Enchufalo y elegí cómo se llama!',
-    desc: 'Conectá el cable en el agujerito del costado, abrí Bipo Center para darle nombre y voz, ¡y empezá a charlar!',
+    title: 'Conectalo por USB-C y personalizalo',
+    desc: 'Enchufá el cable USB-C, abrí Bipo Center para elegir nombre, edad y reglas de uso, ¡y empezá a conversar!',
   },
 ];
 
 export const FAQS = [
   {
-    q: '¿Desde qué edad se puede armar y jugar con Bipo?',
-    a: 'Desde los 8 años ya pueden armarlo solos siguiendo la guía con dibujos; desde los 6 años es un plan hermoso para armarlo en equipo con mamá o papá. Y si elegís Bipo Listo, lo sacan de la caja y juegan al instante.',
+    q: '¿Para qué edades está pensado Bipo?',
+    a: 'Como juego didáctico, desde los 8 años pueden armarlo de forma autónoma siguiendo la guía ilustrada; entre los 6 y 8 años es una actividad ideal para armar en equipo con mamá, papá o un adulto. También es muy elegido por jóvenes y adultos que quieren armar su primer robot con IA. Y con la opción Bipo Armado, sale de la caja listo para usar.',
   },
   {
-    q: '¿Hace falta saber de robótica o compus para armarlo?',
-    a: '¡Para nada! Todo está pensado en lenguaje simple, sin cosas complicadas ni peligrosas. Abrís la caja de herramientas, seguís los 6 pasos y en menos de una hora ya tienen su propio robot hablando.',
+    q: '¿Necesito saber de electrónica o programación para armarlo?',
+    a: 'No hace falta ningún conocimiento previo. Todo el kit está diseñado sin soldaduras ni pasos complejos: incluye guía ilustrada paso a paso, mapa imprimible y acompañamiento claro para terminarlo en menos de una hora.',
   },
   {
-    q: '¿Es seguro para chicos? ¿Tiene cámara o redes sociales?',
-    a: 'Es 100% seguro: no tiene cámara, no tiene redes sociales ni videos que distraen, y solo escucha cuando apretás su botón del costado.',
+    q: '¿Es seguro para chicos? ¿Tiene cámara o acceso a redes sociales?',
+    a: 'Sí, está diseñado desde cero para la tranquilidad de las familias: no tiene cámara, no tiene redes sociales ni videos adictivos, cuenta con modo descanso nocturno y el micrófono solo escucha mientras se mantiene apretado el botón físico lateral.',
   },
   {
-    q: '¿A qué se puede jugar con Bipo todos los días?',
-    a: 'Le podés preguntar sobre dinosaurios, planetas, animales o tareas del cole, pedirle que invente cuentos antes de dormir, practicar las tablas jugando o ver sus gestos y caritas en el escritorio.',
+    q: '¿Qué aprenden y cómo se usa todos los días?',
+    a: 'Primero aprenden cómo funciona un robot real armándolo con sus propias manos. Después lo usan a diario para hacer preguntas de ciencia, historia o tareas escolares, inventar cuentos, practicar tablas e idiomas o usar el temporizador de estudio.',
   },
   {
-    q: '¿Cuánto sale y cómo llega a casa en Argentina?',
-    a: 'Hay opciones desde $64.900 (Kit Inicial) hasta $149.900 (Bipo Listo para regalar). Llega a cualquier punto de Argentina por Correo Argentino o Andreani.',
+    q: '¿Cuánto sale y cómo son los pagos y envíos en Argentina?',
+    a: 'Los kits van desde $64.900 (Kit Inicial) hasta $149.900 (Bipo Armado), con envío gratis en pedidos desde $60.000 a todo el país por Correo Argentino o Andreani. Podés pagar online con Mercado Pago (tarjeta, débito, cuotas o dinero en cuenta).',
   },
 ];
 

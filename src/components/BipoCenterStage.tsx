@@ -7,12 +7,12 @@ import { SHELL_COLORS } from '@/lib/catalog';
 import { Bipo3DStage, type BipoPartId } from './Bipo3DStage';
 
 const PART_CAPTIONS: Record<BipoPartId, string> = {
-  ojos: 'Sus ojitos · Una pantallita llena de gestos simpáticos, sin redes ni videos · Tocá para armarlo',
-  cerebro: 'Su cerebro · Escucha tus preguntas, piensa rápido y te responde en voz alta · Tocá para armarlo',
-  oreja: 'Su enchufe escondido · Adentro del costado, se conecta igual que un cargador · Tocá para armarlo',
-  audio: 'Su oído y su voz · Te escucha solo cuando apretás el botón y te habla clarito · Tocá para armarlo',
-  boton: 'Su botón mágico · Un solo toque para charlar, preguntar o jugar · Tocá para armarlo',
-  carcasa: 'Su casita de colores · Suave, resistente y la podés imprimir en 3D gratis · Tocá para armarlo',
+  ojos: 'Pantalla de expresiones · Gestos animados y modos de estudio, sin redes ni videos · Tocá para armarlo',
+  cerebro: 'Módulo Cerebro IA · Escucha preguntas, piensa con IA y responde en voz alta · Tocá para armarlo',
+  oreja: 'Puerto USB-C lateral · Embutido en el costado para enchufarlo igual que un cargador · Tocá para armarlo',
+  audio: 'Micrófono y parlante · Solo escucha al presionar el botón físico y habla con voz clara · Tocá para armarlo',
+  boton: 'Botón lateral único · Un solo control físico para conversar, preguntar y jugar · Tocá para armarlo',
+  carcasa: 'Carcasa modular · Bordes suaves, resistente y con archivos 3D abiertos para imprimir · Tocá para armarlo',
 };
 
 export function BipoCenterStage() {
@@ -23,24 +23,32 @@ export function BipoCenterStage() {
   const caption = exploded
     ? focusPart
       ? PART_CAPTIONS[focusPart]
-      : '¡Mirá cómo es Bipo por dentro! · Tocá otra vez para volver a armarlo'
-    : 'Tocá a Bipo para abrirlo y ver sus piecitas · Movelo para girarlo';
+      : 'Así es Bipo por dentro · Tocá otra vez para volver a armarlo'
+    : 'Tocá a Bipo para ver sus módulos por dentro · Arrastralo para girarlo';
 
   return (
     <section className="relative overflow-hidden pt-10 pb-8 md:pt-14 md:pb-10">
       <div className="bipo-hero-spotlight" aria-hidden="true" />
 
       <div className="bipo-container relative z-10 flex flex-col items-center text-center">
+        <span
+          className="hero-fade-1 font-mono-tech mb-3 inline-flex items-center rounded-full border px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest"
+          style={{ borderColor: 'var(--border-strong)', background: 'var(--bg-2)', color: 'var(--accent)' }}
+        >
+          Juego didáctico · Armá tu primer robot con IA
+        </span>
+
         <h1 className="hero-fade-1 font-display m-0 mb-3 max-w-3xl text-5xl font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-7xl lg:text-[5rem]">
           Hola, soy <span style={{ color: 'var(--accent)' }}>bipo</span>.
         </h1>
 
         <p
-          className="hero-fade-2 m-0 mb-2 max-w-[54ch] text-base leading-relaxed sm:text-xl"
+          className="hero-fade-2 m-0 mb-2 max-w-[56ch] text-base leading-relaxed sm:text-xl"
           style={{ color: 'var(--fg-muted)' }}
         >
-          Tu primera caja de herramientas para crear un robot amigo de verdad. No hace falta saber
-          nada de compus: abrís la caja, armás tus piecitas paso a paso y ¡a jugar hablando!
+          El kit didáctico para armar tu primer robot real con inteligencia artificial en casa.
+          Pensado para que chicos y familias aprendan jugando paso a paso — sin soldaduras, sin
+          conocimientos previos y lejos de las redes sociales.
         </p>
 
         {/* Grounded 3D Bipo resting on a table: 1 click = explode, next click = assemble */}
@@ -109,20 +117,20 @@ export function BipoCenterStage() {
               }}
             >
               <Layers size={15} />
-              {exploded ? 'Volver a armar' : 'Abrir por dentro'}
+              {exploded ? 'Volver a armar' : 'Ver por dentro'}
             </button>
 
             <Link
-              href="/robot"
+              href={`/robot?shell=${shell}`}
               className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold no-underline transition-transform hover:-translate-y-0.5"
               style={{ background: 'var(--fg)', color: 'var(--bg)' }}
             >
-              Armar mi Bipo <ArrowRight size={15} />
+              Elegir mi Kit Bipo <ArrowRight size={15} />
             </Link>
           </div>
 
           <span className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-            Pensado para chicos y familias · Guía con dibujos gratis · Kits desde $64.900 en Argentina
+            Juego didáctico +6 años y público general · Envío gratis desde $60.000 · Mercado Pago en Argentina
           </span>
         </div>
       </div>

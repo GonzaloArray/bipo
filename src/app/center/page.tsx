@@ -5,9 +5,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { SITE_URL } from '@/lib/catalog';
 
 export const metadata: Metadata = {
-  title: 'La voz de Bipo — Probá cómo habla y elegí su nombre',
+  title: 'Bipo Center — Personalizá la voz, personalidad y reglas en casa',
   description:
-    'Hacelo hablar ahora mismo, elegí su nombre y su personalidad, y activá las reglas de tranquilidad para jugar en casa.',
+    'Probá en vivo cómo responde Bipo, configurá su nombre, rango de edad, Wi-Fi y reglas de seguridad parental directamente desde el navegador por USB-C.',
   alternates: { canonical: '/center' },
 };
 
@@ -32,11 +32,11 @@ export default function CenterPage() {
             <span>Bipo Center</span>
           </nav>
           <h1 className="font-display m-0 mb-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Elegí el nombre y la voz de tu Bipo.
+            Personalizá cómo aprende y responde Bipo.
           </h1>
           <p className="m-0 max-w-2xl text-base" style={{ color: 'var(--fg-muted)' }}>
-            Probá ahora mismo cómo contesta preguntas, elegí si lo querés juguetón o curioso y
-            enchufalo con su cable del costado para guardar sus nuevas ideas.
+            Probá ahora mismo el simulador de respuestas, definí la edad recomendada y las reglas
+            de tranquilidad para casa, y guardá todo en tu robot conectándolo por USB-C.
           </p>
         </div>
       </section>

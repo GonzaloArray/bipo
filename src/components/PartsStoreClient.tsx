@@ -2,19 +2,25 @@
 
 import { useState } from 'react';
 import { useApp } from '@/components/Providers';
-import { COMPONENTS_CATALOG, formatARS, type ComponentSku } from '@/lib/catalog';
+import {
+  COMPONENTS_CATALOG,
+  CORE_KIT_FINAL_PRICE,
+  CORE_KIT_SUBTOTAL,
+  formatARS,
+  type ComponentSku,
+} from '@/lib/catalog';
 
 const CATS: { id: 'todos' | ComponentSku['category']; label: string }[] = [
-  { id: 'todos', label: 'Todas' },
-  { id: 'core', label: 'Corazón y voz' },
-  { id: 'carcasa', label: 'Casita de color' },
-  { id: 'prototipado', label: 'Cables para probar' },
-  { id: 'alternativa', label: 'Súper fácil' },
-  { id: 'herramientas', label: 'Herramientas' },
+  { id: 'todos', label: 'Todos' },
+  { id: 'core', label: 'Módulos base' },
+  { id: 'carcasa', label: 'Carcasa 3D' },
+  { id: 'prototipado', label: 'Pruebas y cables' },
+  { id: 'alternativa', label: 'Todo-en-Uno' },
+  { id: 'herramientas', label: 'Taller' },
 ];
 
 export function PartsStoreClient() {
-  const { cart, addItem, loadCoreKit } = useApp();
+  const { cart, addItem, loadCoreKit, openCart, totals } = useApp();
   const [cat, setCat] = useState<'todos' | ComponentSku['category']>('todos');
   const [query, setQuery] = useState('');
 
@@ -37,20 +43,35 @@ export function PartsStoreClient() {
               Combo completo · 10% OFF + Envío gratis
             </span>
             <h2 className="font-display m-0 mt-1 text-xl font-extrabold">
-              Llevá las 6 piecitas juntas por $74.700 ARS
+              Llevá los 6 módulos base por {formatARS(CORE_KIT_FINAL_PRICE)} ARS{' '}
+              <span className="font-mono-tech text-sm font-normal line-through opacity-55">
+                {formatARS(CORE_KIT_SUBTOTAL)}
+              </span>
             </h2>
             <p className="m-0 mt-1 text-sm" style={{ color: 'var(--fg-muted)' }}>
-              Cerebro + pantallita de ojitos + oído + potenciador de voz + boquita parlante + casita de colores con su botón mágico.
+              Cerebro IA + pantalla de expresiones + micrófono + amplificador + parlante + carcasa con botón lateral.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={loadCoreKit}
-            className="cursor-pointer rounded-full px-6 py-3 text-sm font-semibold"
-            style={{ background: 'var(--fg)', color: 'var(--bg)' }}
-          >
-            Cargar las 6 piezas →
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={loadCoreKit}
+              className="cursor-pointer rounded-full px-6 py-3 text-sm font-semibold"
+              style={{ background: 'var(--fg)', color: 'var(--bg)' }}
+            >
+              Cargar los 6 módulos →
+            </button>
+            {totals.count > 0 ? (
+              <button
+                type="button"
+                onClick={openCart}
+                className="cursor-pointer rounded-full border px-5 py-3 text-sm font-semibold"
+                style={{ borderColor: 'var(--border-strong)', background: 'transparent', color: 'var(--fg)' }}
+              >
+                Ver carrito ({totals.count})
+              </button>
+            ) : null}
+          </div>
         </div>
 
         {/* Minimal filter + search bar */}
@@ -76,7 +97,7 @@ export function PartsStoreClient() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filtrar pieza..."
+            placeholder="Buscar módulo..."
             aria-label="Filtrar componente"
             className="w-full max-w-[240px] rounded-full border px-4 py-1.5 text-sm"
             style={{ background: 'var(--surface)', borderColor: 'var(--border-strong)' }}
@@ -109,7 +130,7 @@ export function PartsStoreClient() {
                   <span className="font-mono-tech text-base font-bold">{formatARS(item.price)}</span>
                   <button
                     type="button"
-                    onClick={() => addItem({ id: item.id, name: item.name, price: item.price })}
+                    onClick={() => addItem({ id: item.id, name: item.name, meta: item.specs, price: item.price })}
                     className="cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors"
                     style={{
                       background: inCart ? 'var(--accent-soft)' : 'transparent',

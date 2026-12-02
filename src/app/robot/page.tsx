@@ -6,9 +6,9 @@ import { RobotConfiguratorClient } from '@/components/RobotConfiguratorClient';
 import { SITE_URL } from '@/lib/catalog';
 
 export const metadata: Metadata = {
-  title: 'Kit de Herramientas Bipo — Configurá colores y creá tu primer robot',
+  title: 'Elegir Kit Bipo — Configurá colores y armá tu primer robot con IA',
   description:
-    'Configurá tu Bipo en 3D: elegí color de carcasa, botón único lateral, probá sus expresiones y elegí tu kit de herramientas para construir tu primer robot en casa.',
+    'Personalizá tu Bipo en 3D: elegí color de carcasa, botón lateral, probá sus expresiones y comprá tu kit didáctico para armar tu primer robot con IA en casa.',
   alternates: { canonical: '/robot' },
 };
 
@@ -33,11 +33,12 @@ export default function RobotPage() {
             <span>Kit Bipo</span>
           </nav>
           <h1 className="font-display m-0 mb-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Diseñá tu propio Bipo.
+            Configurá tu Kit Bipo.
           </h1>
           <p className="m-0 max-w-2xl text-base" style={{ color: 'var(--fg-muted)' }}>
-            Elegí el color de su casita y de su botón mágico, probá todas sus caritas divertidas y
-            decidí si querés armarlo vos en casa o recibirlo listo para jugar.
+            Elegí el color de la carcasa y del botón lateral, probá sus expresiones en 3D y
+            seleccioná si preferís el kit didáctico para armar tu primer robot con IA o recibirlo
+            listo para regalar.
           </p>
         </div>
       </section>

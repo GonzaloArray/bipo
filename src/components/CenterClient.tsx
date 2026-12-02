@@ -80,7 +80,7 @@ export function CenterClient() {
   const [connected, setConnected] = useState(false);
   const [usbConnecting, setUsbConnecting] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
-  const [usbMsg, setUsbMsg] = useState('Enchufá el cable de Bipo en el agujerito del costado para despertarlo.');
+  const [usbMsg, setUsbMsg] = useState('Conectá el cable USB-C en el puerto lateral de Bipo para configurarlo.');
   const [bipoName, setBipoName] = useState('Bipo');
   const [personality, setPersonality] = useState<PersonalityKey>('Curioso y divertido');
   const [ageBand, setAgeBand] = useState<AgeBand>('9-12');
@@ -246,7 +246,7 @@ export function CenterClient() {
       });
       if (ok) {
         setFormMsg(
-          `¡Listo! Ya le mandamos el nombre «${bipoName}», el Wi-Fi y su personalidad directo al cerebro de tu Bipo. Apretá su botón mágico para charlar.`,
+          `¡Listo! Enviamos el nombre «${bipoName}», el Wi-Fi y su personalidad directo al cerebro de tu Bipo. Presioná el botón lateral para conversar.`,
         );
         notify('¡Configuración cargada en tu Bipo!');
       } else {
@@ -336,12 +336,12 @@ export function CenterClient() {
               className="font-mono-tech mb-2 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest"
               style={{ color: 'var(--accent)' }}
             >
-              <Usb size={13} /> Paso 01 · Enchufá el cable de Bipo
+              <Usb size={13} /> Paso 01 · Conectá el cable USB-C
             </span>
-            <h2 className="font-display m-0 mb-2 text-xl font-extrabold">Conectalo a la compu en segundos</h2>
+            <h2 className="font-display m-0 mb-2 text-xl font-extrabold">Configuralo desde el navegador en segundos</h2>
             <p className="m-0 mb-5 text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-              Enchufá el cable que vino en tu caja en el agujerito del costado de Bipo. Se actualiza
-              solito desde acá, sin bajar programas raros.
+              Conectá el cable USB-C incluido en el puerto lateral de Bipo. Se configura y actualiza
+              directamente desde Chrome o Edge, sin instalar software adicional.
             </p>
             <div className="flex flex-wrap gap-2.5">
               <button

@@ -8,13 +8,13 @@ export function Footer() {
         <div>
           <div className="mb-4">
             <Link href="/" className="inline-flex no-underline" aria-label="Bipo Inicio">
-              <BipoLogo size="lg" tagline="Kit para crear tu primer robot" />
+              <BipoLogo size="lg" tagline="Armá tu primer robot con IA" />
             </Link>
           </div>
           <p className="m-0 max-w-md text-sm" style={{ color: 'var(--fg-muted)' }}>
-            Un kit de herramientas real con inteligencia artificial pensado para despertar curiosidad
-            en casa, lejos de las redes sociales. Sin cámara, con un solo botón físico y respaldo
-            directo en Argentina.
+            Un juego didáctico con inteligencia artificial diseñado para que chicos, familias y
+            curiosos armen su primer robot real en casa. Sin cámara, sin redes sociales, con un
+            solo botón físico y respaldo directo en Argentina.
           </p>
         </div>
 

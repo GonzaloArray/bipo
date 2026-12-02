@@ -1,10 +1,11 @@
 import crypto from 'node:crypto';
 import {
-  BUTTON_COLORS,
   COMPONENTS_CATALOG,
-  EDITIONS,
-  SHELL_COLORS,
+  FREE_SHIPPING_THRESHOLD,
+  MAX_CART_LINES,
+  MAX_ITEM_QTY,
   SITE_URL,
+  resolveCatalogSku,
 } from '@/lib/catalog';
 
 export interface RequestedCartItem {
@@ -30,55 +31,21 @@ export interface ResolvedOrder {
   freeShip: boolean;
 }
 
-const EDITION_PREFIXES = EDITIONS.map((e) => e.id).sort((a, b) => b.length - a.length);
 const CORE_IDS = new Set(COMPONENTS_CATALOG.filter((c) => c.coreKit).map((c) => c.id));
 const SAFE_DATA_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 const HEX64_RE = /^[0-9a-f]{64}$/i;
 const MP_HOST_RE = /(^|\.)mercadopago\.com(\.[a-z]{2})?$/i;
 
 function resolveSingleSku(rawId: string): { id: string; title: string; description: string; unitPrice: number; isCore: boolean } | null {
-  const comp = COMPONENTS_CATALOG.find((c) => c.id === rawId);
-  if (comp) {
-    return {
-      id: comp.id,
-      title: comp.name,
-      description: comp.specs,
-      unitPrice: comp.price,
-      isCore: comp.coreKit,
-    };
-  }
-
-  for (const prefix of EDITION_PREFIXES) {
-    if (rawId === prefix) {
-      const ed = EDITIONS.find((e) => e.id === prefix)!;
-      return {
-        id: ed.id,
-        title: ed.name,
-        description: ed.short,
-        unitPrice: ed.price,
-        isCore: false,
-      };
-    }
-    if (rawId.startsWith(`${prefix}-`)) {
-      const rest = rawId.slice(prefix.length + 1);
-      const parts = rest.split('-');
-      if (parts.length !== 2) return null;
-      const [shellId, btnId] = parts;
-      const shell = SHELL_COLORS.find((s) => s.id === shellId);
-      const btn = BUTTON_COLORS.find((b) => b.id === btnId);
-      if (!shell || !btn) return null;
-      const ed = EDITIONS.find((e) => e.id === prefix)!;
-      return {
-        id: rawId,
-        title: ed.name,
-        description: `Casita ${shell.name} · Botón ${btn.name}`,
-        unitPrice: ed.price,
-        isCore: false,
-      };
-    }
-  }
-
-  return null;
+  const sku = resolveCatalogSku(rawId);
+  if (!sku) return null;
+  return {
+    id: sku.id,
+    title: sku.name,
+    description: sku.meta,
+    unitPrice: sku.price,
+    isCore: sku.isCore,
+  };
 }
 
 /**
@@ -89,7 +56,7 @@ export function resolveServerOrder(requested: RequestedCartItem[]): ResolvedOrde
   if (!Array.isArray(requested) || requested.length === 0) {
     throw new Error('Tu carrito está vacío.');
   }
-  if (requested.length > 25) {
+  if (requested.length > MAX_CART_LINES) {
     throw new Error('Demasiados productos distintos en un solo pedido.');
   }
 
@@ -99,11 +66,11 @@ export function resolveServerOrder(requested: RequestedCartItem[]): ResolvedOrde
       throw new Error('Producto inválido en el carrito.');
     }
     const qty = Number(row.qty);
-    if (!Number.isInteger(qty) || qty < 1 || qty > 20) {
-      throw new Error('Cantidad inválida en el carrito (permitido 1 a 20).');
+    if (!Number.isInteger(qty) || qty < 1 || qty > MAX_ITEM_QTY) {
+      throw new Error(`Cantidad inválida en el carrito (permitido 1 a ${MAX_ITEM_QTY}).`);
     }
     const nextQty = (merged.get(row.id) ?? 0) + qty;
-    if (nextQty > 20) {
+    if (nextQty > MAX_ITEM_QTY) {
       throw new Error('Cantidad máxima superada para un producto.');
     }
     merged.set(row.id, nextQty);
@@ -125,7 +92,7 @@ export function resolveServerOrder(requested: RequestedCartItem[]): ResolvedOrde
     .reduce((sum, it) => sum + it.unitPrice * it.quantity, 0);
   const discount = hasFullCore ? Math.round(coreSubtotal * 0.1) : 0;
   const total = subtotal - discount;
-  const freeShip = total >= 60000;
+  const freeShip = total >= FREE_SHIPPING_THRESHOLD;
 
   const items: ResolvedLineItem[] = resolvedRaw.map((it) => ({
     id: it.id,

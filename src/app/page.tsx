@@ -9,12 +9,12 @@ const SQUARE_CARDS = [
   {
     num: '01',
     href: '/robot',
-    title: 'Elegí sus colores',
-    subtitle: '¡Hacelo tuyo!',
-    desc: 'Combiná el color de su casita y de su botón mágico, probá sus caras graciosas y elegí si lo querés en caja para armar o ya listo.',
-    cta: 'Elegir mi Bipo',
+    title: 'Configurá tu Kit Bipo',
+    subtitle: 'Elegí colores y formato',
+    desc: 'Personalizá carcasa y botón lateral, probá sus expresiones en 3D y elegí entre kit didáctico para armar o robot listo para regalar.',
+    cta: 'Elegir mi Kit Bipo',
     img: '/images/card-bipo.png',
-    alt: 'Bipo armado en blanco con botón celeste y cable escondido al costado',
+    alt: 'Bipo armado en blanco con botón celeste y puerto USB-C lateral',
     bg: 'var(--rio)',
     fg: 'var(--rio-fg)',
     arrowBg: '#6cc8ff',
@@ -23,10 +23,10 @@ const SQUARE_CARDS = [
   {
     num: '02',
     href: '/piezas',
-    title: 'Conocé sus piecitas',
-    subtitle: 'Sin secretos',
-    desc: 'Ves qué tiene adentro de verdad: su cerebro, sus ojitos, su oído y su voz. Y si se pierde una piecita, se consigue suelta.',
-    cta: 'Ver todas las piezas',
+    title: 'Módulos y repuestos',
+    subtitle: 'Hardware abierto real',
+    desc: 'Conocé cada módulo que da vida a Bipo —cerebro IA, pantalla, micrófono y audio— y comprá repuestos sueltos o el combo completo.',
+    cta: 'Ver módulos y precios',
     img: '/images/card-piezas.png',
     alt: 'Todas las piezas internas de Bipo abiertas en 3D',
     bg: '#111216',
@@ -38,11 +38,11 @@ const SQUARE_CARDS = [
     num: '03',
     href: '/armar',
     title: 'Armalo en 6 pasos',
-    subtitle: 'Guía con dibujos',
-    desc: 'Explicado bien fácil para chicos y familias, aunque sea la primera vez que armás un robot. También podés imprimir su casita en 3D.',
-    cta: 'Ver los 6 pasos',
+    subtitle: 'Guía didáctica ilustrada',
+    desc: 'Mapa visual paso a paso pensado para que chicos y familias armen su primer robot con IA en menos de una hora, sin soldaduras.',
+    cta: 'Ver guía de armado',
     img: '/images/card-armar.png',
-    alt: 'Bipo celeste sonriendo feliz después de armarlo en casa',
+    alt: 'Bipo celeste sonriendo después de armarlo en casa',
     bg: 'var(--surface)',
     fg: 'var(--fg)',
     arrowBg: 'var(--fg)',
@@ -51,10 +51,10 @@ const SQUARE_CARDS = [
   {
     num: '04',
     href: '/center',
-    title: 'Elegí su voz y nombre',
-    subtitle: 'Enchufalo y jugá',
-    desc: 'Conectás su cable en el agujerito del costado, le ponés el nombre que quieras y probás cómo contesta tus preguntas.',
-    cta: 'Probar cómo habla',
+    title: 'Personalizá voz y reglas',
+    subtitle: 'Bipo Center por USB-C',
+    desc: 'Probá cómo responde Bipo, elegí su nombre, edad recomendada, modo descanso nocturno y configurá el Wi-Fi desde el navegador.',
+    cta: 'Probar Bipo Center',
     img: '/images/card-center.png',
     alt: 'Bipo escuchando atentamente con ondas de voz',
     bg: 'var(--kraft)',
@@ -66,19 +66,19 @@ const SQUARE_CARDS = [
 
 const PARENT_PILLARS = [
   {
-    num: '01 · SÚPER FÁCIL',
-    title: 'Cualquiera puede crear su robot.',
-    desc: 'No hace falta saber nada antes de empezar. Abrís la caja de herramientas, seguís los 6 pasos simples y ves cómo cobra vida en tus manos.',
+    num: '01 · APRENDER HACIENDO',
+    title: 'Tu primer robot con IA, sin barreras.',
+    desc: 'No hace falta saber programación ni electrónica. La dinámica tipo juego didáctico guía a chicos y adultos desde abrir la caja hasta escucharlo responder.',
   },
   {
-    num: '02 · JUEGO SANO',
-    title: 'Pura curiosidad, sin redes ni cámara.',
-    desc: 'Nada de pantallas adictivas ni videos infinitos. Solo charlas divertidas, cuentos, juegos y preguntas sobre el mundo.',
+    num: '02 · DISEÑADO PARA FAMILIAS',
+    title: 'Curiosidad real, sin redes ni cámara.',
+    desc: 'Sin pantallas adictivas ni algoritmos de video. Solo preguntas educativas, cuentos, ayuda con el estudio y botón físico para activar el micrófono.',
   },
   {
-    num: '03 · HECHO EN ARGENTINA',
-    title: 'Accesible y con ayuda de verdad.',
-    desc: 'Kits desde $64.900, repuestos locales si alguna vez necesitás cambiar una piecita y envíos a todo el país.',
+    num: '03 · INDUSTRIA ARGENTINA',
+    title: 'Kits accesibles, repuestos y envío local.',
+    desc: 'Desde $64.900 ARS, pago seguro con Mercado Pago, envío gratis desde $60.000 y repuestos disponibles en el país.',
   },
 ];
 
@@ -212,14 +212,14 @@ export default function HomePage() {
         <div className="bipo-container grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
             <span className="font-mono-tech mb-3 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-              Dudas de madres y padres
+              Preguntas frecuentes
             </span>
             <h2 className="font-display m-0 mb-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Todo claro antes de elegir.
+              Todo claro antes de comprar.
             </h2>
             <p className="m-0 text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-              Si nunca armaron un robot en casa, no pasa nada: Bipo está pensado para que lo
-              disfruten sin estrés desde el minuto uno.
+              Pensado para padres, familias y cualquier persona que quiera dar su primer paso
+              armando un robot real con inteligencia artificial, sin frustraciones desde el primer día.
             </p>
           </Reveal>
 

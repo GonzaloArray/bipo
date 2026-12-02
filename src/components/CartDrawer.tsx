@@ -1,14 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { CreditCard, Loader2, ShieldCheck, X } from 'lucide-react';
+import { CreditCard, Loader2, ShieldCheck, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { formatARS } from '@/lib/catalog';
+import { MAX_ITEM_QTY, formatARS } from '@/lib/catalog';
 import { fetchWithRetry, safeParseJson } from '@/lib/http';
 import { useApp } from './Providers';
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function CartDrawer() {
-  const { cart, cartOpen, closeCart, updateQty, removeItem, totals, whatsappMessage, notify } = useApp();
+  const { cart, cartOpen, closeCart, updateQty, removeItem, clearCart, totals, whatsappMessage, notify } = useApp();
   const [payerName, setPayerName] = useState('');
   const [payerEmail, setPayerEmail] = useState('');
   const [mpLoading, setMpLoading] = useState(false);
@@ -41,6 +43,13 @@ export function CartDrawer() {
 
   const handleMercadoPagoCheckout = async () => {
     if (inFlightRef.current || cart.length === 0) return;
+
+    const cleanEmail = payerEmail.trim();
+    if (cleanEmail && !EMAIL_RE.test(cleanEmail)) {
+      setMpError('Revisá el formato de tu email (o dejalo vacío si preferís completarlo en Mercado Pago).');
+      return;
+    }
+
     inFlightRef.current = true;
     setMpLoading(true);
     setMpError(null);
@@ -55,7 +64,7 @@ export function CartDrawer() {
         body: JSON.stringify({
           items: cart.map((it) => ({ id: it.id, qty: it.qty })),
           payerName: payerName.trim() || undefined,
-          payerEmail: payerEmail.trim() || undefined,
+          payerEmail: cleanEmail || undefined,
         }),
         timeoutMs: 12000,
         retries: 1,
@@ -106,7 +115,7 @@ export function CartDrawer() {
       aria-modal="true"
       aria-labelledby="cart-heading"
       onClick={(e) => {
-        if (e.target === e.currentTarget) closeCart();
+        if (e.target === e.currentTarget && !inFlightRef.current) closeCart();
       }}
     >
       <div
@@ -117,18 +126,47 @@ export function CartDrawer() {
           className="flex items-center justify-between border-b px-6 py-4"
           style={{ borderColor: 'var(--border)' }}
         >
-          <h3 id="cart-heading" className="font-display m-0 text-lg font-extrabold">
-            Tu carrito Bipo
-          </h3>
-          <button
-            type="button"
-            onClick={closeCart}
-            aria-label="Cerrar carrito"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border"
-            style={{ borderColor: 'var(--border-strong)' }}
-          >
-            <X size={15} />
-          </button>
+          <div className="flex items-center gap-2.5">
+            <h3 id="cart-heading" className="font-display m-0 text-lg font-extrabold">
+              Tu pedido Bipo
+            </h3>
+            {totals.count > 0 ? (
+              <span
+                className="font-mono-tech rounded-full px-2 py-0.5 text-[11px] font-bold"
+                style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
+              >
+                {totals.count}
+              </span>
+            ) : null}
+          </div>
+          <div className="flex items-center gap-2">
+            {cart.length > 0 ? (
+              <button
+                type="button"
+                disabled={mpLoading}
+                onClick={() => {
+                  clearCart();
+                  setMpError(null);
+                  notify('Carrito vaciado');
+                }}
+                aria-label="Vaciar carrito"
+                title="Vaciar carrito"
+                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[11px] font-medium disabled:opacity-40"
+                style={{ borderColor: 'var(--border-strong)', color: 'var(--fg-muted)' }}
+              >
+                <Trash2 size={12} /> Vaciar
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={closeCart}
+              aria-label="Cerrar carrito"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border"
+              style={{ borderColor: 'var(--border-strong)' }}
+            >
+              <X size={15} />
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-5">
@@ -137,8 +175,8 @@ export function CartDrawer() {
               <p className="mb-1 font-semibold" style={{ color: 'var(--fg)' }}>
                 Tu carrito está vacío.
               </p>
-              <small className="mb-5 max-w-[26ch]">
-                Elegí tu caja de herramientas para armar tu primer robot o piecitas sueltas.
+              <small className="mb-5 max-w-[28ch]">
+                Elegí tu kit didáctico para armar tu primer robot con IA o sumá módulos individuales.
               </small>
               <Link
                 href="/robot"
@@ -146,7 +184,7 @@ export function CartDrawer() {
                 className="inline-flex items-center rounded-full px-5 py-2.5 text-xs font-semibold no-underline"
                 style={{ background: 'var(--fg)', color: 'var(--bg)' }}
               >
-                Elegir mi Bipo →
+                Elegir mi Kit Bipo →
               </Link>
             </div>
           ) : (
@@ -157,9 +195,14 @@ export function CartDrawer() {
                 style={{ borderColor: 'var(--border)' }}
               >
                 <div>
-                  <strong className="block text-sm">{item.name}</strong>
-                  <small className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-                    {item.meta || `${formatARS(item.price)} c/u`}
+                  <strong className="block text-sm leading-snug">{item.name}</strong>
+                  {item.meta ? (
+                    <small className="mt-0.5 block text-xs" style={{ color: 'var(--fg-muted)' }}>
+                      {item.meta}
+                    </small>
+                  ) : null}
+                  <small className="font-mono-tech mt-0.5 block text-[11px]" style={{ color: 'var(--fg-muted)' }}>
+                    {formatARS(item.price)} c/u
                   </small>
                 </div>
                 <div className="inline-flex items-center gap-1.5">
@@ -176,7 +219,7 @@ export function CartDrawer() {
                   <span className="font-mono-tech w-5 text-center text-xs">{item.qty}</span>
                   <button
                     type="button"
-                    disabled={mpLoading}
+                    disabled={mpLoading || item.qty >= MAX_ITEM_QTY}
                     onClick={() => updateQty(item.id, 1)}
                     aria-label="Sumar unidad"
                     className="h-7 w-7 cursor-pointer rounded border text-xs disabled:opacity-40"
@@ -188,7 +231,7 @@ export function CartDrawer() {
                     type="button"
                     disabled={mpLoading}
                     onClick={() => removeItem(item.id)}
-                    aria-label="Eliminar"
+                    aria-label="Eliminar producto"
                     className="ml-1 cursor-pointer text-xs opacity-60 hover:opacity-100 disabled:opacity-30"
                   >
                     ✕
@@ -213,13 +256,15 @@ export function CartDrawer() {
             </div>
             {totals.discount > 0 ? (
               <div className="flex justify-between text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                <span>Descuento combo 6 piezas (-10%)</span>
+                <span>Descuento combo 6 módulos (-10%)</span>
                 <span>-{formatARS(totals.discount)}</span>
               </div>
             ) : null}
             <div className="flex justify-between text-xs" style={{ color: 'var(--fg-muted)' }}>
-              <span>Envío Argentina</span>
-              <span>{totals.freeShip ? '¡Gratis!' : 'A coordinar'}</span>
+              <span>Envío a todo el país</span>
+              <span style={{ color: totals.freeShip ? 'var(--accent)' : undefined, fontWeight: totals.freeShip ? 600 : 400 }}>
+                {totals.freeShip ? '¡Gratis!' : `Faltan ${formatARS(totals.freeShipRemaining)} para gratis`}
+              </span>
             </div>
             <div
               className="font-mono-tech flex justify-between border-t pt-2.5 text-base font-bold"
@@ -242,7 +287,10 @@ export function CartDrawer() {
               <input
                 type="email"
                 value={payerEmail}
-                onChange={(e) => setPayerEmail(e.target.value)}
+                onChange={(e) => {
+                  setPayerEmail(e.target.value);
+                  if (mpError) setMpError(null);
+                }}
                 placeholder="Tu email (opcional)"
                 aria-label="Tu email"
                 className="border px-3 py-2 text-xs"
@@ -300,7 +348,7 @@ export function CartDrawer() {
                 className="inline-flex items-center justify-center rounded-full border py-2 text-xs font-semibold no-underline"
                 style={{ borderColor: 'var(--border-strong)', color: 'var(--fg)' }}
               >
-                Pedir por WhatsApp
+                Consultar por WhatsApp
               </a>
             </div>
           </div>

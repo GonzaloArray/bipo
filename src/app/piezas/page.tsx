@@ -5,9 +5,9 @@ import { PartsStoreClient } from '@/components/PartsStoreClient';
 import { COMPONENTS_CATALOG, SITE_URL } from '@/lib/catalog';
 
 export const metadata: Metadata = {
-  title: 'Las piecitas de Bipo — Conocé cada parte y conseguí repuestos en Argentina',
+  title: 'Módulos y repuestos de Bipo — Armá tu primer robot con IA en Argentina',
   description:
-    'Descubrí qué lleva Bipo adentro: su cerebro, sus ojitos, su oído, su boquita parlante y su casita de colores. Llevá una piecita suelta o el combo completo.',
+    'Conocé cada módulo real que integra Bipo: cerebro IA, pantalla de expresiones, micrófono, audio y carcasa. Comprá repuestos sueltos o el combo de 6 módulos con 10% OFF.',
   alternates: { canonical: '/piezas' },
 };
 
@@ -57,11 +57,11 @@ export default function PiezasPage() {
             <span>Piezas</span>
           </nav>
           <h1 className="font-display m-0 mb-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Conocé cada piecita de Bipo.
+            Módulos y repuestos de Bipo.
           </h1>
           <p className="m-0 max-w-2xl text-base" style={{ color: 'var(--fg-muted)' }}>
-            Cada parte tiene un superpoder distinto: una piensa, otra mira, otra escucha y otra
-            habla. Podés llevar una piecita de repuesto o las 6 juntas con 10% de descuento.
+            Transparencia total en cada componente: conocé qué función cumple cada módulo de tu
+            robot con IA, sumá repuestos individuales o cargá el combo de 6 módulos con 10% OFF.
           </p>
         </div>
       </section>

@@ -38,10 +38,10 @@ export function BuildGuideClient() {
           <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-xl">
               <span className="font-mono-tech mb-2 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-                {done.length} de {BUILD_STEPS.length} misiones listas ({Math.round((done.length / BUILD_STEPS.length) * 100)}%)
+                {done.length} de {BUILD_STEPS.length} pasos completos ({Math.round((done.length / BUILD_STEPS.length) * 100)}%)
               </span>
               <h2 className="font-display m-0 mb-3 text-3xl font-extrabold tracking-tight">
-                Guía con dibujos: tus 6 pasos de inventor
+                Mapa didáctico: 6 pasos para armar tu robot
               </h2>
 
               <div
@@ -63,11 +63,11 @@ export function BuildGuideClient() {
 
               {done.length === BUILD_STEPS.length ? (
                 <p className="m-0 text-sm font-semibold" style={{ color: 'var(--accent)' }}>
-                  ¡Genial! Ya armaste tu primer robot. Ahora enchufalo para ponerle nombre y escucharlo hablar.
+                  ¡Felicitaciones! Ya terminaste de armar tu primer robot con IA. Ahora conectalo por USB-C para configurarlo.
                 </p>
               ) : (
                 <p className="m-0 text-sm" style={{ color: 'var(--fg-muted)' }}>
-                  Mirá cada dibujo y tildá la misión cuando la termines. También podés imprimir esta guía para tenerla sobre la mesa.
+                  Seguí cada ilustración y marcá el paso cuando lo completes. También podés descargar el mapa tipo juego en PDF para imprimir y armar sobre la mesa.
                 </p>
               )}
             </div>
@@ -172,20 +172,20 @@ export function BuildGuideClient() {
         </div>
       </section>
 
-      {/* 2. PRINT YOUR OWN 3D BIPO HOUSE */}
+      {/* 2. PRINT YOUR OWN 3D BIPO ENCLOSURE */}
       <section className="border-b py-14" style={{ borderColor: 'var(--border)' }}>
         <div className="bipo-container">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <span className="font-mono-tech mb-2 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-                Casita 3D gratis
+                Archivos 3D abiertos
               </span>
               <h2 className="font-display m-0 mb-2 text-3xl font-extrabold tracking-tight">
-                ¿Tenés impresora 3D? Podés hacer su cuerpito vos mismo
+                ¿Tenés impresora 3D? Descargá la carcasa gratis
               </h2>
               <p className="m-0 text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-                Te regalamos los 3 moldecitos listos para mandar a imprimir en tu color favorito:
-                la carita, la espalda con el agujerito del cable y el botón mágico del costado.
+                Publicamos los 3 archivos STL a escala 1:1 listos para imprimir sin soportes: tapa
+                frontal, chasis trasero con puerto USB-C lateral y el botón físico único.
               </p>
             </div>
           </div>
@@ -194,26 +194,26 @@ export function BuildGuideClient() {
             {[
               {
                 file: '/downloads/bipo_front_shell.stl',
-                title: 'La carita de Bipo',
-                meta: 'Ventana para los ojitos y puntitos de voz',
+                title: 'Tapa frontal (STL)',
+                meta: 'Ventana para pantalla ST7789, rejilla y micrófono',
                 badge: 'PARTE 1',
               },
               {
                 file: '/downloads/bipo_rear_shell.stl',
-                title: 'La espalda de Bipo',
-                meta: 'Con el agujerito escondido para el cable',
+                title: 'Chasis trasero (STL)',
+                meta: 'Alojamiento de módulos y puerto USB-C lateral',
                 badge: 'PARTE 2',
               },
               {
                 file: '/downloads/bipo_single_button.stl',
-                title: 'El botón mágico',
-                meta: 'Botón del costado seguro para manos chicas',
+                title: 'Botón lateral (STL)',
+                meta: 'Pulsador lateral único con tope interno',
                 badge: 'PARTE 3',
               },
               {
                 file: '/downloads/bipo_cad_assembly.glb',
-                title: 'Bipo completo en 3D',
-                meta: 'Modelo para mirarlo todo armado en la compu',
+                title: 'Ensamble 3D completo (GLB)',
+                meta: 'Referencia completa a escala 1:1',
                 badge: 'VISTA 3D',
               },
             ].map((item) => (
@@ -255,10 +255,10 @@ export function BuildGuideClient() {
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
               <span>
                 <span className="font-mono-tech mr-2 text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-                  Solo para grandes o profes
+                  Referencia para adultos y escuelas
                 </span>
                 <span className="font-display text-lg font-extrabold">
-                  Mapa técnico de dónde va cada cable
+                  Tabla técnica de conexiones (pinout)
                 </span>
               </span>
               <span className="font-mono-tech text-xs" style={{ color: 'var(--fg-muted)' }}>

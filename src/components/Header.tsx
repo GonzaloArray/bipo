@@ -9,10 +9,10 @@ import { useApp } from './Providers';
 
 const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
-  { href: '/robot', label: 'Elegir Bipo' },
+  { href: '/robot', label: 'Elegir Kit' },
   { href: '/armar', label: 'Cómo se arma' },
-  { href: '/piezas', label: 'Piecitas' },
-  { href: '/center', label: 'Su voz' },
+  { href: '/piezas', label: 'Piezas' },
+  { href: '/center', label: 'Bipo Center' },
 ];
 
 export function Header() {

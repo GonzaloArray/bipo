@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Box, Wrench } from 'lucide-react';
+import { ArrowRight, Box, ShoppingBag, Wrench } from 'lucide-react';
 import { useState } from 'react';
+import { EDITIONS, formatARS } from '@/lib/catalog';
+import { useApp } from './Providers';
 import { Reveal } from './Reveal';
 
 const PACKAGING_VIEWS = [
@@ -11,39 +13,39 @@ const PACKAGING_VIEWS = [
     label: 'La caja del kit',
     icon: Box,
     src: '/images/packaging-kit-box.jpg',
-    alt: 'Caja de herramientas Bipo para crear tu primer robot junto al Bipo armado',
-    caption: 'Una caja fuerte y linda hecha en Argentina para regalar, guardar tus herramientas y abrir juntos.',
+    alt: 'Caja del kit didáctico Bipo para armar tu primer robot con inteligencia artificial junto a Bipo armado',
+    caption: 'Presentación lista para regalar, fabricada en Argentina para guardar cada módulo y armar en familia.',
   },
   {
     id: 'open',
     label: '¿Qué trae adentro?',
     icon: Wrench,
     src: '/images/packaging-kit-open.jpg',
-    alt: 'Caja abierta de Bipo con todas las piecitas ordenadas, su casita, botón celeste, destornillador para chicos, cable y guía con dibujos',
-    caption: 'Cada piecita en su lugar, con destornillador apto para chicos y guía ilustrada paso a paso.',
+    alt: 'Caja abierta de Bipo con todos los módulos ordenados, carcasa, botón celeste, destornillador, cable USB-C y guía ilustrada',
+    caption: 'Módulos organizados, destornillador incluido, cable USB-C y mapa ilustrado paso a paso.',
   },
 ] as const;
 
 const KIT_ITEMS = [
   {
     num: '01',
-    title: 'Su casita de color + botón mágico',
-    desc: 'Dos tapitas suaves con bordes redondeados, un agujerito escondido para el cable y 1 solo botón para hablarle.',
+    title: 'Carcasa modular + botón físico único',
+    desc: 'Dos piezas suaves con bordes redondeados, puerto USB-C lateral y un solo botón para activar la voz.',
   },
   {
     num: '02',
-    title: 'Su cerebro, ojitos, oído y voz',
-    desc: 'Todas las piecitas reales ya preparadas para encastrar sin herramientas difíciles ni cosas peligrosas.',
+    title: 'Electrónica real lista para encastrar',
+    desc: 'Módulo cerebro IA, pantalla a color, micrófono y parlante preparados para armar sin soldaduras ni riesgos.',
   },
   {
     num: '03',
-    title: 'Tus propias herramientas',
-    desc: 'Un destornillador cómodo para manos chicas, 4 tornillitos y su cable trenzado listo para enchufar.',
+    title: 'Herramientas y cable incluidos',
+    desc: 'Destornillador ergonómico, 4 tornillos de fijación y cable USB-C trenzado listo para conectar.',
   },
   {
     num: '04',
-    title: 'Guía con dibujos paso a paso',
-    desc: 'Explicada bien fácil para que puedas construir tu primer robot en una tarde, aunque sea tu primera vez.',
+    title: 'Mapa de armado ilustrado tipo juego',
+    desc: '6 pasos visuales claros para construir tu primer robot con IA en menos de una hora, incluso sin experiencia.',
   },
 ];
 
@@ -52,15 +54,27 @@ interface PackagingKitShowcaseProps {
 }
 
 export function PackagingKitShowcase({ compact = false }: PackagingKitShowcaseProps) {
+  const { addItem, openCart } = useApp();
   const [viewId, setViewId] = useState<'box' | 'open'>('box');
   const activeView = PACKAGING_VIEWS.find((v) => v.id === viewId) ?? PACKAGING_VIEWS[0];
+  const flagshipKit = EDITIONS[0]!;
+
+  const handleQuickAddKit = () => {
+    addItem({
+      id: `${flagshipKit.id}-hueso-celeste`,
+      name: flagshipKit.name,
+      meta: 'Carcasa Blanco nube · Botón Celeste',
+      price: flagshipKit.price,
+    });
+    openCart();
+  };
 
   return (
     <section
       id="packaging"
       className={`border-b ${compact ? 'py-16' : 'py-20 md:py-24'}`}
       style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}
-      aria-label="Packaging — Kit de herramientas para crear tu primer robot"
+      aria-label="Packaging — Kit didáctico para armar tu primer robot con IA"
     >
       <div className="bipo-container">
         <Reveal className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -69,10 +83,10 @@ export function PackagingKitShowcase({ compact = false }: PackagingKitShowcasePr
               className="font-mono-tech mb-2.5 block text-xs uppercase tracking-widest"
               style={{ color: 'var(--accent)' }}
             >
-              Tu caja de herramientas
+              Qué incluye la caja
             </span>
             <h2 className="font-display m-0 text-3xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl">
-              Una caja mágica para construir tu primer robot.
+              Todo en una caja para armar tu primer robot con IA.
             </h2>
           </div>
 
@@ -124,7 +138,7 @@ export function PackagingKitShowcase({ compact = false }: PackagingKitShowcasePr
                     className="font-mono-tech px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest backdrop-blur-md"
                     style={{ background: 'rgba(11,12,14,0.74)', color: '#f5f3ee' }}
                   >
-                    Kit de herramientas · Industria Argentina
+                    Kit didáctico · Industria Argentina
                   </span>
                   <span
                     className="font-mono-tech px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest backdrop-blur-md"
@@ -156,10 +170,10 @@ export function PackagingKitShowcase({ compact = false }: PackagingKitShowcasePr
           <Reveal delay={90} className="flex flex-col justify-between gap-6">
             <div>
               <p className="m-0 mb-6 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--fg-muted)' }}>
-                No es un juguete cerrado que no te deja ver nada: llega como una{' '}
-                <strong style={{ color: 'var(--fg)' }}>caja de herramientas de inventor</strong>.
-                Abrís la tapa, agarrás tu destornillador y en una tarde armás un amigo que te
-                escucha, te contesta y pone caras graciosas.
+                Bipo transforma la tecnología en un{' '}
+                <strong style={{ color: 'var(--fg)' }}>juego didáctico práctico</strong>: en lugar
+                de recibir una caja cerrada, chicos y adultos arman un robot real con inteligencia
+                artificial, entienden cómo funciona por dentro y lo disfrutan todos los días.
               </p>
 
               <div className="border-t" style={{ borderColor: 'var(--border)' }}>
@@ -187,19 +201,26 @@ export function PackagingKitShowcase({ compact = false }: PackagingKitShowcasePr
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
+              {!compact ? (
+                <button
+                  type="button"
+                  onClick={handleQuickAddKit}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold transition-transform hover:-translate-y-0.5 sm:text-sm"
+                  style={{ background: 'var(--accent)', color: 'var(--accent-fg)' }}
+                >
+                  <ShoppingBag size={14} /> Agregar Kit Completo ({formatARS(flagshipKit.price)})
+                </button>
+              ) : null}
               <Link
                 href="/robot"
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold no-underline transition-transform hover:-translate-y-0.5 sm:text-sm"
-                style={{ background: 'var(--fg)', color: 'var(--bg)' }}
+                className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold no-underline transition-transform hover:-translate-y-0.5 sm:text-sm"
+                style={
+                  compact
+                    ? { background: 'var(--fg)', color: 'var(--bg)' }
+                    : { border: '1px solid var(--border-strong)', color: 'var(--fg)' }
+                }
               >
-                Elegir mi Kit Bipo <ArrowRight size={14} />
-              </Link>
-              <Link
-                href="/armar"
-                className="inline-flex items-center gap-1.5 rounded-full border px-5 py-3 text-xs font-semibold no-underline transition-colors sm:text-sm"
-                style={{ borderColor: 'var(--border-strong)', color: 'var(--fg)' }}
-              >
-                Ver guía paso a paso
+                Personalizar colores <ArrowRight size={14} />
               </Link>
               <a
                 href="/downloads/bipo-mapa-de-armado.pdf"
@@ -207,7 +228,7 @@ export function PackagingKitShowcase({ compact = false }: PackagingKitShowcasePr
                 className="font-mono-tech inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
                 style={{ color: 'var(--accent)' }}
               >
-                Descargar mapa juego (PDF) ↓
+                Descargar mapa de armado (PDF) ↓
               </a>
             </div>
           </Reveal>

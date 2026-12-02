@@ -9,7 +9,16 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { COMPONENTS_CATALOG, formatARS } from '@/lib/catalog';
+import {
+  COMPONENTS_CATALOG,
+  CORE_KIT_COMPONENTS,
+  FREE_SHIPPING_THRESHOLD,
+  MAX_CART_LINES,
+  MAX_ITEM_QTY,
+  formatARS,
+  resolveCatalogSku,
+  sanitizeCartItems,
+} from '@/lib/catalog';
 
 export interface CartItem {
   id: string;
@@ -39,6 +48,7 @@ interface AppContextValue {
     total: number;
     hasFullCore: boolean;
     freeShip: boolean;
+    freeShipRemaining: number;
     count: number;
   };
   whatsappMessage: string;
@@ -67,8 +77,8 @@ export function Providers({ children }: { children: ReactNode }) {
 
       const savedCart = localStorage.getItem(CART_KEY);
       if (savedCart) {
-        const parsed = JSON.parse(savedCart) as CartItem[];
-        if (Array.isArray(parsed)) setCart(parsed);
+        const parsed: unknown = JSON.parse(savedCart);
+        setCart(sanitizeCartItems(parsed));
       }
     } catch {
       // ignore storage failures
@@ -97,7 +107,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2400);
+    const t = setTimeout(() => setToast(null), 2600);
     return () => clearTimeout(t);
   }, [toast]);
 
@@ -107,22 +117,65 @@ export function Providers({ children }: { children: ReactNode }) {
 
   const addItem = useCallback(
     (item: Omit<CartItem, 'qty'>) => {
+      const canonical = resolveCatalogSku(item.id);
+      if (!canonical) {
+        notify('Este producto no está disponible en el catálogo.');
+        return;
+      }
+
+      const existing = cart.find((x) => x.id === canonical.id);
+      if (existing && existing.qty >= MAX_ITEM_QTY) {
+        notify(`Máximo ${MAX_ITEM_QTY} unidades por producto.`);
+        return;
+      }
+      if (!existing && cart.length >= MAX_CART_LINES) {
+        notify(`Máximo ${MAX_CART_LINES} productos distintos por pedido.`);
+        return;
+      }
+
       setCart((prev) => {
-        const idx = prev.findIndex((x) => x.id === item.id);
+        const idx = prev.findIndex((x) => x.id === canonical.id);
         if (idx >= 0) {
-          return prev.map((x, i) => (i === idx ? { ...x, qty: x.qty + 1 } : x));
+          return prev.map((x, i) =>
+            i === idx
+              ? {
+                  id: canonical.id,
+                  name: canonical.name,
+                  meta: canonical.meta,
+                  price: canonical.price,
+                  qty: Math.min(MAX_ITEM_QTY, x.qty + 1),
+                }
+              : x,
+          );
         }
-        return [...prev, { ...item, qty: 1 }];
+        if (prev.length >= MAX_CART_LINES) {
+          return prev;
+        }
+        return [
+          ...prev,
+          {
+            id: canonical.id,
+            name: canonical.name,
+            meta: canonical.meta,
+            price: canonical.price,
+            qty: 1,
+          },
+        ];
       });
-      notify(`Agregado: ${item.name}`);
+
+      notify(`Agregado al carrito: ${canonical.name}`);
     },
-    [notify],
+    [cart, notify],
   );
 
   const updateQty = useCallback((id: string, delta: number) => {
     setCart((prev) =>
       prev
-        .map((x) => (x.id === id ? { ...x, qty: x.qty + delta } : x))
+        .map((x) =>
+          x.id === id
+            ? { ...x, qty: Math.min(MAX_ITEM_QTY, x.qty + delta) }
+            : x,
+        )
         .filter((x) => x.qty > 0),
     );
   }, []);
@@ -141,14 +194,22 @@ export function Providers({ children }: { children: ReactNode }) {
   const loadCoreKit = useCallback(() => {
     setCart((prev) => {
       const next = [...prev];
-      COMPONENTS_CATALOG.filter((c) => c.coreKit).forEach((item) => {
-        if (!next.some((x) => x.id === item.id)) {
-          next.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      for (const comp of CORE_KIT_COMPONENTS) {
+        const canonical = resolveCatalogSku(comp.id);
+        if (!canonical) continue;
+        if (!next.some((x) => x.id === canonical.id) && next.length < MAX_CART_LINES) {
+          next.push({
+            id: canonical.id,
+            name: canonical.name,
+            meta: canonical.meta,
+            price: canonical.price,
+            qty: 1,
+          });
         }
-      });
+      }
       return next;
     });
-    notify('Kit de 6 piezas cargado con 10% OFF');
+    notify('Combo de 6 módulos cargado con 10% OFF');
     setCartOpen(true);
   }, [notify]);
 
@@ -161,20 +222,21 @@ export function Providers({ children }: { children: ReactNode }) {
       .reduce((s, it) => s + it.price * it.qty, 0);
     const discount = hasFullCore ? Math.round(coreSubtotal * 0.1) : 0;
     const total = subtotal - discount;
-    const freeShip = total >= 60000;
+    const freeShip = total >= FREE_SHIPPING_THRESHOLD;
+    const freeShipRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - total);
     const count = cart.reduce((s, it) => s + it.qty, 0);
-    return { subtotal, discount, total, hasFullCore, freeShip, count };
+    return { subtotal, discount, total, hasFullCore, freeShip, freeShipRemaining, count };
   }, [cart]);
 
   const whatsappMessage = useMemo(() => {
     const lines = [
-      'Hola Bipo Industria Argentina! Quiero confirmar mi pedido:',
+      'Hola Bipo Argentina! Quiero confirmar mi pedido:',
       ...cart.map(
         (it) =>
           `• ${it.qty}x ${it.name}${it.meta ? ` (${it.meta})` : ''} — ${formatARS(it.price * it.qty)}`,
       ),
-      totals.discount > 0 ? `• Descuento Kit 6 piezas (-10%): -${formatARS(totals.discount)}` : null,
-      `• Envío: ${totals.freeShip ? 'Bonificado (supera $60.000)' : 'A coordinar (Correo Argentino / Andreani)'}`,
+      totals.discount > 0 ? `• Descuento Combo 6 módulos (-10%): -${formatARS(totals.discount)}` : null,
+      `• Envío: ${totals.freeShip ? 'Gratis a todo el país (supera $60.000)' : 'A coordinar (Correo Argentino / Andreani)'}`,
       `• Total: ${formatARS(totals.total)} ARS`,
     ].filter(Boolean);
     return lines.join('\n');
