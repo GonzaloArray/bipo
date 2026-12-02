@@ -37,9 +37,6 @@ export function Footer() {
             <Link href="/armar" className="no-underline hover:underline" style={{ color: 'var(--fg-muted)' }}>
               Cómo se arma
             </Link>
-            <Link href="/maqueta" className="no-underline hover:underline" style={{ color: 'var(--fg-muted)' }}>
-              Maqueta 3D (STL)
-            </Link>
             <Link href="/center" className="no-underline hover:underline" style={{ color: 'var(--fg-muted)' }}>
               Configurar voz
             </Link>

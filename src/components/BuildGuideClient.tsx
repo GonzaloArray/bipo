@@ -180,13 +180,6 @@ export function BuildGuideClient() {
                 la carita, la espalda con el agujerito del cable y el botón mágico del costado.
               </p>
             </div>
-            <Link
-              href="/maqueta"
-              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold no-underline sm:text-sm"
-              style={{ background: 'var(--fg)', color: 'var(--bg)' }}
-            >
-              Ver su casita en 3D →
-            </Link>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
