@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Printer } from 'lucide-react';
+import { Download, Printer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useApp } from '@/components/Providers';
 import { StepIllustration } from '@/components/StepIllustrations';
@@ -73,6 +73,14 @@ export function BuildGuideClient() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href="/downloads/bipo-mapa-de-armado.pdf"
+                download="bipo-mapa-de-armado.pdf"
+                className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold no-underline sm:text-sm"
+                style={{ background: 'var(--accent)', color: 'var(--accent-fg)' }}
+              >
+                <Download size={14} /> Descargar Mapa PDF
+              </a>
               <button
                 type="button"
                 onClick={() => window.print()}

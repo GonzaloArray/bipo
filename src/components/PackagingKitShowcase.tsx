@@ -201,6 +201,14 @@ export function PackagingKitShowcase({ compact = false }: PackagingKitShowcasePr
               >
                 Ver guía paso a paso
               </Link>
+              <a
+                href="/downloads/bipo-mapa-de-armado.pdf"
+                download="bipo-mapa-de-armado.pdf"
+                className="font-mono-tech inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
+                style={{ color: 'var(--accent)' }}
+              >
+                Descargar mapa juego (PDF) ↓
+              </a>
             </div>
           </Reveal>
         </div>
