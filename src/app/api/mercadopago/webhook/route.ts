@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { fetchWithRetry, safeParseJson } from '@/lib/http';
 import { isSafeDataId, verifyMercadoPagoSignature } from '@/lib/mercadopago';
 
 export const runtime = 'nodejs';
@@ -58,23 +59,28 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const mpRes = await fetch(`https://api.mercadopago.com/v1/payments/${dataId}`, {
+    const mpRes = await fetchWithRetry(`https://api.mercadopago.com/v1/payments/${dataId}`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       cache: 'no-store',
+      timeoutMs: 7000,
+      retries: 1,
     });
 
     if (!mpRes.ok) {
       return NextResponse.json({ ok: false, error: 'payment_lookup_failed' }, { status: 502 });
     }
 
-    const payment = (await mpRes.json()) as {
+    const payment = await safeParseJson<{
       id?: number;
       status?: string;
       status_detail?: string;
       external_reference?: string;
       transaction_amount?: number;
       currency_id?: string;
-    };
+    }>(mpRes);
+    if (!payment) {
+      return NextResponse.json({ ok: false, error: 'invalid_payment_payload' }, { status: 502 });
+    }
 
     console.info(
       JSON.stringify({

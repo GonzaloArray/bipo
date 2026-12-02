@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
+import { fetchWithRetry, safeParseJson } from '@/lib/http';
 import {
   buildMercadoPagoPreferencePayload,
   pickCheckoutUrl,
@@ -72,7 +73,7 @@ export async function POST(req: NextRequest) {
   });
 
   try {
-    const mpRes = await fetch('https://api.mercadopago.com/checkout/preferences', {
+    const mpRes = await fetchWithRetry('https://api.mercadopago.com/checkout/preferences', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -80,15 +81,17 @@ export async function POST(req: NextRequest) {
         'X-Idempotency-Key': externalReference,
       },
       body: JSON.stringify(payload),
+      timeoutMs: 9000,
+      retries: 1,
     });
 
-    const data = (await mpRes.json()) as {
+    const data = await safeParseJson<{
       id?: string;
       init_point?: string;
       sandbox_init_point?: string;
-    };
+    }>(mpRes);
 
-    if (!mpRes.ok) {
+    if (!mpRes.ok || !data) {
       return NextResponse.json(
         {
           ok: false,

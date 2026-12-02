@@ -1,6 +1,6 @@
 'use client';
 
-import { Mic, ShieldCheck, Usb } from 'lucide-react';
+import { Loader2, Mic, ShieldCheck, Usb } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Bipo3DStage } from '@/components/Bipo3DStage';
 import { useApp } from '@/components/Providers';
@@ -8,6 +8,8 @@ import { useApp } from '@/components/Providers';
 interface SerialPortLike {
   open: (options: { baudRate: number }) => Promise<void>;
   close: () => Promise<void>;
+  addEventListener?: (type: string, listener: () => void) => void;
+  removeEventListener?: (type: string, listener: () => void) => void;
   readable?: ReadableStream<Uint8Array> | null;
   writable?: WritableStream<Uint8Array> | null;
   getInfo: () => { usbVendorId?: number };
@@ -76,6 +78,8 @@ const PROFILE_STORAGE_KEY = 'bipo_center_profile_v1';
 export function CenterClient() {
   const { notify } = useApp();
   const [connected, setConnected] = useState(false);
+  const [usbConnecting, setUsbConnecting] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
   const [usbMsg, setUsbMsg] = useState('Enchufá el cable de Bipo en el agujerito del costado para despertarlo.');
   const [bipoName, setBipoName] = useState('Bipo');
   const [personality, setPersonality] = useState<PersonalityKey>('Curioso y divertido');
@@ -124,6 +128,8 @@ export function CenterClient() {
   useEffect(() => {
     return () => {
       timersRef.current.forEach((id) => window.clearTimeout(id));
+      portRef.current?.close().catch(() => {});
+      portRef.current = null;
     };
   }, []);
 
@@ -151,13 +157,18 @@ export function CenterClient() {
     timersRef.current.push(t1, t2);
   };
 
-  const sendSerialJson = async (payload: Record<string, unknown>): Promise<boolean> => {
+  const sendSerialJson = async (payload: Record<string, unknown>, timeoutMs = 4000): Promise<boolean> => {
     const port = portRef.current;
     if (!port?.writable) return false;
     const writer = port.writable.getWriter();
     try {
       const encoded = new TextEncoder().encode(`${JSON.stringify(payload)}\n`);
-      await writer.write(encoded);
+      await Promise.race([
+        writer.write(encoded),
+        new Promise<never>((_, reject) =>
+          window.setTimeout(() => reject(new Error('serial_write_timeout')), timeoutMs),
+        ),
+      ]);
       return true;
     } finally {
       writer.releaseLock();
@@ -165,15 +176,26 @@ export function CenterClient() {
   };
 
   const connectUsb = async () => {
+    if (usbConnecting) return;
     const nav = navigator as SerialNav;
     if (!nav.serial) {
       setUsbMsg('Para conectar el cable abrí esta página desde Chrome o Edge en una computadora.');
       return;
     }
+    setUsbConnecting(true);
     try {
       setUsbMsg('Elegí tu Bipo en la ventanita que apareció arriba...');
+      if (portRef.current) {
+        await portRef.current.close().catch(() => {});
+        portRef.current = null;
+      }
       const port = await nav.serial.requestPort();
       await port.open({ baudRate: 115200 });
+      port.addEventListener?.('disconnect', () => {
+        portRef.current = null;
+        setConnected(false);
+        setUsbMsg('Se desconectó el cable de Bipo. Volvelo a enchufar cuando quieras.');
+      });
       portRef.current = port;
       setConnected(true);
       setSimMood('exito');
@@ -181,29 +203,34 @@ export function CenterClient() {
       setUsbMsg('¡Genial! Tu Bipo ya está conectado por su cable del costado y listo para recibir su voz.');
       notify('¡Bipo conectado!');
     } catch {
+      setConnected(false);
       setUsbMsg('No se conectó todavía. Revisá que el cable esté bien enchufado y probá de nuevo.');
+    } finally {
+      setUsbConnecting(false);
     }
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (savingProfile) return;
+    setSavingProfile(true);
     try {
-      localStorage.setItem(
-        PROFILE_STORAGE_KEY,
-        JSON.stringify({ bipoName, personality, ageBand, city, quietHours, pushToTalkOnly, safeMode }),
-      );
-    } catch {}
+      try {
+        localStorage.setItem(
+          PROFILE_STORAGE_KEY,
+          JSON.stringify({ bipoName, personality, ageBand, city, quietHours, pushToTalkOnly, safeMode }),
+        );
+      } catch {}
 
-    setSimMood('feliz');
-    if (!connected || !portRef.current) {
-      setFormMsg(
-        `¡Guardado! «${bipoName}» está listo (${personality} · ${ageBand} años · ${city}). Cuando enchufes el cable del costado, tocá «Conectar mi Bipo» y volvé a guardar para pasárselo al robot.`,
-      );
-      notify('Perfil guardado en este navegador');
-      return;
-    }
+      setSimMood('feliz');
+      if (!connected || !portRef.current) {
+        setFormMsg(
+          `¡Guardado! «${bipoName}» está listo (${personality} · ${ageBand} años · ${city}). Cuando enchufes el cable del costado, tocá «Conectar mi Bipo» y volvé a guardar para pasárselo al robot.`,
+        );
+        notify('Perfil guardado en este navegador');
+        return;
+      }
 
-    try {
       const ok = await sendSerialJson({
         cmd: 'set_config',
         name: bipoName,
@@ -226,7 +253,9 @@ export function CenterClient() {
         setFormMsg('No pudimos escribir en el cable. Probá desconectar y conectar tu Bipo de nuevo.');
       }
     } catch {
-      setFormMsg('Se cortó la conexión del cable. Revisá que esté firme y volvé a tocar guardar.');
+      setFormMsg('Se cortó la conexión o tardó demasiado. Revisá que el cable esté firme y volvé a tocar guardar.');
+    } finally {
+      setSavingProfile(false);
     }
   };
 
@@ -317,11 +346,13 @@ export function CenterClient() {
             <div className="flex flex-wrap gap-2.5">
               <button
                 type="button"
+                disabled={usbConnecting}
                 onClick={connectUsb}
-                className="cursor-pointer rounded-full px-5 py-2.5 text-xs font-semibold sm:text-sm"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold disabled:cursor-wait disabled:opacity-70 sm:text-sm"
                 style={{ background: 'var(--fg)', color: 'var(--bg)' }}
               >
-                Conectar mi Bipo
+                {usbConnecting ? <Loader2 size={14} className="animate-spin" /> : null}
+                {usbConnecting ? 'Conectando...' : connected ? 'Reconectar mi Bipo' : 'Conectar mi Bipo'}
               </button>
               <button
                 type="button"
@@ -538,10 +569,12 @@ export function CenterClient() {
 
           <button
             type="submit"
-            className="w-full cursor-pointer rounded-full px-6 py-3 text-sm font-semibold"
+            disabled={savingProfile}
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold disabled:cursor-wait disabled:opacity-70"
             style={{ background: 'var(--accent)', color: 'var(--accent-fg)' }}
           >
-            Guardar configuración en mi Bipo
+            {savingProfile ? <Loader2 size={15} className="animate-spin" /> : null}
+            {savingProfile ? 'Guardando en tu Bipo...' : 'Guardar configuración en mi Bipo'}
           </button>
 
           {formMsg ? (

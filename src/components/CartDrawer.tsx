@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { CreditCard, Loader2, ShieldCheck, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { formatARS } from '@/lib/catalog';
+import { fetchWithRetry, safeParseJson } from '@/lib/http';
 import { useApp } from './Providers';
 
 export function CartDrawer() {
@@ -12,23 +13,43 @@ export function CartDrawer() {
   const [payerEmail, setPayerEmail] = useState('');
   const [mpLoading, setMpLoading] = useState(false);
   const [mpError, setMpError] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    if (!cartOpen) return;
+    if (!cartOpen) {
+      abortRef.current?.abort();
+      abortRef.current = null;
+      inFlightRef.current = false;
+      setMpLoading(false);
+      return;
+    }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeCart();
+      if (e.key === 'Escape' && !inFlightRef.current) closeCart();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [cartOpen, closeCart]);
 
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
   if (!cartOpen) return null;
 
   const handleMercadoPagoCheckout = async () => {
+    if (inFlightRef.current || cart.length === 0) return;
+    inFlightRef.current = true;
     setMpLoading(true);
     setMpError(null);
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     try {
-      const res = await fetch('/api/mercadopago/preference', {
+      const res = await fetchWithRetry('/api/mercadopago/preference', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -36,15 +57,20 @@ export function CartDrawer() {
           payerName: payerName.trim() || undefined,
           payerEmail: payerEmail.trim() || undefined,
         }),
+        timeoutMs: 12000,
+        retries: 1,
+        signal: controller.signal,
       });
-      const data = (await res.json()) as {
+
+      const data = await safeParseJson<{
         ok?: boolean;
         checkoutUrl?: string;
         message?: string;
-      };
+      }>(res);
 
-      if (!res.ok || !data.ok || !data.checkoutUrl) {
-        setMpError(data.message || 'No pudimos abrir Mercado Pago ahora. Probá nuevamente o confirmá por WhatsApp.');
+      if (!res.ok || !data?.ok || !data.checkoutUrl) {
+        setMpError(data?.message || 'No pudimos abrir Mercado Pago ahora. Probá nuevamente o confirmá por WhatsApp.');
+        inFlightRef.current = false;
         setMpLoading(false);
         return;
       }
@@ -57,11 +83,19 @@ export function CartDrawer() {
         window.location.href = target.toString();
       } catch {
         setMpError('El enlace de pago recibido no es válido. Probá nuevamente.');
+        inFlightRef.current = false;
         setMpLoading(false);
       }
     } catch {
-      setMpError('No pudimos conectarnos con Mercado Pago. Revisá tu conexión e intentá de nuevo.');
+      if (!controller.signal.aborted) {
+        setMpError('La conexión tardó demasiado o se cortó. Tocá «Pagar con Mercado Pago» para reintentar.');
+      }
+      inFlightRef.current = false;
       setMpLoading(false);
+    } finally {
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+      }
     }
   };
 
@@ -131,9 +165,10 @@ export function CartDrawer() {
                 <div className="inline-flex items-center gap-1.5">
                   <button
                     type="button"
+                    disabled={mpLoading}
                     onClick={() => updateQty(item.id, -1)}
                     aria-label="Restar unidad"
-                    className="h-7 w-7 cursor-pointer rounded border text-xs"
+                    className="h-7 w-7 cursor-pointer rounded border text-xs disabled:opacity-40"
                     style={{ borderColor: 'var(--border-strong)', background: 'var(--surface)' }}
                   >
                     −
@@ -141,18 +176,20 @@ export function CartDrawer() {
                   <span className="font-mono-tech w-5 text-center text-xs">{item.qty}</span>
                   <button
                     type="button"
+                    disabled={mpLoading}
                     onClick={() => updateQty(item.id, 1)}
                     aria-label="Sumar unidad"
-                    className="h-7 w-7 cursor-pointer rounded border text-xs"
+                    className="h-7 w-7 cursor-pointer rounded border text-xs disabled:opacity-40"
                     style={{ borderColor: 'var(--border-strong)', background: 'var(--surface)' }}
                   >
                     +
                   </button>
                   <button
                     type="button"
+                    disabled={mpLoading}
                     onClick={() => removeItem(item.id)}
                     aria-label="Eliminar"
-                    className="ml-1 cursor-pointer text-xs opacity-60 hover:opacity-100"
+                    className="ml-1 cursor-pointer text-xs opacity-60 hover:opacity-100 disabled:opacity-30"
                   >
                     ✕
                   </button>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PaymentResultClient } from '@/components/PaymentResultClient';
+import { fetchWithRetry, safeParseJson } from '@/lib/http';
 
 export const metadata: Metadata = {
   title: 'Estado de tu pago — Bipo Argentina',
@@ -15,12 +16,15 @@ async function verifyPaymentWithMercadoPago(paymentId: string): Promise<'approve
   const accessToken = process.env.MERCADOPAGO_ACCESS_TOKEN?.trim();
   if (!accessToken) return 'unverified';
   try {
-    const res = await fetch(`https://api.mercadopago.com/v1/payments/${paymentId}`, {
+    const res = await fetchWithRetry(`https://api.mercadopago.com/v1/payments/${paymentId}`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       cache: 'no-store',
+      timeoutMs: 5500,
+      retries: 1,
     });
     if (!res.ok) return 'unverified';
-    const data = (await res.json()) as { status?: string };
+    const data = await safeParseJson<{ status?: string }>(res);
+    if (!data) return 'unverified';
     if (data.status === 'approved') return 'approved';
     if (data.status === 'in_process' || data.status === 'pending' || data.status === 'authorized') return 'pending';
     return 'rejected';

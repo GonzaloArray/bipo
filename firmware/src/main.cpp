@@ -12,9 +12,15 @@ static BipoConfig cfg;
 static uint32_t lastWifiTryMs = 0;
 static uint32_t moodResetAtMs = 0;
 
-static void connectWifiIfConfigured() {
+static void connectWifiIfConfigured(bool resetFirst = false) {
   if (cfg.wifiSsid.isEmpty()) return;
   WiFi.mode(WIFI_STA);
+  WiFi.setAutoReconnect(true);
+  WiFi.setSleep(false);  // Avoid ESP32-S3 modem sleep drops during HTTPS/TLS calls
+  if (resetFirst) {
+    WiFi.disconnect(false);
+    delay(50);
+  }
   WiFi.begin(cfg.wifiSsid.c_str(), cfg.wifiPass.c_str());
   lastWifiTryMs = millis();
 }
@@ -49,13 +55,15 @@ void loop() {
 
   // 1. Always listen to Bipo Center over USB-C Web Serial
   if (bipoSerialPoll(cfg, wifiOk)) {
-    connectWifiIfConfigured();
+    connectWifiIfConfigured(true);
     moodResetAtMs = millis() + 2200;
   }
 
-  // 2. Auto-reconnect Wi-Fi gently every 15 seconds if configured
-  if (!cfg.wifiSsid.isEmpty() && !wifiOk && (millis() - lastWifiTryMs > 15000)) {
-    connectWifiIfConfigured();
+  // 2. Auto-reconnect Wi-Fi gently every 15 seconds if configured and not already connecting
+  wl_status_t wifiStatus = WiFi.status();
+  if (!cfg.wifiSsid.isEmpty() && wifiStatus != WL_CONNECTED &&
+      wifiStatus != WL_IDLE_STATUS && (millis() - lastWifiTryMs > 15000)) {
+    connectWifiIfConfigured(true);
   }
 
   // 3. Return to calm Idle eyes after a reaction

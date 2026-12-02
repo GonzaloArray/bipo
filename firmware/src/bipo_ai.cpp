@@ -25,7 +25,19 @@ static void writeWavHeader(uint8_t* dst, uint32_t pcmBytes, uint32_t sampleRate)
   memcpy(dst + 40, &pcmBytes, 4);
 }
 
-static String runWhisperStt(const BipoConfig& cfg, const BipoAudioBuffer& micAudio) {
+static bool isRetryableHttpCode(int code) {
+  return code <= 0 || code == 408 || code == 429 || (code >= 500 && code < 600);
+}
+
+static void sleepWithTick(uint32_t ms, void (*onTick)()) {
+  uint32_t start = millis();
+  while (millis() - start < ms) {
+    if (onTick) onTick();
+    delay(20);
+  }
+}
+
+static String runWhisperStt(const BipoConfig& cfg, const BipoAudioBuffer& micAudio, void (*onTick)()) {
   const uint32_t pcmBytes = micAudio.sampleCount * sizeof(int16_t);
   const String boundary = "----BipoAudioBoundary987654";
 
@@ -51,22 +63,31 @@ static String runWhisperStt(const BipoConfig& cfg, const BipoAudioBuffer& micAud
   off += pcmBytes;
   memcpy(body + off, tail.c_str(), tail.length());
 
-  WiFiClientSecure client;
-  client.setInsecure();  // Replace with root CA bundle for production signed releases
-  HTTPClient http;
   String text;
-  if (http.begin(client, "https://api.openai.com/v1/audio/transcriptions")) {
-    http.setTimeout(15000);
-    http.addHeader("Authorization", "Bearer " + cfg.aiApiKey);
-    http.addHeader("Content-Type", "multipart/form-data; boundary=" + boundary);
-    int code = http.POST(body, totalLen);
-    if (code == 200) {
-      JsonDocument doc;
-      if (!deserializeJson(doc, http.getString())) {
-        text = doc["text"].as<String>();
+  for (int attempt = 0; attempt < 2; ++attempt) {
+    WiFiClientSecure client;
+    client.setInsecure();  // Replace with root CA bundle for production signed releases
+    client.setTimeout(15);
+    HTTPClient http;
+    int code = -1;
+    if (http.begin(client, "https://api.openai.com/v1/audio/transcriptions")) {
+      http.setConnectTimeout(8000);
+      http.setTimeout(15000);
+      http.addHeader("Authorization", "Bearer " + cfg.aiApiKey);
+      http.addHeader("Content-Type", "multipart/form-data; boundary=" + boundary);
+      code = http.POST(body, totalLen);
+      if (code == 200) {
+        JsonDocument doc;
+        if (!deserializeJson(doc, http.getString())) {
+          text = doc["text"].as<String>();
+        }
       }
+      http.end();
     }
-    http.end();
+    if (code == 200 || !isRetryableHttpCode(code) || attempt == 1) {
+      break;
+    }
+    sleepWithTick(450 * (attempt + 1), onTick);
   }
 
   free(body);
@@ -74,7 +95,7 @@ static String runWhisperStt(const BipoConfig& cfg, const BipoAudioBuffer& micAud
   return text;
 }
 
-static String runChildSafeChat(const BipoConfig& cfg, const String& userText) {
+static String runChildSafeChat(const BipoConfig& cfg, const String& userText, void (*onTick)()) {
   JsonDocument req;
   req["model"] = "gpt-4o-mini";
   req["max_tokens"] = 140;
@@ -90,22 +111,31 @@ static String runChildSafeChat(const BipoConfig& cfg, const String& userText) {
   String payload;
   serializeJson(req, payload);
 
-  WiFiClientSecure client;
-  client.setInsecure();
-  HTTPClient http;
   String reply;
-  if (http.begin(client, "https://api.openai.com/v1/chat/completions")) {
-    http.setTimeout(15000);
-    http.addHeader("Authorization", "Bearer " + cfg.aiApiKey);
-    http.addHeader("Content-Type", "application/json");
-    int code = http.POST(payload);
-    if (code == 200) {
-      JsonDocument doc;
-      if (!deserializeJson(doc, http.getString())) {
-        reply = doc["choices"][0]["message"]["content"].as<String>();
+  for (int attempt = 0; attempt < 2; ++attempt) {
+    WiFiClientSecure client;
+    client.setInsecure();
+    client.setTimeout(15);
+    HTTPClient http;
+    int code = -1;
+    if (http.begin(client, "https://api.openai.com/v1/chat/completions")) {
+      http.setConnectTimeout(8000);
+      http.setTimeout(15000);
+      http.addHeader("Authorization", "Bearer " + cfg.aiApiKey);
+      http.addHeader("Content-Type", "application/json");
+      code = http.POST(payload);
+      if (code == 200) {
+        JsonDocument doc;
+        if (!deserializeJson(doc, http.getString())) {
+          reply = doc["choices"][0]["message"]["content"].as<String>();
+        }
       }
+      http.end();
     }
-    http.end();
+    if (code == 200 || !isRetryableHttpCode(code) || attempt == 1) {
+      break;
+    }
+    sleepWithTick(450 * (attempt + 1), onTick);
   }
   reply.trim();
   return reply;
@@ -121,45 +151,59 @@ static bool streamTtsToSpeaker(const BipoConfig& cfg, const String& spokenText, 
   String payload;
   serializeJson(req, payload);
 
-  WiFiClientSecure client;
-  client.setInsecure();
-  HTTPClient http;
-  if (!http.begin(client, "https://api.openai.com/v1/audio/speech")) return false;
-  http.setTimeout(20000);
-  http.addHeader("Authorization", "Bearer " + cfg.aiApiKey);
-  http.addHeader("Content-Type", "application/json");
-
-  int code = http.POST(payload);
-  if (code != 200) {
-    http.end();
-    return false;
-  }
-
-  WiFiClient* stream = http.getStreamPtr();
-  uint8_t chunk[2048];
-  uint32_t lastByteMs = millis();
-
-  while (http.connected() && (millis() - lastByteMs < 3500)) {
-    size_t avail = stream->available();
-    if (avail > 0) {
-      size_t toRead = min(avail, sizeof(chunk));
-      // Keep even byte alignment for 16-bit PCM samples
-      toRead &= ~static_cast<size_t>(1);
-      if (toRead > 0) {
-        int n = stream->readBytes(chunk, toRead);
-        if (n > 0) {
-          bipoAudioPlayPcm(chunk, static_cast<size_t>(n), BIPO_PLAY_SAMPLE_RATE);
-          lastByteMs = millis();
-        }
-      }
-    } else {
-      delay(5);
+  for (int attempt = 0; attempt < 2; ++attempt) {
+    WiFiClientSecure client;
+    client.setInsecure();
+    client.setTimeout(20);
+    HTTPClient http;
+    if (!http.begin(client, "https://api.openai.com/v1/audio/speech")) {
+      if (attempt == 1) return false;
+      sleepWithTick(450, onTick);
+      continue;
     }
-    if (onTick) onTick();
+    http.setConnectTimeout(8000);
+    http.setTimeout(20000);
+    http.addHeader("Authorization", "Bearer " + cfg.aiApiKey);
+    http.addHeader("Content-Type", "application/json");
+
+    int code = http.POST(payload);
+    if (code != 200) {
+      http.end();
+      if (!isRetryableHttpCode(code) || attempt == 1) {
+        return false;
+      }
+      sleepWithTick(450 * (attempt + 1), onTick);
+      continue;
+    }
+
+    WiFiClient* stream = http.getStreamPtr();
+    uint8_t chunk[2048];
+    uint32_t lastByteMs = millis();
+
+    while (http.connected() && (millis() - lastByteMs < 3500)) {
+      size_t avail = stream->available();
+      if (avail > 0) {
+        size_t toRead = min(avail, sizeof(chunk));
+        // Keep even byte alignment for 16-bit PCM samples
+        toRead &= ~static_cast<size_t>(1);
+        if (toRead > 0) {
+          int n = stream->readBytes(chunk, toRead);
+          if (n > 0) {
+            bipoAudioPlayPcm(chunk, static_cast<size_t>(n), BIPO_PLAY_SAMPLE_RATE);
+            lastByteMs = millis();
+          }
+        }
+      } else {
+        delay(5);
+      }
+      if (onTick) onTick();
+    }
+
+    http.end();
+    return true;
   }
 
-  http.end();
-  return true;
+  return false;
 }
 
 BipoAiReply bipoAiAskVoice(const BipoConfig& cfg, const BipoAudioBuffer& micAudio, void (*onTick)()) {
@@ -169,12 +213,12 @@ BipoAiReply bipoAiAskVoice(const BipoConfig& cfg, const BipoAudioBuffer& micAudi
   }
 
   // Step 1: Speech-to-Text (Spanish)
-  out.transcript = runWhisperStt(cfg, micAudio);
+  out.transcript = runWhisperStt(cfg, micAudio, onTick);
   if (out.transcript.isEmpty()) return out;
   if (onTick) onTick();
 
   // Step 2: Child-safe Spanish LLM answer with mood tag
-  String rawAnswer = runChildSafeChat(cfg, out.transcript);
+  String rawAnswer = runChildSafeChat(cfg, out.transcript, onTick);
   if (rawAnswer.isEmpty()) return out;
 
   // Parse leading mood tag e.g. "[FELIZ] ¡Hola!"
