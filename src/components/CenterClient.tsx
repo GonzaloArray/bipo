@@ -5,9 +5,17 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Bipo3DStage } from '@/components/Bipo3DStage';
 import { useApp } from '@/components/Providers';
 
+interface SerialPortLike {
+  open: (options: { baudRate: number }) => Promise<void>;
+  close: () => Promise<void>;
+  readable?: ReadableStream<Uint8Array> | null;
+  writable?: WritableStream<Uint8Array> | null;
+  getInfo: () => { usbVendorId?: number };
+}
+
 interface SerialNav extends Navigator {
   serial?: {
-    requestPort: () => Promise<{ getInfo: () => { usbVendorId?: number } }>;
+    requestPort: () => Promise<SerialPortLike>;
   };
 }
 
@@ -73,6 +81,9 @@ export function CenterClient() {
   const [personality, setPersonality] = useState<PersonalityKey>('Curioso y divertido');
   const [ageBand, setAgeBand] = useState<AgeBand>('9-12');
   const [city, setCity] = useState('Buenos Aires');
+  const [wifiSsid, setWifiSsid] = useState('');
+  const [wifiPass, setWifiPass] = useState('');
+  const [aiApiKey, setAiApiKey] = useState('');
   const [quietHours, setQuietHours] = useState(true);
   const [pushToTalkOnly, setPushToTalkOnly] = useState(true);
   const [safeMode, setSafeMode] = useState(true);
@@ -85,6 +96,7 @@ export function CenterClient() {
   );
   const [formMsg, setFormMsg] = useState<string | null>(null);
   const timersRef = useRef<number[]>([]);
+  const portRef = useRef<SerialPortLike | null>(null);
 
   useEffect(() => {
     try {
@@ -139,6 +151,19 @@ export function CenterClient() {
     timersRef.current.push(t1, t2);
   };
 
+  const sendSerialJson = async (payload: Record<string, unknown>): Promise<boolean> => {
+    const port = portRef.current;
+    if (!port?.writable) return false;
+    const writer = port.writable.getWriter();
+    try {
+      const encoded = new TextEncoder().encode(`${JSON.stringify(payload)}\n`);
+      await writer.write(encoded);
+      return true;
+    } finally {
+      writer.releaseLock();
+    }
+  };
+
   const connectUsb = async () => {
     const nav = navigator as SerialNav;
     if (!nav.serial) {
@@ -147,17 +172,20 @@ export function CenterClient() {
     }
     try {
       setUsbMsg('Elegí tu Bipo en la ventanita que apareció arriba...');
-      await nav.serial.requestPort();
+      const port = await nav.serial.requestPort();
+      await port.open({ baudRate: 115200 });
+      portRef.current = port;
       setConnected(true);
       setSimMood('exito');
-      setUsbMsg('¡Genial! Tu Bipo ya está conectado por su cable del costado.');
+      await sendSerialJson({ cmd: 'ping' });
+      setUsbMsg('¡Genial! Tu Bipo ya está conectado por su cable del costado y listo para recibir su voz.');
       notify('¡Bipo conectado!');
     } catch {
       setUsbMsg('No se conectó todavía. Revisá que el cable esté bien enchufado y probá de nuevo.');
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     try {
       localStorage.setItem(
@@ -167,16 +195,38 @@ export function CenterClient() {
     } catch {}
 
     setSimMood('feliz');
-    if (!connected) {
+    if (!connected || !portRef.current) {
       setFormMsg(
-        `Perfil «${bipoName}» guardado en este navegador (${personality} · ${ageBand} años · ${city}). Conectá tu Bipo por USB-C abajo para cargarlo en el robot.`,
+        `¡Guardado! «${bipoName}» está listo (${personality} · ${ageBand} años · ${city}). Cuando enchufes el cable del costado, tocá «Conectar mi Bipo» y volvé a guardar para pasárselo al robot.`,
       );
-      notify('Perfil guardado para sincronizar');
-    } else {
-      setFormMsg(
-        `Listo: cargamos a «${bipoName}» (${personality} · ${ageBand} años) con controles parentales activos en tu Bipo.`,
-      );
-      notify('Ajustes guardados en tu Bipo');
+      notify('Perfil guardado en este navegador');
+      return;
+    }
+
+    try {
+      const ok = await sendSerialJson({
+        cmd: 'set_config',
+        name: bipoName,
+        personality,
+        age: ageBand,
+        city,
+        quietHours,
+        pushToTalk: pushToTalkOnly,
+        safeMode,
+        wifiSsid: wifiSsid.trim() || undefined,
+        wifiPass: wifiPass || undefined,
+        apiKey: aiApiKey.trim() || undefined,
+      });
+      if (ok) {
+        setFormMsg(
+          `¡Listo! Ya le mandamos el nombre «${bipoName}», el Wi-Fi y su personalidad directo al cerebro de tu Bipo. Apretá su botón mágico para charlar.`,
+        );
+        notify('¡Configuración cargada en tu Bipo!');
+      } else {
+        setFormMsg('No pudimos escribir en el cable. Probá desconectar y conectar tu Bipo de nuevo.');
+      }
+    } catch {
+      setFormMsg('Se cortó la conexión del cable. Revisá que esté firme y volvé a tocar guardar.');
     }
   };
 
@@ -377,6 +427,60 @@ export function CenterClient() {
               style={{ background: 'var(--bg)', borderColor: 'var(--border-strong)' }}
             />
           </div>
+
+          <details
+            className="mb-6 border p-4"
+            style={{ background: 'var(--bg)', borderColor: 'var(--border)' }}
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold">
+              <span>Wi-Fi de casa y llave de voz (para grandes)</span>
+              <span style={{ color: 'var(--accent)' }}>Abrir</span>
+            </summary>
+            <div className="mt-4 grid gap-3">
+              <div className="grid gap-1">
+                <label htmlFor="c-ssid" className="text-xs font-semibold">
+                  Nombre del Wi-Fi de casa (2.4 GHz)
+                </label>
+                <input
+                  id="c-ssid"
+                  type="text"
+                  value={wifiSsid}
+                  onChange={(e) => setWifiSsid(e.target.value)}
+                  placeholder="Ej: Casa_WiFi"
+                  className="border px-3 py-2 text-xs"
+                  style={{ background: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+                />
+              </div>
+              <div className="grid gap-1">
+                <label htmlFor="c-wpass" className="text-xs font-semibold">
+                  Contraseña del Wi-Fi
+                </label>
+                <input
+                  id="c-wpass"
+                  type="password"
+                  value={wifiPass}
+                  onChange={(e) => setWifiPass(e.target.value)}
+                  placeholder="Se guarda directo adentro de tu Bipo"
+                  className="border px-3 py-2 text-xs"
+                  style={{ background: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+                />
+              </div>
+              <div className="grid gap-1">
+                <label htmlFor="c-key" className="text-xs font-semibold">
+                  Llave de IA (opcional, solo se envía por cable a tu Bipo)
+                </label>
+                <input
+                  id="c-key"
+                  type="password"
+                  value={aiApiKey}
+                  onChange={(e) => setAiApiKey(e.target.value)}
+                  placeholder="sk-..."
+                  className="border px-3 py-2 text-xs"
+                  style={{ background: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+                />
+              </div>
+            </div>
+          </details>
 
           <div className="mb-6 border-t pt-5" style={{ borderColor: 'var(--border)' }}>
             <span
