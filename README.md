@@ -1,32 +1,37 @@
 # bipo
 
-**Robótica e inteligencia artificial al alcance de cualquiera.**
+**Tu primera caja de herramientas para crear un robot amigo de verdad.**
 
-Sitio web oficial, visualizador 3D interactivo y archivos CAD/STL abiertos para imprimir en 3D la estructura de **Bipo**, un robot educativo con IA diseñado y ensamblado en Argentina.
+Sitio web oficial, visualizador 3D interactivo, mapa imprimible estilo juego de mesa, archivos 3D listos para impresora, firmware de IA para ESP32-S3 y cobros con **Mercado Pago Checkout Pro**.
 
 ## Qué incluye este repositorio
 
-- **Plataforma Web (Next.js 15 + React 19 + Tailwind v4 + Bun):**
-  - `/` — Portada orientada a familias y padres con modelo **3D interactivo en Three.js** (apoyado sobre mesa, 1 clic desarma todas las piezas en 3D y otro clic lo vuelve a armar, 9 expresiones animadas).
-  - `/robot` — Configurador 3D en vivo (6 colores de carcasa, 5 colores del botón único lateral, 8 gestos y 3 formatos de compra).
-  - `/piezas` — Tienda de componentes verificados (`ESP32-S3 N16R8`, pantalla `ST7789`, audio `I2S` pre-soldado y carcasa 3D) con 10% OFF automático al sumar las 6 piezas.
-  - `/armar` — Guía visual paso a paso, pinout GPIO verificado y descarga libre de los STL para impresión 3D.
-  - `/center` — Configurador por cable USB-C (Web Serial en Chrome/Edge) para elegir nombre, voz y actualizar software.
-- **Maqueta para Impresión 3D ([`hardware/`](hardware/)):**
-  - [`hardware/bipo_enclosure.scad`](hardware/bipo_enclosure.scad) — Plano paramétrico OpenSCAD (`68 × 58 × 30 mm`, puerto USB-C embutido en hueco lateral izquierdo, botón único derecho, cero soportes).
-  - [`hardware/stl/`](hardware/stl/) — 3 archivos STL binarios listos para laminar (`bipo_front_shell.stl`, `bipo_rear_shell.stl`, `bipo_single_button.stl`).
-  - [`hardware/generate_stls.py`](hardware/generate_stls.py) — Generador reproducible en Python puro.
+- **Plataforma Web (Next.js 15 + React 19 + Tailwind v4 + Three.js + Bun):**
+  - `/` — Portada para chicos y familias con **Bipo 3D interactivo** y packaging de caja de herramientas.
+  - `/robot` — Configurador 3D en vivo (6 colores de casita, 5 colores de botón mágico, 8 caritas y 3 formatos).
+  - `/armar` — Guía ilustrada de 6 pasos con dibujos, **PDF imprimible estilo mapa de juego** ([`hardware/bipo-mapa-de-armado.pdf`](hardware/bipo-mapa-de-armado.pdf)) y descarga libre de STL.
+  - `/piezas` — Piecitas individuales y combo de 6 piezas con 10% OFF automático.
+  - `/center` — Simulador de voz en vivo, reglas para padres y sincronización directa por cable USB-C (Web Serial).
+  - `/api/mercadopago/preference`, `/api/mercadopago/webhook` y `/pago/[status]` — Integración completa con **Mercado Pago Checkout Pro** (precios validados 100% en servidor + verificación de firma HMAC-SHA256).
+- **Maqueta para Impresión 3D v2.0 ([`hardware/`](hardware/)):**
+  - Carcasa `84 × 66 × 38 mm` generada con Blender 5.2 LTS (`non_manifold = 0`, cero soportes): [`hardware/stl/`](hardware/stl/), [`hardware/build_bipo_cad_blender.py`](hardware/build_bipo_cad_blender.py).
+- **Firmware de IA para ESP32-S3 N16R8 ([`firmware/`](firmware/)):**
+  - Proyecto PlatformIO con ojitos ST7789, audio doble I2S (`INMP441` + `MAX98357A`), IA de voz segura para chicos y puente USB-C para `/center`.
 
-## Desarrollo local
+## Configurar pagos con Mercado Pago
+
+1. Copiá el archivo de ejemplo:
+   ```bash
+   cp .env.example .env.local
+   ```
+2. Completá tu `MERCADOPAGO_ACCESS_TOKEN` (de `developers.mercadopago.com`: empieza con `TEST-` para sandbox o `APP_USR-` para producción) y opcionalmente `MERCADOPAGO_WEBHOOK_SECRET` + `NEXT_PUBLIC_SITE_URL`.
+3. Reiniciá el servidor: el botón **Pagar con Mercado Pago** del carrito ya abre Checkout Pro automáticamente.
+
+## Desarrollo local y tests
 
 ```bash
 bun install
-bun run dev
-```
-
-Compilar para producción:
-
-```bash
+bun test
 bun run typecheck && bun run build
 bun run start
 ```

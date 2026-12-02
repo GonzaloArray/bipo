@@ -1,13 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { X } from 'lucide-react';
-import { useEffect } from 'react';
+import { CreditCard, Loader2, ShieldCheck, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { formatARS } from '@/lib/catalog';
 import { useApp } from './Providers';
 
 export function CartDrawer() {
   const { cart, cartOpen, closeCart, updateQty, removeItem, totals, whatsappMessage, notify } = useApp();
+  const [payerName, setPayerName] = useState('');
+  const [payerEmail, setPayerEmail] = useState('');
+  const [mpLoading, setMpLoading] = useState(false);
+  const [mpError, setMpError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!cartOpen) return;
@@ -19,6 +23,47 @@ export function CartDrawer() {
   }, [cartOpen, closeCart]);
 
   if (!cartOpen) return null;
+
+  const handleMercadoPagoCheckout = async () => {
+    setMpLoading(true);
+    setMpError(null);
+    try {
+      const res = await fetch('/api/mercadopago/preference', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: cart.map((it) => ({ id: it.id, qty: it.qty })),
+          payerName: payerName.trim() || undefined,
+          payerEmail: payerEmail.trim() || undefined,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        checkoutUrl?: string;
+        message?: string;
+      };
+
+      if (!res.ok || !data.ok || !data.checkoutUrl) {
+        setMpError(data.message || 'No pudimos abrir Mercado Pago ahora. Probá nuevamente o confirmá por WhatsApp.');
+        setMpLoading(false);
+        return;
+      }
+
+      try {
+        const target = new URL(data.checkoutUrl);
+        if (target.protocol !== 'https:' || !/(^|\.)mercadopago\.com(\.[a-z]{2})?$/i.test(target.hostname)) {
+          throw new Error('untrusted_checkout_host');
+        }
+        window.location.href = target.toString();
+      } catch {
+        setMpError('El enlace de pago recibido no es válido. Probá nuevamente.');
+        setMpLoading(false);
+      }
+    } catch {
+      setMpError('No pudimos conectarnos con Mercado Pago. Revisá tu conexión e intentá de nuevo.');
+      setMpLoading(false);
+    }
+  };
 
   return (
     <div
@@ -35,10 +80,10 @@ export function CartDrawer() {
         style={{ background: 'var(--bg)', borderColor: 'var(--border-strong)' }}
       >
         <div
-          className="flex items-center justify-between border-b px-6 py-5"
+          className="flex items-center justify-between border-b px-6 py-4"
           style={{ borderColor: 'var(--border)' }}
         >
-          <h3 id="cart-heading" className="font-display m-0 text-lg font-black">
+          <h3 id="cart-heading" className="font-display m-0 text-lg font-extrabold">
             Tu carrito Bipo
           </h3>
           <button
@@ -59,7 +104,7 @@ export function CartDrawer() {
                 Tu carrito está vacío.
               </p>
               <small className="mb-5 max-w-[26ch]">
-                Elegí tu kit de herramientas para armar tu primer robot o repuestos sueltos.
+                Elegí tu caja de herramientas para armar tu primer robot o piecitas sueltas.
               </small>
               <Link
                 href="/robot"
@@ -67,7 +112,7 @@ export function CartDrawer() {
                 className="inline-flex items-center rounded-full px-5 py-2.5 text-xs font-semibold no-underline"
                 style={{ background: 'var(--fg)', color: 'var(--bg)' }}
               >
-                Elegir mi Kit Bipo →
+                Elegir mi Bipo →
               </Link>
             </div>
           ) : (
@@ -122,22 +167,22 @@ export function CartDrawer() {
 
         {cart.length > 0 ? (
           <div
-            className="grid gap-2 border-t px-6 py-5"
+            className="grid gap-2.5 border-t px-6 py-5"
             style={{ background: 'var(--bg-2)', borderColor: 'var(--border)' }}
           >
-            <div className="flex justify-between text-sm" style={{ color: 'var(--fg-muted)' }}>
+            <div className="flex justify-between text-xs" style={{ color: 'var(--fg-muted)' }}>
               <span>Subtotal</span>
               <span>{formatARS(totals.subtotal)}</span>
             </div>
             {totals.discount > 0 ? (
-              <div className="flex justify-between text-sm font-semibold" style={{ color: 'var(--accent)' }}>
-                <span>Descuento Kit 6 piezas (-10%)</span>
+              <div className="flex justify-between text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                <span>Descuento combo 6 piezas (-10%)</span>
                 <span>-{formatARS(totals.discount)}</span>
               </div>
             ) : null}
-            <div className="flex justify-between text-sm" style={{ color: 'var(--fg-muted)' }}>
+            <div className="flex justify-between text-xs" style={{ color: 'var(--fg-muted)' }}>
               <span>Envío Argentina</span>
-              <span>{totals.freeShip ? 'Bonificado' : 'A coordinar'}</span>
+              <span>{totals.freeShip ? '¡Gratis!' : 'A coordinar'}</span>
             </div>
             <div
               className="font-mono-tech flex justify-between border-t pt-2.5 text-base font-bold"
@@ -147,25 +192,78 @@ export function CartDrawer() {
               <span>{formatARS(totals.total)} ARS</span>
             </div>
 
-            <div className="mt-2 grid grid-cols-2 gap-2.5">
+            <div className="mt-1 grid grid-cols-2 gap-2">
+              <input
+                type="text"
+                value={payerName}
+                onChange={(e) => setPayerName(e.target.value)}
+                placeholder="Tu nombre (opcional)"
+                aria-label="Tu nombre"
+                className="border px-3 py-2 text-xs"
+                style={{ background: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+              />
+              <input
+                type="email"
+                value={payerEmail}
+                onChange={(e) => setPayerEmail(e.target.value)}
+                placeholder="Tu email (opcional)"
+                aria-label="Tu email"
+                className="border px-3 py-2 text-xs"
+                style={{ background: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleMercadoPagoCheckout}
+              disabled={mpLoading}
+              className="mt-1 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-3 text-sm font-bold text-white transition-opacity hover:opacity-95 disabled:cursor-wait disabled:opacity-70"
+              style={{ background: '#009ee3' }}
+            >
+              {mpLoading ? <Loader2 size={15} className="animate-spin" /> : <CreditCard size={15} />}
+              {mpLoading ? 'Abriendo Mercado Pago...' : 'Pagar con Mercado Pago'}
+            </button>
+
+            <span
+              className="inline-flex items-center justify-center gap-1.5 text-[11px]"
+              style={{ color: 'var(--fg-muted)' }}
+            >
+              <ShieldCheck size={12} /> Tarjeta, débito, cuotas o dinero en cuenta · Compra protegida
+            </span>
+
+            {mpError ? (
+              <p
+                role="alert"
+                className="m-0 border p-2.5 text-xs leading-relaxed"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  background: 'var(--surface)',
+                  color: 'var(--fg)',
+                }}
+              >
+                {mpError}
+              </p>
+            ) : null}
+
+            <div className="grid grid-cols-2 gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => {
                   navigator.clipboard?.writeText(whatsappMessage).then(() => notify('Pedido copiado'));
                 }}
-                className="cursor-pointer rounded-full border py-2.5 text-sm font-semibold"
+                className="cursor-pointer rounded-full border py-2 text-xs font-semibold"
                 style={{ borderColor: 'var(--border-strong)', background: 'transparent' }}
               >
-                Copiar
+                Copiar pedido
               </button>
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full py-2.5 text-sm font-semibold no-underline"
-                style={{ background: 'var(--accent)', color: 'var(--accent-fg)' }}
+                className="inline-flex items-center justify-center rounded-full border py-2 text-xs font-semibold no-underline"
+                style={{ borderColor: 'var(--border-strong)', color: 'var(--fg)' }}
               >
-                Confirmar pedido
+                Pedir por WhatsApp
               </a>
             </div>
           </div>

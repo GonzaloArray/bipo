@@ -31,6 +31,7 @@ interface AppContextValue {
   addItem: (item: Omit<CartItem, 'qty'>) => void;
   updateQty: (id: string, delta: number) => void;
   removeItem: (id: string) => void;
+  clearCart: () => void;
   loadCoreKit: () => void;
   totals: {
     subtotal: number;
@@ -130,6 +131,13 @@ export function Providers({ children }: { children: ReactNode }) {
     setCart((prev) => prev.filter((x) => x.id !== id));
   }, []);
 
+  const clearCart = useCallback(() => {
+    setCart([]);
+    try {
+      localStorage.removeItem(CART_KEY);
+    } catch {}
+  }, []);
+
   const loadCoreKit = useCallback(() => {
     setCart((prev) => {
       const next = [...prev];
@@ -146,9 +154,12 @@ export function Providers({ children }: { children: ReactNode }) {
 
   const totals = useMemo(() => {
     const subtotal = cart.reduce((s, it) => s + it.price * it.qty, 0);
-    const coreIds = COMPONENTS_CATALOG.filter((c) => c.coreKit).map((c) => c.id);
-    const hasFullCore = coreIds.every((id) => cart.some((x) => x.id === id));
-    const discount = hasFullCore ? Math.round(subtotal * 0.1) : 0;
+    const coreSet = new Set(COMPONENTS_CATALOG.filter((c) => c.coreKit).map((c) => c.id));
+    const hasFullCore = Array.from(coreSet).every((id) => cart.some((x) => x.id === id));
+    const coreSubtotal = cart
+      .filter((it) => coreSet.has(it.id))
+      .reduce((s, it) => s + it.price * it.qty, 0);
+    const discount = hasFullCore ? Math.round(coreSubtotal * 0.1) : 0;
     const total = subtotal - discount;
     const freeShip = total >= 60000;
     const count = cart.reduce((s, it) => s + it.qty, 0);
@@ -180,13 +191,14 @@ export function Providers({ children }: { children: ReactNode }) {
       addItem,
       updateQty,
       removeItem,
+      clearCart,
       loadCoreKit,
       totals,
       whatsappMessage,
       toast,
       notify,
     }),
-    [theme, toggleTheme, cart, cartOpen, addItem, updateQty, removeItem, loadCoreKit, totals, whatsappMessage, toast, notify],
+    [theme, toggleTheme, cart, cartOpen, addItem, updateQty, removeItem, clearCart, loadCoreKit, totals, whatsappMessage, toast, notify],
   );
 
   return (
