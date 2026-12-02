@@ -13,6 +13,7 @@ export function CartDrawer() {
   const { cart, cartOpen, closeCart, updateQty, removeItem, clearCart, totals, whatsappMessage, notify } = useApp();
   const [payerName, setPayerName] = useState('');
   const [payerEmail, setPayerEmail] = useState('');
+  const [payerPhone, setPayerPhone] = useState('');
   const [mpLoading, setMpLoading] = useState(false);
   const [mpError, setMpError] = useState<string | null>(null);
   const inFlightRef = useRef(false);
@@ -65,6 +66,7 @@ export function CartDrawer() {
           items: cart.map((it) => ({ id: it.id, qty: it.qty })),
           payerName: payerName.trim() || undefined,
           payerEmail: cleanEmail || undefined,
+          payerPhone: payerPhone.trim() || undefined,
         }),
         timeoutMs: 12000,
         retries: 1,
@@ -274,14 +276,14 @@ export function CartDrawer() {
               <span>{formatARS(totals.total)} ARS</span>
             </div>
 
-            <div className="mt-1 grid grid-cols-2 gap-2">
+            <div className="mt-1 grid grid-cols-1 gap-2">
               <input
                 type="text"
                 value={payerName}
                 onChange={(e) => setPayerName(e.target.value)}
                 placeholder="Tu nombre (opcional)"
                 aria-label="Tu nombre"
-                className="border px-3 py-2 text-xs"
+                className="w-full border px-3 py-2 text-xs"
                 style={{ background: 'var(--surface)', borderColor: 'var(--border-strong)' }}
               />
               <input
@@ -293,7 +295,16 @@ export function CartDrawer() {
                 }}
                 placeholder="Tu email (opcional)"
                 aria-label="Tu email"
-                className="border px-3 py-2 text-xs"
+                className="w-full border px-3 py-2 text-xs"
+                style={{ background: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+              />
+              <input
+                type="tel"
+                value={payerPhone}
+                onChange={(e) => setPayerPhone(e.target.value)}
+                placeholder="Tu teléfono / WhatsApp (opcional)"
+                aria-label="Tu teléfono"
+                className="w-full border px-3 py-2 text-xs"
                 style={{ background: 'var(--surface)', borderColor: 'var(--border-strong)' }}
               />
             </div>

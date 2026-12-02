@@ -124,31 +124,17 @@ export function Providers({ children }: { children: ReactNode }) {
       }
 
       const existing = cart.find((x) => x.id === canonical.id);
-      if (existing && existing.qty >= MAX_ITEM_QTY) {
-        notify(`Máximo ${MAX_ITEM_QTY} unidades por producto.`);
+      if (existing) {
+        notify('Ya está en tu carrito — podés ajustar la cantidad desde ahí.');
         return;
       }
-      if (!existing && cart.length >= MAX_CART_LINES) {
+      if (cart.length >= MAX_CART_LINES) {
         notify(`Máximo ${MAX_CART_LINES} productos distintos por pedido.`);
         return;
       }
 
       setCart((prev) => {
-        const idx = prev.findIndex((x) => x.id === canonical.id);
-        if (idx >= 0) {
-          return prev.map((x, i) =>
-            i === idx
-              ? {
-                  id: canonical.id,
-                  name: canonical.name,
-                  meta: canonical.meta,
-                  price: canonical.price,
-                  qty: Math.min(MAX_ITEM_QTY, x.qty + 1),
-                }
-              : x,
-          );
-        }
-        if (prev.length >= MAX_CART_LINES) {
+        if (prev.some((x) => x.id === canonical.id) || prev.length >= MAX_CART_LINES) {
           return prev;
         }
         return [

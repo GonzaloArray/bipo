@@ -33,6 +33,7 @@ export async function POST(req: NextRequest) {
     items?: RequestedCartItem[];
     payerName?: unknown;
     payerEmail?: unknown;
+    payerPhone?: unknown;
   };
 
   let order;
@@ -70,6 +71,7 @@ export async function POST(req: NextRequest) {
     externalReference,
     payerName: body.payerName,
     payerEmail: body.payerEmail,
+    payerPhone: body.payerPhone,
   });
 
   try {

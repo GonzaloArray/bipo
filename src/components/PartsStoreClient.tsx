@@ -130,7 +130,13 @@ export function PartsStoreClient() {
                   <span className="font-mono-tech text-base font-bold">{formatARS(item.price)}</span>
                   <button
                     type="button"
-                    onClick={() => addItem({ id: item.id, name: item.name, meta: item.specs, price: item.price })}
+                    onClick={() => {
+                      if (inCart) {
+                        openCart();
+                        return;
+                      }
+                      addItem({ id: item.id, name: item.name, meta: item.specs, price: item.price });
+                    }}
                     className="cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors"
                     style={{
                       background: inCart ? 'var(--accent-soft)' : 'transparent',
@@ -138,7 +144,7 @@ export function PartsStoreClient() {
                       borderColor: inCart ? 'var(--accent)' : 'var(--border-strong)',
                     }}
                   >
-                    {inCart ? `En carrito (${inCart.qty}) +` : '+ Agregar'}
+                    {inCart ? `En carrito (${inCart.qty}) · Ver` : '+ Agregar'}
                   </button>
                 </div>
               </article>

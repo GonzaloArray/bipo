@@ -144,9 +144,14 @@ export function buildMercadoPagoPreferencePayload(params: {
   externalReference: string;
   payerName?: unknown;
   payerEmail?: unknown;
+  payerPhone?: unknown;
 }) {
   const cleanOrigin = params.origin.replace(/\/+$/, '');
   const https = isHttpsOrigin(cleanOrigin);
+  const cleanPhone =
+    typeof params.payerPhone === 'string' && params.payerPhone.trim()
+      ? params.payerPhone.trim().slice(0, 40)
+      : undefined;
 
   const payload: Record<string, unknown> = {
     items: params.order.items,
@@ -162,6 +167,7 @@ export function buildMercadoPagoPreferencePayload(params: {
       has_full_core_discount: params.order.hasFullCore,
       free_shipping: params.order.freeShip,
       total_ars: params.order.total,
+      ...(cleanPhone ? { payer_phone: cleanPhone } : {}),
     },
   };
 
