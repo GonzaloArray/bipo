@@ -27,7 +27,7 @@ export function BipoCenterStage() {
     : 'Tocá a Bipo para abrirlo y ver sus piecitas · Movelo para girarlo';
 
   return (
-    <section className="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24">
+    <section className="relative overflow-hidden pt-10 pb-8 md:pt-14 md:pb-10">
       <div className="bipo-hero-spotlight" aria-hidden="true" />
 
       <div className="bipo-container relative z-10 flex flex-col items-center text-center">
