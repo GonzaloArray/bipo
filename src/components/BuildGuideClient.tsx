@@ -172,76 +172,28 @@ export function BuildGuideClient() {
         </div>
       </section>
 
-      {/* 2. PRINT YOUR OWN 3D BIPO ENCLOSURE */}
+      {/* 2. ORDER YOUR KIT CTA */}
       <section className="border-b py-14" style={{ borderColor: 'var(--border)' }}>
-        <div className="bipo-container">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <span className="font-mono-tech mb-2 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-                Archivos 3D abiertos
-              </span>
-              <h2 className="font-display m-0 mb-2 text-3xl font-extrabold tracking-tight">
-                ¿Tenés impresora 3D? Descargá la carcasa gratis
-              </h2>
-              <p className="m-0 text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-                Publicamos los 3 archivos STL a escala 1:1 listos para imprimir sin soportes: tapa
-                frontal, chasis trasero con puerto USB-C lateral y el botón físico único.
-              </p>
-            </div>
+        <div className="bipo-container flex flex-wrap items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <span className="font-mono-tech mb-2 block text-xs uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
+              Listo para armar en casa
+            </span>
+            <h2 className="font-display m-0 mb-2 text-3xl font-extrabold tracking-tight">
+              ¿Querés armar tu propio Bipo?
+            </h2>
+            <p className="m-0 text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
+              El kit incluye la carcasa en el color que elijas, todos los módulos listos para
+              encastrar sin soldaduras, destornillador, cable USB-C y el mapa impreso paso a paso.
+            </p>
           </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                file: '/downloads/bipo_front_shell.stl',
-                title: 'Tapa frontal (STL)',
-                meta: 'Ventana para pantalla ST7789, rejilla y micrófono',
-                badge: 'PARTE 1',
-              },
-              {
-                file: '/downloads/bipo_rear_shell.stl',
-                title: 'Chasis trasero (STL)',
-                meta: 'Alojamiento de módulos y puerto USB-C lateral',
-                badge: 'PARTE 2',
-              },
-              {
-                file: '/downloads/bipo_single_button.stl',
-                title: 'Botón lateral (STL)',
-                meta: 'Pulsador lateral único con tope interno',
-                badge: 'PARTE 3',
-              },
-              {
-                file: '/downloads/bipo_cad_assembly.glb',
-                title: 'Ensamble 3D completo (GLB)',
-                meta: 'Referencia completa a escala 1:1',
-                badge: 'VISTA 3D',
-              },
-            ].map((item) => (
-              <a
-                key={item.file}
-                href={item.file}
-                download
-                className="flex flex-col justify-between border p-5 no-underline transition-colors hover:opacity-85"
-                style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-              >
-                <div>
-                  <span
-                    className="font-mono-tech mb-3 inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
-                    style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
-                  >
-                    {item.badge}
-                  </span>
-                  <h3 className="font-display m-0 mb-1 text-lg font-extrabold">{item.title}</h3>
-                  <p className="m-0 mb-4 text-xs" style={{ color: 'var(--fg-muted)' }}>
-                    {item.meta}
-                  </p>
-                </div>
-                <span className="font-mono-tech text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                  Descargar archivo ↓
-                </span>
-              </a>
-            ))}
-          </div>
+          <Link
+            href="/robot"
+            className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold no-underline transition-transform hover:-translate-y-0.5"
+            style={{ background: 'var(--accent)', color: 'var(--accent-fg)' }}
+          >
+            Elegir mi Kit Bipo →
+          </Link>
         </div>
       </section>
 

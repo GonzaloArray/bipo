@@ -24,7 +24,7 @@ const SQUARE_CARDS = [
     num: '02',
     href: '/piezas',
     title: 'Módulos y repuestos',
-    subtitle: 'Hardware abierto real',
+    subtitle: 'Electrónica real y repuestos',
     desc: 'Conocé cada módulo que da vida a Bipo —cerebro IA, pantalla, micrófono y audio— y comprá repuestos sueltos o el combo completo.',
     cta: 'Ver módulos y precios',
     img: '/images/card-piezas.png',
